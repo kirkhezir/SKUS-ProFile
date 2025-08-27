@@ -1,0 +1,905 @@
+openapi: 3.0.0
+info:
+  title: MemberHub API
+  description: Church Member Management System API
+  version: 1.0.0
+  contact:
+    name: MemberHub Support
+    email: support@memberhub.com
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+
+servers:
+  - url: http://localhost:8000/api/v1
+    description: Development server
+  - url: https://api.memberhub.com/v1
+    description: Production server
+
+security:
+  - bearerAuth: []
+
+paths:
+  # Authentication endpoints
+  /auth/login:
+    post:
+      summary: User login
+      tags: [Authentication]
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [username, password]
+              properties:
+                username:
+                  type: string
+                  example: "pastor.john"
+                password:
+                  type: string
+                  format: password
+                  example: "SecurePass123!"
+      responses:
+        "200":
+          description: Login successful
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LoginResponse"
+        "401":
+          description: Invalid credentials
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+  /auth/logout:
+    post:
+      summary: User logout
+      tags: [Authentication]
+      responses:
+        "200":
+          description: Logout successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Successfully logged out"
+
+  /auth/me:
+    get:
+      summary: Get current user info
+      tags: [Authentication]
+      responses:
+        "200":
+          description: User information
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+
+  # Member endpoints
+  /members:
+    get:
+      summary: List members
+      tags: [Members]
+      parameters:
+        - name: church_id
+          in: query
+          schema:
+            type: integer
+          description: Filter by church ID
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [ACTIVE, INACTIVE, VISITOR, TRANSFERRED]
+          description: Filter by member status
+        - name: gender
+          in: query
+          schema:
+            type: string
+            enum: [MALE, FEMALE]
+          description: Filter by gender
+        - name: search
+          in: query
+          schema:
+            type: string
+          description: Search in name and email
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+          description: Page number
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 50
+            maximum: 100
+          description: Items per page
+        - name: sort
+          in: query
+          schema:
+            type: string
+            default: "first_name"
+          description: Sort field
+        - name: order
+          in: query
+          schema:
+            type: string
+            enum: [asc, desc]
+            default: "asc"
+          description: Sort order
+      responses:
+        "200":
+          description: List of members
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MemberListResponse"
+
+    post:
+      summary: Create a new member
+      tags: [Members]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MemberCreate"
+      responses:
+        "201":
+          description: Member created successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Member"
+        "422":
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ValidationError"
+
+  /members/{id}:
+    get:
+      summary: Get member by ID
+      tags: [Members]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Member details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MemberDetail"
+        "404":
+          description: Member not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+    put:
+      summary: Update member
+      tags: [Members]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MemberUpdate"
+      responses:
+        "200":
+          description: Member updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Member"
+
+    delete:
+      summary: Delete member (soft delete)
+      tags: [Members]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Member deleted successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Member deleted successfully"
+                  id:
+                    type: integer
+
+  /members/{id}/upload-image:
+    post:
+      summary: Upload member profile image
+      tags: [Members]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+                  description: Image file (JPG, PNG, max 5MB)
+      responses:
+        "200":
+          description: Image uploaded successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  image_url:
+                    type: string
+                    example: "/static/members/1.jpg"
+                  message:
+                    type: string
+                    example: "Image uploaded successfully"
+
+  # Church endpoints
+  /churches:
+    get:
+      summary: List churches
+      tags: [Churches]
+      responses:
+        "200":
+          description: List of churches
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/ChurchWithStats"
+
+  /churches/{id}/statistics:
+    get:
+      summary: Get church statistics
+      tags: [Churches]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Church statistics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChurchStatistics"
+
+  # Analytics endpoints
+  /analytics/dashboard:
+    get:
+      summary: Get dashboard analytics
+      tags: [Analytics]
+      parameters:
+        - name: church_id
+          in: query
+          schema:
+            type: integer
+          description: Filter by church ID
+        - name: period
+          in: query
+          schema:
+            type: string
+            enum: [7d, 30d, 90d, 1y]
+            default: "30d"
+          description: Time period for analytics
+      responses:
+        "200":
+          description: Dashboard analytics data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardAnalytics"
+
+  # Event endpoints
+  /events:
+    get:
+      summary: List events
+      tags: [Events]
+      parameters:
+        - name: church_id
+          in: query
+          schema:
+            type: integer
+        - name: type
+          in: query
+          schema:
+            type: string
+            enum: [SERVICE, BIBLE_STUDY, FELLOWSHIP, MINISTRY, OUTREACH]
+        - name: start_date
+          in: query
+          schema:
+            type: string
+            format: date
+        - name: end_date
+          in: query
+          schema:
+            type: string
+            format: date
+      responses:
+        "200":
+          description: List of events
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EventListResponse"
+
+    post:
+      summary: Create a new event
+      tags: [Events]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EventCreate"
+      responses:
+        "201":
+          description: Event created successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Event"
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    # Authentication schemas
+    LoginResponse:
+      type: object
+      properties:
+        access_token:
+          type: string
+          example: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+        token_type:
+          type: string
+          example: "bearer"
+        expires_in:
+          type: integer
+          example: 28800
+        user:
+          $ref: "#/components/schemas/User"
+
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        username:
+          type: string
+          example: "pastor.john"
+        email:
+          type: string
+          format: email
+          example: "john@church.com"
+        first_name:
+          type: string
+          example: "John"
+        last_name:
+          type: string
+          example: "Smith"
+        role:
+          type: string
+          enum: [SUPER_ADMIN, CHURCH_ADMIN, PASTOR, STAFF]
+          example: "PASTOR"
+        church:
+          $ref: "#/components/schemas/ChurchSummary"
+        last_login:
+          type: string
+          format: date-time
+          example: "2025-08-27T10:30:00Z"
+
+    # Member schemas
+    MemberBase:
+      type: object
+      required: [first_name, last_name, gender, church_id]
+      properties:
+        first_name:
+          type: string
+          maxLength: 50
+          example: "Somchai"
+        last_name:
+          type: string
+          maxLength: 50
+          example: "Sukjai"
+        email:
+          type: string
+          format: email
+          example: "somchai@example.com"
+        phone:
+          type: string
+          example: "+66812345678"
+        address:
+          type: string
+          example: "123 Main St, Bangkok"
+        gender:
+          type: string
+          enum: [MALE, FEMALE]
+          example: "MALE"
+        date_of_birth:
+          type: string
+          format: date
+          example: "1990-01-15"
+        church_id:
+          type: integer
+          example: 1
+        status:
+          type: string
+          enum: [ACTIVE, INACTIVE, VISITOR, TRANSFERRED]
+          default: "VISITOR"
+        emergency_contact_name:
+          type: string
+          example: "Jane Sukjai"
+        emergency_contact_phone:
+          type: string
+          example: "+66823456789"
+        ministry:
+          type: string
+          example: "Youth Ministry"
+        notes:
+          type: string
+          example: "Very active in community outreach"
+        join_date:
+          type: string
+          format: date
+          example: "2025-01-15"
+        baptism_date:
+          type: string
+          format: date
+          example: "2025-02-15"
+
+    MemberCreate:
+      allOf:
+        - $ref: "#/components/schemas/MemberBase"
+
+    MemberUpdate:
+      allOf:
+        - $ref: "#/components/schemas/MemberBase"
+      not:
+        required: [first_name, last_name, gender, church_id]
+
+    Member:
+      allOf:
+        - $ref: "#/components/schemas/MemberBase"
+        - type: object
+          properties:
+            id:
+              type: integer
+              example: 1
+            age:
+              type: integer
+              example: 35
+            image_url:
+              type: string
+              example: "/static/members/1.jpg"
+            engagement_score:
+              type: integer
+              minimum: 0
+              maximum: 100
+              example: 85
+            last_activity_date:
+              type: string
+              format: date-time
+              example: "2025-08-25T14:30:00Z"
+            created_at:
+              type: string
+              format: date-time
+              example: "2025-01-15T09:00:00Z"
+            updated_at:
+              type: string
+              format: date-time
+              example: "2025-08-25T14:30:00Z"
+            church:
+              $ref: "#/components/schemas/ChurchSummary"
+
+    MemberDetail:
+      allOf:
+        - $ref: "#/components/schemas/Member"
+        - type: object
+          properties:
+            total_contributions:
+              type: integer
+              example: 45
+            activities_summary:
+              type: object
+              properties:
+                last_30_days:
+                  type: object
+                  properties:
+                    events_attended:
+                      type: integer
+                      example: 4
+                    volunteer_hours:
+                      type: integer
+                      example: 8
+                    points_earned:
+                      type: integer
+                      example: 15
+            created_by:
+              type: object
+              properties:
+                id:
+                  type: integer
+                  example: 2
+                name:
+                  type: string
+                  example: "Pastor John"
+
+    MemberListResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/Member"
+        pagination:
+          $ref: "#/components/schemas/Pagination"
+        filters_applied:
+          type: object
+          additionalProperties: true
+
+    # Church schemas
+    ChurchSummary:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        name:
+          type: string
+          example: "Suphan Buri"
+        location:
+          type: string
+          example: "Suphan Buri Province"
+
+    ChurchWithStats:
+      allOf:
+        - $ref: "#/components/schemas/ChurchSummary"
+        - type: object
+          properties:
+            address:
+              type: string
+              example: "123 Church Street, Suphan Buri"
+            phone:
+              type: string
+              example: "+66123456789"
+            pastor_name:
+              type: string
+              example: "Pastor John Smith"
+            established_date:
+              type: string
+              format: date
+              example: "1995-01-15"
+            is_active:
+              type: boolean
+              example: true
+            statistics:
+              type: object
+              properties:
+                total_members:
+                  type: integer
+                  example: 150
+                active_members:
+                  type: integer
+                  example: 135
+                engagement_rate:
+                  type: number
+                  format: float
+                  example: 78.5
+                new_members_30_days:
+                  type: integer
+                  example: 5
+                average_age:
+                  type: number
+                  format: float
+                  example: 42.3
+
+    ChurchStatistics:
+      type: object
+      properties:
+        church:
+          $ref: "#/components/schemas/ChurchSummary"
+        overview:
+          type: object
+          properties:
+            total_members:
+              type: integer
+            active_members:
+              type: integer
+            engagement_rate:
+              type: number
+              format: float
+        demographics:
+          type: object
+          properties:
+            gender_distribution:
+              type: object
+              properties:
+                male:
+                  type: integer
+                female:
+                  type: integer
+            age_groups:
+              type: object
+              additionalProperties:
+                type: integer
+
+    # Event schemas
+    EventCreate:
+      type: object
+      required: [name, event_type, church_id, start_datetime, end_datetime]
+      properties:
+        name:
+          type: string
+          maxLength: 200
+          example: "Youth Bible Study"
+        description:
+          type: string
+          example: "Weekly Bible study for young adults"
+        event_type:
+          type: string
+          enum: [SERVICE, BIBLE_STUDY, FELLOWSHIP, MINISTRY, OUTREACH]
+          example: "BIBLE_STUDY"
+        church_id:
+          type: integer
+          example: 1
+        start_datetime:
+          type: string
+          format: date-time
+          example: "2025-08-28T19:00:00Z"
+        end_datetime:
+          type: string
+          format: date-time
+          example: "2025-08-28T20:30:00Z"
+        location:
+          type: string
+          example: "Youth Room"
+        max_participants:
+          type: integer
+          minimum: 1
+          example: 30
+        is_recurring:
+          type: boolean
+          default: false
+        recurrence_pattern:
+          type: object
+          properties:
+            type:
+              type: string
+              enum: [daily, weekly, monthly, yearly]
+            interval:
+              type: integer
+              minimum: 1
+            day_of_week:
+              type: string
+              enum:
+                [monday, tuesday, wednesday, thursday, friday, saturday, sunday]
+            end_date:
+              type: string
+              format: date
+
+    Event:
+      allOf:
+        - $ref: "#/components/schemas/EventCreate"
+        - type: object
+          properties:
+            id:
+              type: integer
+              example: 1
+            attendance_count:
+              type: integer
+              example: 25
+            is_active:
+              type: boolean
+              example: true
+            created_at:
+              type: string
+              format: date-time
+            updated_at:
+              type: string
+              format: date-time
+            church:
+              $ref: "#/components/schemas/ChurchSummary"
+            created_by:
+              type: object
+              properties:
+                id:
+                  type: integer
+                name:
+                  type: string
+
+    EventListResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/Event"
+
+    # Analytics schemas
+    DashboardAnalytics:
+      type: object
+      properties:
+        overview:
+          type: object
+          properties:
+            total_members:
+              type: integer
+            active_members:
+              type: integer
+            engagement_score:
+              type: number
+              format: float
+            monthly_growth_rate:
+              type: number
+              format: float
+        growth_trend:
+          type: object
+          properties:
+            labels:
+              type: array
+              items:
+                type: string
+            data:
+              type: array
+              items:
+                type: integer
+        demographics:
+          type: object
+          properties:
+            gender_ratio:
+              type: object
+              properties:
+                male:
+                  type: integer
+                female:
+                  type: integer
+            age_distribution:
+              type: object
+              additionalProperties:
+                type: integer
+        church_performance:
+          type: array
+          items:
+            type: object
+            properties:
+              church:
+                $ref: "#/components/schemas/ChurchSummary"
+              total_members:
+                type: integer
+              engagement_rate:
+                type: number
+                format: float
+              rank:
+                type: integer
+        priority_actions:
+          type: object
+          properties:
+            at_risk_members:
+              type: integer
+            incomplete_profiles:
+              type: integer
+            needs_welcome:
+              type: integer
+            upcoming_birthdays:
+              type: integer
+
+    # Common schemas
+    Pagination:
+      type: object
+      properties:
+        page:
+          type: integer
+          example: 1
+        limit:
+          type: integer
+          example: 50
+        total:
+          type: integer
+          example: 150
+        pages:
+          type: integer
+          example: 3
+        has_next:
+          type: boolean
+          example: true
+        has_prev:
+          type: boolean
+          example: false
+
+    Error:
+      type: object
+      properties:
+        detail:
+          type: string
+          example: "Resource not found"
+        error_code:
+          type: string
+          example: "RESOURCE_NOT_FOUND"
+
+    ValidationError:
+      type: object
+      properties:
+        detail:
+          type: string
+          example: "Validation failed"
+        error_code:
+          type: string
+          example: "VALIDATION_ERROR"
+        errors:
+          type: array
+          items:
+            type: object
+            properties:
+              field:
+                type: string
+                example: "email"
+              message:
+                type: string
+                example: "Invalid email format"
+              code:
+                type: string
+                example: "INVALID_FORMAT"
+
+tags:
+  - name: Authentication
+    description: User authentication and session management
+  - name: Members
+    description: Church member management operations
+  - name: Churches
+    description: Church management and statistics
+  - name: Events
+    description: Event and attendance management
+  - name: Analytics
+    description: Dashboard analytics and reporting
