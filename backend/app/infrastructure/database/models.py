@@ -89,6 +89,8 @@ class UserModel(Base):
     password_hash = Column(String(255), nullable=False)
     first_name = Column(String(100), nullable=False)
     last_name = Column(String(100), nullable=False)
+    role = Column(SQLEnum(UserRole), default=UserRole.MEMBER, nullable=False)
+    church_id = Column(Integer, ForeignKey("churches.id"), nullable=True, index=True)
     is_active = Column(Boolean, default=True, nullable=False)
     is_verified = Column(Boolean, default=False, nullable=False)
     last_login = Column(DateTime, nullable=True)
@@ -102,8 +104,14 @@ class UserModel(Base):
     )
 
     # Relationships
+    church = relationship("ChurchModel", backref="users")
     roles = relationship("RoleModel", secondary=user_roles, back_populates="users")
-    member_profile = relationship("MemberModel", back_populates="user", uselist=False)
+    member_profile = relationship(
+        "MemberModel",
+        foreign_keys="MemberModel.user_id",
+        back_populates="user",
+        uselist=False,
+    )
     created_members = relationship(
         "MemberModel", foreign_keys="MemberModel.created_by", back_populates="creator"
     )

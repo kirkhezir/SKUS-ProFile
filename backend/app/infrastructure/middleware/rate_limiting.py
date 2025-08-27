@@ -1,0 +1,67 @@
+"""
+Rate limiting middleware for API protection.
+Implements rate limiting to prevent abuse and protect against brute force attacks.
+"""
+
+from typing import Callable
+from fastapi import Request, Response, HTTPException, status
+from fastapi.responses import JSONResponse
+from slowapi import Limiter, _rate_limit_exceeded_handler
+from slowapi.util import get_remote_address
+from slowapi.errors import RateLimitExceeded
+from slowapi.middleware import SlowAPIMiddleware
+import logging
+
+logger = logging.getLogger(__name__)
+
+# Create limiter instance
+limiter = Limiter(key_func=get_remote_address)
+
+
+def get_rate_limiter():
+    """Get the rate limiter instance."""
+    return limiter
+
+
+def rate_limit_exceeded_handler(request: Request, exc: RateLimitExceeded):
+    """Custom rate limit exceeded handler."""
+    logger.warning(
+        f"Rate limit exceeded for {get_remote_address(request)}: {exc.detail}"
+    )
+
+    response = JSONResponse(
+        status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+        content={
+            "error": "Rate limit exceeded",
+            "detail": f"Too many requests. Limit: {exc.detail}",
+            "retry_after": exc.retry_after,
+        },
+    )
+    response.headers["Retry-After"] = str(exc.retry_after)
+    return response
+
+
+# Rate limiting decorators for different types of endpoints
+def auth_rate_limit():
+    """Rate limit for authentication endpoints - stricter limits"""
+    return limiter.limit("5/minute")  # 5 attempts per minute
+
+
+def api_rate_limit():
+    """Rate limit for general API endpoints"""
+    return limiter.limit("100/minute")  # 100 requests per minute
+
+
+def admin_rate_limit():
+    """Rate limit for admin endpoints"""
+    return limiter.limit("200/minute")  # Higher limit for admin users
+
+
+def public_rate_limit():
+    """Rate limit for public endpoints"""
+    return limiter.limit("50/minute")  # Lower limit for public access
+
+
+def upload_rate_limit():
+    """Rate limit for file upload endpoints"""
+    return limiter.limit("10/minute")  # Stricter limit for uploads

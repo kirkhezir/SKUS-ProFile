@@ -20,7 +20,7 @@ class SQLAlchemyUserRepository(IUserRepository):
     def __init__(self, session: Session):
         self.session = session
 
-    async def get_by_id(self, user_id: int) -> Optional[User]:
+    def get_by_id(self, user_id: int) -> Optional[User]:
         """Get user by ID."""
         user_model = (
             self.session.query(UserModel).filter(UserModel.id == user_id).first()
@@ -29,7 +29,7 @@ class SQLAlchemyUserRepository(IUserRepository):
             return self._to_domain_entity(user_model)
         return None
 
-    async def get_by_username(self, username: str) -> Optional[User]:
+    def get_by_username(self, username: str) -> Optional[User]:
         """Get user by username."""
         user_model = (
             self.session.query(UserModel).filter(UserModel.username == username).first()
@@ -38,7 +38,7 @@ class SQLAlchemyUserRepository(IUserRepository):
             return self._to_domain_entity(user_model)
         return None
 
-    async def get_by_email(self, email: str) -> Optional[User]:
+    def get_by_email(self, email: str) -> Optional[User]:
         """Get user by email."""
         user_model = (
             self.session.query(UserModel).filter(UserModel.email == email).first()
@@ -47,7 +47,7 @@ class SQLAlchemyUserRepository(IUserRepository):
             return self._to_domain_entity(user_model)
         return None
 
-    async def create(self, user: User) -> User:
+    def create(self, user: User) -> User:
         """Create a new user."""
         user_model = UserModel(
             username=user.username,
@@ -66,30 +66,23 @@ class SQLAlchemyUserRepository(IUserRepository):
 
         return self._to_domain_entity(user_model)
 
-    async def update(self, user: User) -> User:
+    def update(self, user_id: int, data: dict) -> Optional[User]:
         """Update an existing user."""
         user_model = (
-            self.session.query(UserModel).filter(UserModel.id == user.id).first()
+            self.session.query(UserModel).filter(UserModel.id == user_id).first()
         )
         if not user_model:
-            raise ValueError(f"User with id {user.id} not found")
+            return None
 
-        user_model.username = user.username
-        user_model.email = user.email
-        user_model.password_hash = user.password_hash
-        user_model.first_name = user.first_name
-        user_model.last_name = user.last_name
-        user_model.role = user.role
-        user_model.is_active = user.is_active
-        if hasattr(user, "church_id"):
-            user_model.church_id = user.church_id
-
+        for key, value in data.items():
+            if hasattr(user_model, key):
+                setattr(user_model, key, value)
         self.session.commit()
         self.session.refresh(user_model)
 
         return self._to_domain_entity(user_model)
 
-    async def delete(self, user_id: int) -> bool:
+    def delete(self, user_id: int) -> bool:
         """Delete a user."""
         user_model = (
             self.session.query(UserModel).filter(UserModel.id == user_id).first()
@@ -110,8 +103,9 @@ class SQLAlchemyUserRepository(IUserRepository):
             first_name=user_model.first_name,
             last_name=user_model.last_name,
             role=user_model.role,
+            church_id=user_model.church_id,
             is_active=user_model.is_active,
-            church_id=getattr(user_model, "church_id", None),
+            last_login=user_model.last_login,
             created_at=user_model.created_at,
             updated_at=user_model.updated_at,
         )
