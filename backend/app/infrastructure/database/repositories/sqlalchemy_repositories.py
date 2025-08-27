@@ -10,7 +10,7 @@ from sqlalchemy import select, update, delete, and_, or_, func, desc, asc
 from sqlalchemy.orm import selectinload, joinedload
 
 from app.domain.entities.user import User
-from app.domain.entities.member import Member, MemberStatus
+from app.domain.entities.member import Member, MembershipStatus
 from app.domain.entities.church import Church
 from app.domain.entities.event import Event, EventStatus
 from app.domain.entities.activity import Activity
@@ -222,7 +222,7 @@ class MemberRepository(BaseRepository, IMemberRepository):
         stmt = select(MemberModel).where(MemberModel.church_id == church_id)
 
         if active_only:
-            stmt = stmt.where(MemberModel.status == MemberStatus.ACTIVE)
+            stmt = stmt.where(MemberModel.status == MembershipStatus.ACTIVE)
 
         if created_after:
             stmt = stmt.where(MemberModel.created_at >= created_after)
@@ -241,7 +241,7 @@ class MemberRepository(BaseRepository, IMemberRepository):
         self,
         search_term: str,
         church_id: Optional[int] = None,
-        status: Optional[MemberStatus] = None,
+        status: Optional[MembershipStatus] = None,
         skip: int = 0,
         limit: int = 100,
     ) -> List[Member]:

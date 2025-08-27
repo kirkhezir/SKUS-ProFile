@@ -13,7 +13,7 @@ from alembic.runtime.migration import MigrationContext
 from alembic.script import ScriptDirectory
 from sqlalchemy import inspect
 
-from ..connection import db_config
+from app.config import settings
 
 logger = logging.getLogger(__name__)
 
@@ -36,7 +36,7 @@ class MigrationManager:
             Alembic config object
         """
         # Get the path to alembic.ini
-        backend_dir = Path(__file__).parent.parent.parent.parent
+        backend_dir = Path(__file__).parent.parent.parent.parent.parent
         alembic_ini_path = backend_dir / "alembic.ini"
 
         if not alembic_ini_path.exists():
@@ -47,7 +47,7 @@ class MigrationManager:
         config = Config(str(alembic_ini_path))
 
         # Set the database URL
-        database_url = db_config.get_database_url()
+        database_url = settings.database_url
         # Convert async URL to sync URL for Alembic
         if database_url.startswith("postgresql+asyncpg://"):
             database_url = database_url.replace(
@@ -130,7 +130,9 @@ class MigrationManager:
             Current revision or None if no migrations applied
         """
         try:
-            engine = db_config.get_engine().sync_engine
+            from sqlalchemy import create_engine
+
+            engine = create_engine(settings.database_url)
 
             with engine.connect() as connection:
                 context = MigrationContext.configure(connection)
@@ -269,7 +271,9 @@ class MigrationManager:
             True if schema is up to date
         """
         try:
-            engine = db_config.get_engine().sync_engine
+            from sqlalchemy import create_engine
+
+            engine = create_engine(settings.database_url)
 
             with engine.connect() as connection:
                 # Get current database schema
@@ -312,5 +316,7 @@ class MigrationManager:
             raise
 
 
-# Global migration manager instance
-migration_manager = MigrationManager()
+# Migration manager factory function
+def get_migration_manager() -> MigrationManager:
+    """Get migration manager instance."""
+    return MigrationManager()

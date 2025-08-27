@@ -252,7 +252,7 @@ class ActivityModel(Base):
     activity_type = Column(String(50), nullable=False, index=True)
     description = Column(Text, nullable=False)
     activity_date = Column(DateTime, nullable=False, default=func.now(), index=True)
-    metadata = Column(JSON, default=dict, nullable=False)
+    activity_metadata = Column(JSON, default=dict, nullable=False)
     logged_by = Column(Integer, ForeignKey("users.id"), nullable=False)
     created_at = Column(DateTime, default=func.now(), nullable=False)
 

@@ -5,7 +5,8 @@ Handles environment variables and application settings.
 
 import os
 from typing import Optional, List
-from pydantic import BaseSettings, validator
+from pydantic_settings import BaseSettings
+from pydantic import field_validator
 from functools import lru_cache
 
 
@@ -60,25 +61,19 @@ class Settings(BaseSettings):
     log_level: str = "INFO"
     log_format: str = "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
 
-    @validator("database_url", pre=True)
-    def assemble_db_connection(cls, v: Optional[str], values: dict) -> str:
+    @field_validator("database_url", mode="before")
+    @classmethod
+    def assemble_db_connection(cls, v: Optional[str]) -> str:
         """Build database URL from individual components if PostgreSQL is configured."""
         if isinstance(v, str) and v.startswith("sqlite"):
             return v
 
-        # Check if PostgreSQL settings are provided
-        postgres_server = values.get("postgres_server")
-        if postgres_server:
-            postgres_user = values.get("postgres_user")
-            postgres_password = values.get("postgres_password")
-            postgres_db = values.get("postgres_db")
-            postgres_port = values.get("postgres_port", 5432)
-
-            return f"postgresql://{postgres_user}:{postgres_password}@{postgres_server}:{postgres_port}/{postgres_db}"
-
+        # For PostgreSQL, we'll use environment variables directly
+        # This is a simplified version for now
         return v or "sqlite:///./test.db"
 
-    @validator("cors_origins", pre=True)
+    @field_validator("cors_origins", mode="before")
+    @classmethod
     def assemble_cors_origins(cls, v: Optional[str]) -> List[str]:
         """Parse CORS origins from comma-separated string."""
         if isinstance(v, str) and not v.startswith("["):

@@ -9,8 +9,8 @@ from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from jose import JWTError, jwt
 
-from app.config import settings
-from app.infrastructure.database.database import SessionLocal
+from app.config import get_settings
+from app.infrastructure.database.database import get_db as get_database_session
 from app.infrastructure.security.jwt_handler import JWTHandler
 from app.domain.entities.user import User
 from app.infrastructure.database.repositories.sqlalchemy_user_repository import (
@@ -22,6 +22,9 @@ from app.application.services.auth_service import AuthService
 # Security scheme for JWT tokens
 security = HTTPBearer()
 
+# Get settings instance
+settings = get_settings()
+
 # JWT handler instance
 jwt_handler = JWTHandler()
 
@@ -29,13 +32,9 @@ jwt_handler = JWTHandler()
 def get_db() -> Generator[Session, None, None]:
     """
     Database dependency.
-    Creates a database session for each request and closes it after use.
+    Creates a database session for each request.
     """
-    db = SessionLocal()
-    try:
-        yield db
-    finally:
-        db.close()
+    yield from get_database_session()
 
 
 def get_user_repository(db: Session = Depends(get_db)) -> SQLAlchemyUserRepository:
@@ -77,8 +76,8 @@ async def get_current_user(
         # Decode JWT token
         payload = jwt.decode(
             credentials.credentials,
-            settings.secret_key,
-            algorithms=[settings.algorithm],
+            settings.SECRET_KEY,
+            algorithms=[settings.ALGORITHM],
         )
         username: str = payload.get("sub")
         if username is None:
@@ -204,9 +203,9 @@ class DependencyContainer:
     """
 
     @staticmethod
-    def get_database_session() -> Generator[Session, None, None]:
+    def get_database_session():
         """Get database session dependency."""
-        return get_db()
+        return get_db
 
     @staticmethod
     def get_current_user_dependency():

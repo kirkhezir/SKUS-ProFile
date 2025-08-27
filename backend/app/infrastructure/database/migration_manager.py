@@ -10,27 +10,26 @@ from alembic.config import Config
 from alembic.script import ScriptDirectory
 from alembic.runtime.migration import MigrationContext
 from sqlalchemy import text
-from app.infrastructure.database.connection import DatabaseConnection
+from app.config import settings
 
 
 class MigrationManager:
     """Manages database migrations using Alembic"""
 
-    def __init__(self, database_connection: DatabaseConnection):
-        self.db = database_connection
+    def __init__(self):
         self.alembic_config = self._setup_alembic_config()
 
     def _setup_alembic_config(self) -> Config:
         """Setup Alembic configuration"""
         # Get the path to alembic.ini
-        backend_dir = Path(__file__).parent.parent.parent.parent
+        backend_dir = Path(__file__).parent.parent.parent.parent.parent
         alembic_ini_path = backend_dir / "alembic.ini"
 
         # Create Alembic config
         config = Config(str(alembic_ini_path))
 
-        # Set the database URL
-        config.set_main_option("sqlalchemy.url", str(self.db.database_url))
+        # Set the database URL from settings
+        config.set_main_option("sqlalchemy.url", settings.database_url)
 
         # Set the script location
         migrations_dir = Path(__file__).parent / "migrations"
