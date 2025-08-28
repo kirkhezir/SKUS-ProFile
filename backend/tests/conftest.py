@@ -17,8 +17,8 @@ from app.infrastructure.database.database import get_db
 from app.infrastructure.security.jwt_service import JWTAuthenticationService
 
 
-# Test database URL (file-based SQLite for better transaction handling)
-TEST_DATABASE_URL = "sqlite:///./test_temp.db"
+# Test database URL (in-memory SQLite for better cleanup)
+TEST_DATABASE_URL = "sqlite:///:memory:"
 
 # Create test engine with special configuration for SQLite
 test_engine = create_engine(
@@ -26,7 +26,8 @@ test_engine = create_engine(
     connect_args={
         "check_same_thread": False,
     },
-    echo=True,  # Add echo for debugging
+    poolclass=StaticPool,
+    echo=False,  # Reduce noise in test output
 )
 
 TestingSessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=test_engine)
@@ -43,12 +44,6 @@ def event_loop() -> Generator[asyncio.AbstractEventLoop, None, None]:
 @pytest.fixture(scope="function")
 def db_session():
     """Create a test database session."""
-    import os
-
-    # Remove existing test database if it exists
-    if os.path.exists("./test_temp.db"):
-        os.remove("./test_temp.db")
-
     # Create tables
     Base.metadata.create_all(bind=test_engine)
 
@@ -57,11 +52,15 @@ def db_session():
     try:
         yield session
     finally:
-        session.close()
-        # Drop tables and clean up
-        Base.metadata.drop_all(bind=test_engine)
-        if os.path.exists("./test_temp.db"):
-            os.remove("./test_temp.db")
+        try:
+            session.close()
+        except:
+            pass
+        try:
+            # Drop tables
+            Base.metadata.drop_all(bind=test_engine)
+        except:
+            pass
 
 
 @pytest.fixture(scope="function")
@@ -130,10 +129,11 @@ async def async_client(db_session):
 
     app.dependency_overrides[get_db] = override_get_db
 
-    async with AsyncClient(app=app, base_url="http://test") as ac:
-        yield ac
-
-    app.dependency_overrides.clear()
+    try:
+        async with AsyncClient(app=app, base_url="http://test") as ac:
+            yield ac
+    finally:
+        app.dependency_overrides.clear()
 
 
 @pytest.fixture
@@ -149,9 +149,8 @@ def auth_headers(jwt_service):
     def _auth_headers(user_id: int = 1, role: str = "CHURCH_ADMIN"):
         token = jwt_service.create_access_token(
             user_id=user_id,
-            username="testuser",
             email="test@example.com",
-            role=role,
+            permissions=[],
             church_id=1,
         )
         return {"Authorization": f"Bearer {token}"}

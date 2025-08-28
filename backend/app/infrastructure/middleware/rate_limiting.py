@@ -29,15 +29,28 @@ def rate_limit_exceeded_handler(request: Request, exc: RateLimitExceeded):
         f"Rate limit exceeded for {get_remote_address(request)}: {exc.detail}"
     )
 
+    # Calculate retry_after from the rate limit string
+    retry_after = 60  # Default to 60 seconds
+    try:
+        # Parse the detail to extract time window
+        if "minute" in exc.detail:
+            retry_after = 60
+        elif "hour" in exc.detail:
+            retry_after = 3600
+        elif "day" in exc.detail:
+            retry_after = 86400
+    except:
+        pass
+
     response = JSONResponse(
         status_code=status.HTTP_429_TOO_MANY_REQUESTS,
         content={
             "error": "Rate limit exceeded",
             "detail": f"Too many requests. Limit: {exc.detail}",
-            "retry_after": exc.retry_after,
+            "retry_after": retry_after,
         },
     )
-    response.headers["Retry-After"] = str(exc.retry_after)
+    response.headers["Retry-After"] = str(retry_after)
     return response
 
 

@@ -146,7 +146,7 @@ def logout(
 
 
 @api_rate_limit()
-def get_current_user_dependency(
+async def get_current_user_dependency(
     request: Request,
     credentials: HTTPAuthorizationCredentials = Depends(security),
     db: Session = Depends(get_db),
@@ -172,7 +172,7 @@ def get_current_user_dependency(
             )
 
         # Get user from database
-        user = auth_service.user_repository.get_by_id(user_id)
+        user = await auth_service.user_repository.get_by_id(user_id)
         if not user or not user.is_active:
             raise HTTPException(
                 status_code=status.HTTP_401_UNAUTHORIZED,
@@ -214,7 +214,7 @@ def get_current_user_dependency(
 
 @router.get("/me", response_model=UserResponse)
 @api_rate_limit()
-def get_current_user_info(
+async def get_current_user_info(
     request: Request, current_user: UserResponse = Depends(get_current_user_dependency)
 ):
     """
