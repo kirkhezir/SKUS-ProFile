@@ -21,17 +21,17 @@ class AuthService:
         self.user_repository = user_repository
         self.jwt_handler = jwt_handler
 
-    def get_user_by_username(self, username: str) -> Optional[User]:
+    async def get_user_by_username(self, username: str) -> Optional[User]:
         """Get user by username."""
-        return self.user_repository.get_user_by_username(username)
+        return await self.user_repository.get_by_username(username)
 
-    def get_user_by_email(self, email: str) -> Optional[User]:
+    async def get_user_by_email(self, email: str) -> Optional[User]:
         """Get user by email."""
-        return self.user_repository.get_user_by_email(email)
+        return await self.user_repository.get_by_email(email)
 
-    def authenticate_user(self, username: str, password: str) -> Optional[User]:
+    async def authenticate_user(self, username: str, password: str) -> Optional[User]:
         """Authenticate user with username and password."""
-        user = self.user_repository.get_by_username(username)
+        user = await self.user_repository.get_by_username(username)
         if user and self.jwt_handler.verify_password(password, user.password_hash):
             return user
         return None

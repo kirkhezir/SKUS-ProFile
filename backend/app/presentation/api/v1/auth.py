@@ -33,7 +33,7 @@ limiter = get_rate_limiter()
 
 @router.post("/login", response_model=LoginResponse)
 @auth_rate_limit()
-def login(
+async def login(
     request: Request,
     login_data: LoginRequest,
     db: Session = Depends(get_db),
@@ -54,7 +54,7 @@ def login(
             )
 
         # Authenticate user
-        user = auth_service.authenticate_user(username, login_data.password)
+        user = await auth_service.authenticate_user(username, login_data.password)
 
         if not user:
             raise HTTPException(
@@ -104,7 +104,7 @@ def login(
 
         # Update last login
         user.last_login = datetime.utcnow()
-        auth_service.user_repository.update(user.id, {"last_login": user.last_login})
+        await auth_service.user_repository.update(user)
 
         return LoginResponse(
             access_token=access_token,

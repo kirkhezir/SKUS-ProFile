@@ -16,16 +16,25 @@ class TestAuthenticationAPI:
 
     def test_login_success(self, client: TestClient, db_session):
         """Test successful login."""
+        # Create test church first
+        from app.infrastructure.database.models import ChurchModel
+
+        test_church = ChurchModel(
+            name="Test Church", address="123 Test St", is_active=True
+        )
+        db_session.add(test_church)
+        db_session.commit()
+
         # Create test user
         test_user = UserModel(
             username="testuser",
             email="test@example.com",
-            password_hash="$2b$12$LQv3c1yqBWVHxkd0LHAkCOYz6TtxMQJqhN8/LewFaVQy/KVFfqrki",  # "password"
+            password_hash="$2b$12$n93YfY9WQICYHi8JeF04HuwR2U9u8IkastaHNhzzNEXm8q23jDIUm",  # "password"
             first_name="Test",
             last_name="User",
             role="MEMBER",
             is_active=True,
-            church_id=1,
+            church_id=test_church.id,
         )
         db_session.add(test_user)
         db_session.commit()
@@ -35,6 +44,9 @@ class TestAuthenticationAPI:
             "/api/v1/auth/login",
             json={"username": "testuser", "password": "password", "remember_me": False},
         )
+
+        print(f"Response status: {response.status_code}")
+        print(f"Response content: {response.text}")
 
         assert response.status_code == 200
         data = response.json()
