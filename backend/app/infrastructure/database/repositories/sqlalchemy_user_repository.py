@@ -3,7 +3,7 @@ SQLAlchemy User Repository implementation.
 Provides user data access operations.
 """
 
-from typing import Optional
+from typing import Optional, List
 from sqlalchemy.orm import Session
 from sqlalchemy import and_
 
@@ -20,7 +20,7 @@ class SQLAlchemyUserRepository(IUserRepository):
     def __init__(self, session: Session):
         self.session = session
 
-    def get_by_id(self, user_id: int) -> Optional[User]:
+    async def get_by_id(self, user_id: int) -> Optional[User]:
         """Get user by ID."""
         user_model = (
             self.session.query(UserModel).filter(UserModel.id == user_id).first()
@@ -29,7 +29,7 @@ class SQLAlchemyUserRepository(IUserRepository):
             return self._to_domain_entity(user_model)
         return None
 
-    def get_by_username(self, username: str) -> Optional[User]:
+    async def get_by_username(self, username: str) -> Optional[User]:
         """Get user by username."""
         user_model = (
             self.session.query(UserModel).filter(UserModel.username == username).first()
@@ -38,7 +38,7 @@ class SQLAlchemyUserRepository(IUserRepository):
             return self._to_domain_entity(user_model)
         return None
 
-    def get_by_email(self, email: str) -> Optional[User]:
+    async def get_by_email(self, email: str) -> Optional[User]:
         """Get user by email."""
         user_model = (
             self.session.query(UserModel).filter(UserModel.email == email).first()
@@ -47,7 +47,7 @@ class SQLAlchemyUserRepository(IUserRepository):
             return self._to_domain_entity(user_model)
         return None
 
-    def create(self, user: User) -> User:
+    async def create(self, user: User) -> User:
         """Create a new user."""
         user_model = UserModel(
             username=user.username,
@@ -66,23 +66,29 @@ class SQLAlchemyUserRepository(IUserRepository):
 
         return self._to_domain_entity(user_model)
 
-    def update(self, user_id: int, data: dict) -> Optional[User]:
+    async def update(self, user: User) -> User:
         """Update an existing user."""
         user_model = (
-            self.session.query(UserModel).filter(UserModel.id == user_id).first()
+            self.session.query(UserModel).filter(UserModel.id == user.id).first()
         )
         if not user_model:
-            return None
+            raise ValueError(f"User with id {user.id} not found")
 
-        for key, value in data.items():
-            if hasattr(user_model, key):
-                setattr(user_model, key, value)
+        user_model.username = user.username
+        user_model.email = user.email
+        user_model.password_hash = user.password_hash
+        user_model.first_name = user.first_name
+        user_model.last_name = user.last_name
+        user_model.role = user.role
+        user_model.is_active = user.is_active
+        user_model.church_id = getattr(user, "church_id", None)
+
         self.session.commit()
         self.session.refresh(user_model)
 
         return self._to_domain_entity(user_model)
 
-    def delete(self, user_id: int) -> bool:
+    async def delete(self, user_id: int) -> bool:
         """Delete a user."""
         user_model = (
             self.session.query(UserModel).filter(UserModel.id == user_id).first()
@@ -92,6 +98,30 @@ class SQLAlchemyUserRepository(IUserRepository):
             self.session.commit()
             return True
         return False
+
+    async def get_by_church(
+        self, church_id: int, skip: int = 0, limit: int = 100
+    ) -> List[User]:
+        """Get users by church with pagination."""
+        user_models = (
+            self.session.query(UserModel)
+            .filter(UserModel.church_id == church_id)
+            .offset(skip)
+            .limit(limit)
+            .all()
+        )
+        return [self._to_domain_entity(user_model) for user_model in user_models]
+
+    async def get_by_password_reset_token(self, token: str) -> Optional[User]:
+        """Get user by password reset token."""
+        user_model = (
+            self.session.query(UserModel)
+            .filter(UserModel.password_reset_token == token)
+            .first()
+        )
+        if user_model:
+            return self._to_domain_entity(user_model)
+        return None
 
     def _to_domain_entity(self, user_model: UserModel) -> User:
         """Convert UserModel to User domain entity."""
