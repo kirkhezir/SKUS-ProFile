@@ -27,7 +27,10 @@ export default function App() {
   useEffect(() => {
     // Only save preference on desktop to avoid mobile states being persisted
     if (window.innerWidth >= 1024) {
-      localStorage.setItem('sidebarCollapsed', JSON.stringify(sidebarCollapsed));
+      localStorage.setItem(
+        'sidebarCollapsed',
+        JSON.stringify(sidebarCollapsed)
+      );
     }
   }, [sidebarCollapsed]);
 
@@ -49,7 +52,8 @@ export default function App() {
       } else {
         // On desktop, default to expanded but respect user preference
         // Only auto-expand if user hasn't manually collapsed
-        const userCollapsedPreference = localStorage.getItem('sidebarCollapsed');
+        const userCollapsedPreference =
+          localStorage.getItem('sidebarCollapsed');
         if (userCollapsedPreference === null) {
           setSidebarCollapsed(false);
         }
@@ -96,9 +100,8 @@ export default function App() {
           flex
           flex-col
           min-h-screen
-          ${sidebarCollapsed
-            ? 'ml-0 sm:ml-0 lg:ml-16'
-            : 'ml-0 sm:ml-0 lg:ml-64'
+          ${
+            sidebarCollapsed ? 'ml-0 sm:ml-0 lg:ml-16' : 'ml-0 sm:ml-0 lg:ml-64'
           }
         `}
       >
@@ -145,12 +148,17 @@ export default function App() {
                   alt="SKUS"
                   className="h-8 w-auto object-contain filter brightness-110 contrast-110 saturate-150"
                 />
-                <span className="text-lg font-semibold text-gray-900">ProFile</span>
+                <span className="text-lg font-semibold text-gray-900">
+                  ProFile
+                </span>
               </div>
             </div>
 
             {/* Mobile user profile - simplified */}
-            <button className="p-1 rounded-full hover:bg-gray-100 transition-colors duration-200" aria-label="User menu">
+            <button
+              className="p-1 rounded-full hover:bg-gray-100 transition-colors duration-200"
+              aria-label="User menu"
+            >
               <div className="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center text-white font-semibold text-sm">
                 A
               </div>

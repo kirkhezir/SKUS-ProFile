@@ -100,7 +100,7 @@ const navigationItems = [
 /**
  * Sidebar Component
  * Responsive navigation sidebar with collapsible functionality
- * 
+ *
  * @param {boolean} collapsed - Whether the sidebar is collapsed
  * @param {function} setCollapsed - Function to toggle sidebar collapse
  * @param {boolean} isMobile - Whether the current screen is mobile
@@ -118,10 +118,18 @@ const Sidebar = ({ collapsed, setCollapsed, isMobile }) => {
   const [hoveredProfile, setHoveredProfile] = useState(false);
   const [hoveredExpandButton, setHoveredExpandButton] = useState(false);
   const [hoveredCloseButton, setHoveredCloseButton] = useState(false);
-  const [tooltipPosition, setTooltipPosition] = useState({ top: 0, item: null });
-  const [profileTooltipPosition, setProfileTooltipPosition] = useState({ top: 0 });
-  const [expandButtonTooltipPosition, setExpandButtonTooltipPosition] = useState({ top: 0 });
-  const [closeButtonTooltipPosition, setCloseButtonTooltipPosition] = useState({ top: 0 });
+  const [tooltipPosition, setTooltipPosition] = useState({
+    top: 0,
+    item: null,
+  });
+  const [profileTooltipPosition, setProfileTooltipPosition] = useState({
+    top: 0,
+  });
+  const [expandButtonTooltipPosition, setExpandButtonTooltipPosition] =
+    useState({ top: 0 });
+  const [closeButtonTooltipPosition, setCloseButtonTooltipPosition] = useState({
+    top: 0,
+  });
 
   // Detect if device supports hover (not touch-only)
   const [supportsHover, setSupportsHover] = useState(true);
@@ -153,13 +161,13 @@ const Sidebar = ({ collapsed, setCollapsed, isMobile }) => {
   /**
    * Check if a navigation path is currently active
    */
-  const isActive = (path) => location.pathname === path;
+  const isActive = path => location.pathname === path;
 
   /**
    * Handle keyboard navigation
    */
   useEffect(() => {
-    const handleKeyDown = (event) => {
+    const handleKeyDown = event => {
       if (event.key === 'Escape' && isMobile && !collapsed) {
         setCollapsed(true);
       }
@@ -178,12 +186,12 @@ const Sidebar = ({ collapsed, setCollapsed, isMobile }) => {
     let startX = 0;
     let startY = 0;
 
-    const handleTouchStart = (e) => {
+    const handleTouchStart = e => {
       startX = e.touches[0].clientX;
       startY = e.touches[0].clientY;
     };
 
-    const handleTouchEnd = (e) => {
+    const handleTouchEnd = e => {
       const endX = e.changedTouches[0].clientX;
       const endY = e.changedTouches[0].clientY;
       const deltaX = startX - endX;
@@ -250,13 +258,14 @@ const Sidebar = ({ collapsed, setCollapsed, isMobile }) => {
           ${isMobile ? 'sidebar-mobile' : ''}
           ${isTablet ? 'sidebar-tablet-landscape' : ''}
           custom-scrollbar
-          ${isMobile
-            ? `w-72 sm:w-80 ${collapsed ? '-translate-x-full' : 'translate-x-0'} z-40`
-            : isTablet
-              ? `w-72 ${collapsed ? '-translate-x-full lg:translate-x-0 lg:w-16' : 'translate-x-0'} z-40 lg:z-30`
-              : collapsed
-                ? 'w-16 translate-x-0 z-30'
-                : 'w-64 translate-x-0 z-30'
+          ${
+            isMobile
+              ? `w-72 sm:w-80 ${collapsed ? '-translate-x-full' : 'translate-x-0'} z-40`
+              : isTablet
+                ? `w-72 ${collapsed ? '-translate-x-full lg:translate-x-0 lg:w-16' : 'translate-x-0'} z-40 lg:z-30`
+                : collapsed
+                  ? 'w-16 translate-x-0 z-30'
+                  : 'w-64 translate-x-0 z-30'
           }
           ${!isDesktop ? 'safe-area-inset-left' : ''}
         `}
@@ -265,18 +274,20 @@ const Sidebar = ({ collapsed, setCollapsed, isMobile }) => {
         aria-hidden={collapsed && (isMobile || isTablet)}
       >
         {/* Header */}
-        <header className={`
+        <header
+          className={`
           flex 
           items-center 
           ${!isDesktop ? 'h-14' : 'h-16'}
           ${collapsed && isDesktop ? 'px-2' : 'px-4'}
           border-b 
           border-gray-200
-          ${(collapsed && isDesktop) ? 'justify-center' : 'justify-between'}
+          ${collapsed && isDesktop ? 'justify-center' : 'justify-between'}
           flex-shrink-0
           relative
           ${!isDesktop ? 'safe-area-inset-top' : ''}
-        `}>
+        `}
+        >
           {/* Logo - Full size when expanded or on mobile/tablet */}
           {(!collapsed || !isDesktop) && (
             <div className="flex items-center justify-center space-x-3 min-w-0">
@@ -292,16 +303,16 @@ const Sidebar = ({ collapsed, setCollapsed, isMobile }) => {
           )}
 
           {/* Logo - Compact size when collapsed on desktop */}
-          {(collapsed && isDesktop) && (
+          {collapsed && isDesktop && (
             <div className="flex items-center justify-center w-full">
               <div
                 className="group relative flex items-center justify-center w-12 h-12 rounded-lg hover:bg-gray-100 transition-all duration-200 cursor-pointer"
                 onClick={handleToggle}
-                onMouseEnter={(e) => {
+                onMouseEnter={e => {
                   if (supportsHover) {
                     const rect = e.currentTarget.getBoundingClientRect();
                     setExpandButtonTooltipPosition({
-                      top: rect.top + (rect.height / 2)
+                      top: rect.top + rect.height / 2,
                     });
                     setHoveredExpandButton(true);
                   }
@@ -329,9 +340,24 @@ const Sidebar = ({ collapsed, setCollapsed, isMobile }) => {
                   stroke="currentColor"
                   aria-hidden="true"
                 >
-                  <path d="M21.97 15V9C21.97 4 19.97 2 14.97 2H8.96997C3.96997 2 1.96997 4 1.96997 9V15C1.96997 20 3.96997 22 8.96997 22H14.97C19.97 22 21.97 20 21.97 15Z" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                  <path d="M14.97 2V22" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                  <path d="M7.96997 9.43994L10.53 11.9999L7.96997 14.5599" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                  <path
+                    d="M21.97 15V9C21.97 4 19.97 2 14.97 2H8.96997C3.96997 2 1.96997 4 1.96997 9V15C1.96997 20 3.96997 22 8.96997 22H14.97C19.97 22 21.97 20 21.97 15Z"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M14.97 2V22"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M7.96997 9.43994L10.53 11.9999L7.96997 14.5599"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
                 </svg>
               </div>
             </div>
@@ -358,12 +384,12 @@ const Sidebar = ({ collapsed, setCollapsed, isMobile }) => {
                 touch-manipulation
               "
               onClick={handleToggle}
-              onMouseEnter={(e) => {
+              onMouseEnter={e => {
                 if (supportsHover) {
                   const rect = e.currentTarget.getBoundingClientRect();
                   setCloseButtonTooltipPosition({
-                    top: rect.top + (rect.height / 2),
-                    left: rect.right + 10
+                    top: rect.top + rect.height / 2,
+                    left: rect.right + 10,
                   });
                   setHoveredCloseButton(true);
                 }
@@ -391,35 +417,56 @@ const Sidebar = ({ collapsed, setCollapsed, isMobile }) => {
                 stroke="currentColor"
                 aria-hidden="true"
               >
-                <path d="M21.97 15V9C21.97 4 19.97 2 14.97 2H8.96997C3.96997 2 1.96997 4 1.96997 9V15C1.96997 20 3.96997 22 8.96997 22H14.97C19.97 22 21.97 20 21.97 15Z" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                <path d="M7.96997 2V22" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                <path d="M14.97 9.43994L12.41 11.9999L14.97 14.5599" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                <path
+                  d="M21.97 15V9C21.97 4 19.97 2 14.97 2H8.96997C3.96997 2 1.96997 4 1.96997 9V15C1.96997 20 3.96997 22 8.96997 22H14.97C19.97 22 21.97 20 21.97 15Z"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M7.96997 2V22"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M14.97 9.43994L12.41 11.9999L14.97 14.5599"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
               </svg>
             </button>
           )}
         </header>
 
         {/* Navigation */}
-        <nav className={`
+        <nav
+          className={`
           flex-1 overflow-y-auto py-4 min-h-0
           ${isMobile ? 'max-h-[calc(100dvh-7rem)]' : isTablet ? 'max-h-[calc(100dvh-7.5rem)]' : ''}
           ${!isDesktop ? 'safe-area-inset-bottom' : ''}
           navigation
           custom-scrollbar
           smooth-scroll
-        `} role="menubar">
-          <ul className={`space-y-1 ${collapsed && isDesktop ? 'px-1' : 'px-3'}`} role="none">
-            {navigationItems.map((item) => (
+        `}
+          role="menubar"
+        >
+          <ul
+            className={`space-y-1 ${collapsed && isDesktop ? 'px-1' : 'px-3'}`}
+            role="none"
+          >
+            {navigationItems.map(item => (
               <li key={item.path} role="none">
                 <Link
                   to={item.path}
                   onClick={handleNavClick}
-                  onMouseEnter={(e) => {
+                  onMouseEnter={e => {
                     if (collapsed && isDesktop && supportsHover) {
                       const rect = e.currentTarget.getBoundingClientRect();
                       setTooltipPosition({
-                        top: rect.top + (rect.height / 2),
-                        item: item.path
+                        top: rect.top + rect.height / 2,
+                        item: item.path,
                       });
                       setHoveredItem(item.path);
                     }
@@ -444,20 +491,23 @@ const Sidebar = ({ collapsed, setCollapsed, isMobile }) => {
                     focus:ring-offset-1
                     touch-manipulation
                     min-h-[44px]
-                    ${isActive(item.path)
-                      ? 'bg-blue-50 text-blue-700 shadow-sm'
-                      : 'text-gray-700 hover:bg-gray-100 hover:text-gray-900'
+                    ${
+                      isActive(item.path)
+                        ? 'bg-blue-50 text-blue-700 shadow-sm'
+                        : 'text-gray-700 hover:bg-gray-100 hover:text-gray-900'
                     }
                     ${collapsed && isDesktop ? 'w-12 h-12' : ''}
                   `}
                   role="menuitem"
                   aria-current={isActive(item.path) ? 'page' : undefined}
                 >
-                  <div className={`
+                  <div
+                    className={`
                     flex-shrink-0
                     ${collapsed && isDesktop ? 'flex items-center justify-center' : ''}
                     ${isActive(item.path) ? 'text-blue-600' : 'text-gray-400 group-hover:text-gray-600'}
-                  `}>
+                  `}
+                  >
                     {item.icon}
                   </div>
 
@@ -473,26 +523,29 @@ const Sidebar = ({ collapsed, setCollapsed, isMobile }) => {
         </nav>
 
         {/* User Profile Section */}
-        <footer className={`
+        <footer
+          className={`
           border-t 
           border-gray-200 
           ${collapsed && isDesktop ? 'p-2' : 'p-4'}
-          ${(collapsed && isDesktop) ? 'flex items-center justify-center' : ''}
+          ${collapsed && isDesktop ? 'flex items-center justify-center' : ''}
           flex-shrink-0
           ${!isDesktop ? 'min-h-[4rem] safe-area-inset-bottom' : ''}
-        `}>
+        `}
+        >
           <div
             className={`
-              ${collapsed && isDesktop
-                ? 'group relative flex items-center justify-center w-12 h-12 rounded-lg hover:bg-gray-100 transition-all duration-200 cursor-pointer'
-                : 'flex items-center space-x-3'
+              ${
+                collapsed && isDesktop
+                  ? 'group relative flex items-center justify-center w-12 h-12 rounded-lg hover:bg-gray-100 transition-all duration-200 cursor-pointer'
+                  : 'flex items-center space-x-3'
               }
             `}
-            onMouseEnter={(e) => {
+            onMouseEnter={e => {
               if (collapsed && isDesktop && supportsHover) {
                 const rect = e.currentTarget.getBoundingClientRect();
                 setProfileTooltipPosition({
-                  top: rect.top + (rect.height / 2)
+                  top: rect.top + rect.height / 2,
                 });
                 setHoveredProfile(true);
               }
@@ -543,7 +596,7 @@ const Sidebar = ({ collapsed, setCollapsed, isMobile }) => {
       {collapsed && isDesktop && supportsHover && (
         <div className="fixed pointer-events-none z-50">
           {/* Navigation tooltips */}
-          {navigationItems.map((item) => (
+          {navigationItems.map(item => (
             <div
               key={`tooltip-${item.path}`}
               className={`
