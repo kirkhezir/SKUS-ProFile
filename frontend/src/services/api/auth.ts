@@ -125,6 +125,14 @@ export class AuthService {
   }
 
   /**
+   * Get current user information from API
+   */
+  async me(): Promise<User> {
+    const response = await apiClient.get<User>('/auth/me');
+    return response.data;
+  }
+
+  /**
    * Clear all authentication data
    */
   clearAuth(): void {
