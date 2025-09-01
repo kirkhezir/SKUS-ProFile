@@ -3,12 +3,17 @@ import { Routes, Route } from 'react-router-dom';
 
 // Pages
 import Members from './pages/Members.tsx';
-import Dashboard from './pages/Dashboard_test';
+import Dashboard from './pages/Dashboard';
 import Events from './pages/Events';
 import Settings from './pages/Settings';
 
 // Components
 import Sidebar from './components/Sidebar';
+import NotificationContainer from './components/NotificationContainer';
+import DevTools from './components/DevTools';
+
+// Hooks
+import { usePreferenceSync, useThemeManager } from './hooks/usePreferences';
 
 /**
  * Main App Component
@@ -16,6 +21,11 @@ import Sidebar from './components/Sidebar';
  */
 export default function App() {
   console.log('App component rendering...');
+
+  // Initialize preference synchronization
+  usePreferenceSync();
+  useThemeManager(); // Initialize theme management
+
   const [sidebarCollapsed, setSidebarCollapsed] = useState(() => {
     // Initialize from localStorage or default to false for desktop
     const saved = localStorage.getItem('sidebarCollapsed');
@@ -181,6 +191,12 @@ export default function App() {
           </Routes>
         </div>
       </main>
+
+      {/* Global notification container */}
+      <NotificationContainer />
+
+      {/* Developer tools (only in development) */}
+      <DevTools />
     </div>
   );
 }
