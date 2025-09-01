@@ -86,7 +86,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
             ref={ref}
             id={inputId}
             disabled={disabled}
-            aria-invalid={error ? true : false}
+            {...(error ? { 'aria-invalid': 'true' } : {})}
             aria-describedby={
               error 
                 ? `${inputId}-error` 

@@ -1,8 +1,8 @@
-import React, { useState, useEffect } from 'react';
-import { Routes, Route, useLocation } from 'react-router-dom';
+import { useState, useEffect } from 'react';
+import { Routes, Route } from 'react-router-dom';
 
 // Pages
-import Members from './pages/Members';
+import Members from './pages/Members.tsx';
 import Dashboard from './pages/Dashboard';
 import Events from './pages/Events';
 import Settings from './pages/Settings';
@@ -15,7 +15,6 @@ import Sidebar from './components/Sidebar';
  * Handles routing and global layout state
  */
 export default function App() {
-  const location = useLocation();
   const [sidebarCollapsed, setSidebarCollapsed] = useState(() => {
     // Initialize from localStorage or default to false for desktop
     const saved = localStorage.getItem('sidebarCollapsed');
@@ -39,7 +38,6 @@ export default function App() {
     const handleResize = () => {
       const mobile = window.innerWidth < 640; // sm breakpoint
       const tablet = window.innerWidth >= 640 && window.innerWidth < 1024; // lg breakpoint
-      const isSmallScreen = window.innerWidth < 1024;
 
       setIsMobile(mobile);
 
@@ -81,10 +79,15 @@ export default function App() {
 
       {/* Mobile/Tablet overlay */}
       {(isMobile || window.innerWidth < 1024) && !sidebarCollapsed && (
-        <div
-          className="fixed inset-0 bg-black bg-opacity-50 z-20 lg:hidden"
+        <button
+          type="button"
+          className="fixed inset-0 bg-black bg-opacity-50 z-20 lg:hidden cursor-default"
           onClick={() => setSidebarCollapsed(true)}
-          onTouchStart={() => setSidebarCollapsed(true)}
+          onKeyDown={(e) => {
+            if (e.key === 'Escape') {
+              setSidebarCollapsed(true);
+            }
+          }}
           aria-label="Close sidebar"
         />
       )}

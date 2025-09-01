@@ -76,7 +76,7 @@ const Select = forwardRef<HTMLSelectElement, SelectProps>(
             ref={ref}
             id={selectId}
             disabled={disabled}
-            aria-invalid={!!error}
+            {...(error ? { 'aria-invalid': 'true' } : {})}
             aria-describedby={
               error 
                 ? `${selectId}-error` 

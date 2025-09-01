@@ -4,7 +4,7 @@ import React from 'react';
  * Events Page Component
  * Displays events management interface
  */
-const Events = () => {
+const Events: React.FC = () => {
   return (
     <div className="flex-1 p-6">
       <div className="max-w-7xl mx-auto">
