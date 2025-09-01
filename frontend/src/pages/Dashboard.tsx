@@ -1,11 +1,9 @@
 import { useEffect, useState, useMemo } from 'react';
-// @ts-expect-error - Legacy API module without types
-import { api } from '../services/api';
-import { 
-  DashboardStats, 
-  DashboardCharts, 
-  DashboardHeader, 
-  DashboardLoading 
+import {
+  DashboardStats,
+  DashboardCharts,
+  DashboardHeader,
+  DashboardLoading,
 } from '../components/dashboard';
 import { Container } from '../components/layout';
 import { CHURCHES, sampleMembers, type Member } from '../types/dashboard';
@@ -15,22 +13,11 @@ export default function Dashboard() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    api
-      .get('members/')
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      .then((res: any) => {
-        if (res.data && res.data.length > 0) {
-          setMembers(res.data);
-        } else {
-          setMembers(sampleMembers);
-        }
-        setLoading(false);
-      })
-      .catch(() => {
-        // If API fails, show UI with sample data
-        setMembers(sampleMembers);
-        setLoading(false);
-      });
+    // Simplified: Just use sample data immediately for testing
+    console.log('Dashboard useEffect running...');
+    setMembers(sampleMembers);
+    setLoading(false);
+    console.log('Dashboard loaded with sample data');
   }, []);
 
   // Dashboard stats calculations
@@ -182,7 +169,7 @@ export default function Dashboard() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <DashboardHeader 
+      <DashboardHeader
         loading={loading}
         onExport={handleExport}
         onAddMember={handleAddMember}

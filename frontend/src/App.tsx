@@ -3,7 +3,7 @@ import { Routes, Route } from 'react-router-dom';
 
 // Pages
 import Members from './pages/Members.tsx';
-import Dashboard from './pages/Dashboard';
+import Dashboard from './pages/Dashboard_test';
 import Events from './pages/Events';
 import Settings from './pages/Settings';
 
@@ -15,6 +15,7 @@ import Sidebar from './components/Sidebar';
  * Handles routing and global layout state
  */
 export default function App() {
+  console.log('App component rendering...');
   const [sidebarCollapsed, setSidebarCollapsed] = useState(() => {
     // Initialize from localStorage or default to false for desktop
     const saved = localStorage.getItem('sidebarCollapsed');
@@ -83,7 +84,7 @@ export default function App() {
           type="button"
           className="fixed inset-0 bg-black bg-opacity-50 z-20 lg:hidden cursor-default"
           onClick={() => setSidebarCollapsed(true)}
-          onKeyDown={(e) => {
+          onKeyDown={e => {
             if (e.key === 'Escape') {
               setSidebarCollapsed(true);
             }
