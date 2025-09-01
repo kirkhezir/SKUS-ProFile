@@ -29,6 +29,7 @@ export const useStore = create<RootStore>()(
               refreshToken: authSlice.refreshToken,
               clearError: authSlice.clearError,
               updateUserPreferences: authSlice.updateUserPreferences,
+              initializeAuth: authSlice.initializeAuth,
               
               // Members slice
               members: membersSlice,

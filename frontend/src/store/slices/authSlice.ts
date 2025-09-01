@@ -1,5 +1,7 @@
 import type { StateCreator } from 'zustand';
+import { authService } from '../../services/api';
 import type { RootStore, AuthState, AuthActions, LoginCredentials, UserPreferences } from '../types';
+import type { LoginRequest } from '../../types/api';
 
 // Auth slice type combining state and actions
 export interface AuthSlice extends AuthState, AuthActions {}
@@ -26,12 +28,29 @@ export const createAuthSlice: StateCreator<
     });
 
     try {
-      // TODO: Replace with actual API call
-      const response = await mockLogin(credentials);
+      // Convert store credentials to API format
+      const apiCredentials: LoginRequest = {
+        username: credentials.email, // Assuming email is used as username
+        password: credentials.password,
+      };
+      
+      const response = await authService.login(apiCredentials);
       
       set((state) => {
-        state.auth.user = response.user;
-        state.auth.token = response.token;
+        state.auth.user = {
+          id: response.user.id.toString(),
+          firstName: response.user.first_name,
+          lastName: response.user.last_name,
+          email: response.user.email,
+          role: response.user.role.toLowerCase() as 'admin' | 'staff' | 'member',
+          preferences: {
+            theme: 'system',
+            sidebarCollapsed: false,
+            defaultPageSize: 50,
+            notifications: true,
+          },
+        };
+        state.auth.token = response.access_token;
         state.auth.isAuthenticated = true;
         state.auth.isLoading = false;
         state.auth.error = null;
@@ -41,7 +60,7 @@ export const createAuthSlice: StateCreator<
       get().addNotification({
         type: 'success',
         title: 'Login Successful',
-        message: `Welcome back, ${response.user.firstName}!`,
+        message: `Welcome back, ${response.user.first_name}!`,
         duration: 3000,
       });
 
@@ -62,7 +81,13 @@ export const createAuthSlice: StateCreator<
     }
   },
 
-  logout: () => {
+  logout: async () => {
+    try {
+      await authService.logout();
+    } catch (error) {
+      console.error('Logout error:', error);
+    }
+    
     set((state) => {
       state.auth.user = null;
       state.auth.token = null;
@@ -102,12 +127,23 @@ export const createAuthSlice: StateCreator<
     });
 
     try {
-      // TODO: Replace with actual API call
-      const response = await mockRefreshToken(currentToken);
+      const response = await authService.refreshToken();
       
       set((state) => {
-        state.auth.token = response.token;
-        state.auth.user = response.user;
+        state.auth.user = {
+          id: response.user.id.toString(),
+          firstName: response.user.first_name,
+          lastName: response.user.last_name,
+          email: response.user.email,
+          role: response.user.role.toLowerCase() as 'admin' | 'staff' | 'member',
+          preferences: state.auth.user?.preferences || {
+            theme: 'system',
+            sidebarCollapsed: false,
+            defaultPageSize: 50,
+            notifications: true,
+          },
+        };
+        state.auth.token = response.access_token;
         state.auth.isLoading = false;
       });
 
@@ -153,58 +189,31 @@ export const createAuthSlice: StateCreator<
       get().setSidebarOpen(!preferences.sidebarCollapsed);
     }
   },
+
+  // Initialize authentication from stored data
+  initializeAuth: () => {
+    const { token, user } = authService.initializeAuth();
+    
+    if (token && user) {
+      set((state) => {
+        state.auth.user = {
+          id: user.id.toString(),
+          firstName: user.first_name,
+          lastName: user.last_name,
+          email: user.email,
+          role: user.role.toLowerCase() as 'admin' | 'staff' | 'member',
+          preferences: {
+            theme: 'system',
+            sidebarCollapsed: false,
+            defaultPageSize: 50,
+            notifications: true,
+          },
+        };
+        state.auth.token = token;
+        state.auth.isAuthenticated = true;
+        state.auth.isLoading = false;
+        state.auth.error = null;
+      });
+    }
+  },
 });
-
-// Mock API functions (to be replaced with actual API calls)
-async function mockLogin(credentials: LoginCredentials) {
-  // Simulate API delay
-  await new Promise((resolve) => setTimeout(resolve, 1000));
-
-  // Mock validation
-  if (credentials.email === 'admin@memberhub.com' && credentials.password === 'admin123') {
-    return {
-      user: {
-        id: '1',
-        email: 'admin@memberhub.com',
-        firstName: 'Admin',
-        lastName: 'User',
-        role: 'admin' as const,
-        preferences: {
-          theme: 'light' as const,
-          sidebarCollapsed: false,
-          defaultPageSize: 20,
-          notifications: true,
-        },
-      },
-      token: 'mock-jwt-token-12345',
-    };
-  }
-
-  throw new Error('Invalid email or password');
-}
-
-async function mockRefreshToken(token: string) {
-  // Simulate API delay
-  await new Promise((resolve) => setTimeout(resolve, 500));
-
-  if (token === 'mock-jwt-token-12345') {
-    return {
-      user: {
-        id: '1',
-        email: 'admin@memberhub.com',
-        firstName: 'Admin',
-        lastName: 'User',
-        role: 'admin' as const,
-        preferences: {
-          theme: 'light' as const,
-          sidebarCollapsed: false,
-          defaultPageSize: 20,
-          notifications: true,
-        },
-      },
-      token: 'mock-jwt-token-67890',
-    };
-  }
-
-  throw new Error('Invalid token');
-}

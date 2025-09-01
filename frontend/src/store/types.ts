@@ -208,10 +208,11 @@ export interface AuthState {
 
 export interface AuthActions {
   login: (credentials: LoginCredentials) => Promise<void>;
-  logout: () => void;
+  logout: () => Promise<void>;
   refreshToken: () => Promise<void>;
   clearError: () => void;
   updateUserPreferences: (preferences: Partial<UserPreferences>) => void;
+  initializeAuth: () => void;
 }
 
 export interface MembersState {
@@ -332,6 +333,7 @@ export interface RootStore {
   refreshToken: AuthActions['refreshToken'];
   clearError: AuthActions['clearError'];
   updateUserPreferences: AuthActions['updateUserPreferences'];
+  initializeAuth: AuthActions['initializeAuth'];
   
   // Members actions at root level
   fetchMembers: MembersActions['fetchMembers'];
