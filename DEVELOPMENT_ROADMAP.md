@@ -329,13 +329,13 @@ Church membership management system following clean architecture and API-first d
 
 **Estimated: 1 week** | **Dependencies:** 2.3 completed ✅
 
-#### **2.4.1 API Client Foundation**
+#### **2.4.1 API Client Foundation** ✅ **COMPLETED**
 
-- [ ] **Task 2.4.1a:** Generate TypeScript types from OpenAPI specification
-- [ ] **Task 2.4.1b:** Create base HTTP client with axios/fetch
-- [ ] **Task 2.4.1c:** Implement request/response interceptors
-- [ ] **Task 2.4.1d:** Add request retry logic and timeout handling
-- [ ] **Validation:** API client connects to backend, handles basic requests
+- [x] **Task 2.4.1a:** Generate TypeScript types from OpenAPI specification ✅
+- [x] **Task 2.4.1b:** Create base HTTP client with axios/fetch ✅
+- [x] **Task 2.4.1c:** Implement request/response interceptors ✅
+- [x] **Task 2.4.1d:** Add request retry logic and timeout handling ✅
+- [x] **Validation:** API client connects to backend, handles basic requests ✅
 
 #### **2.4.2 Authentication Integration**
 
