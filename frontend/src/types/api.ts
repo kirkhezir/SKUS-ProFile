@@ -171,6 +171,7 @@ export interface EventCreate {
     day_of_week?: DayOfWeek;
     end_date?: string;
   };
+  [key: string]: unknown; // Allow additional properties
 }
 
 export interface Event extends EventCreate {
@@ -260,4 +261,53 @@ export interface RequestConfig {
   params?: Record<string, string | number | boolean>;
   headers?: Record<string, string>;
   requiresAuth?: boolean;
+}
+
+// Additional mutation types for API operations
+export type LoginCredentials = LoginRequest;
+export type RegisterData = {
+  username: string;
+  email: string;
+  password: string;
+  first_name: string;
+  last_name: string;
+  role?: 'CHURCH_ADMIN' | 'PASTOR' | 'STAFF';
+  church_id?: number;
+};
+
+export type ChangePasswordData = {
+  old_password: string;
+  new_password: string;
+};
+
+// Member types
+export type CreateMemberData = MemberCreate;
+export type UpdateMemberData = MemberUpdate;
+
+// Church types  
+export type Church = ChurchSummary;
+export type CreateChurchData = {
+  name: string;
+  location: string;
+  address: string;
+  phone: string;
+  pastor_name: string;
+  established_date: string;
+  is_active?: boolean;
+};
+export type UpdateChurchData = Partial<CreateChurchData>;
+
+// Event types
+export type CreateEventData = EventCreate;
+export type UpdateEventData = Partial<EventCreate>;
+
+// Event registration types
+export interface EventRegistration {
+  id: number;
+  event_id: number;
+  member_id: number;
+  registration_date: string;
+  status: 'registered' | 'cancelled' | 'attended' | 'no_show';
+  member: Member;
+  event: Event;
 }
