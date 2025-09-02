@@ -3,36 +3,36 @@
     "test": "Database Connectivity",
     "status": "PASS",
     "details": "Churches: 2, Users: 2, Members: 20",
-    "timestamp": "2025-09-02T20:48:58.479941"
+    "timestamp": "2025-09-02T21:00:40.980025"
   },
   {
     "test": "Database Schema",
     "status": "PASS",
     "details": "All required tables exist: churches, users, members, events",
-    "timestamp": "2025-09-02T20:48:58.481813"
+    "timestamp": "2025-09-02T21:00:40.982040"
   },
   {
     "test": "Admin User Exists",
     "status": "PASS",
     "details": "User: System Administrator (admin)",
-    "timestamp": "2025-09-02T20:48:58.483908"
+    "timestamp": "2025-09-02T21:00:40.984350"
   },
   {
     "test": "Pastor User Exists",
     "status": "PASS",
     "details": "User: John Smith (pastor)",
-    "timestamp": "2025-09-02T20:48:58.484564"
+    "timestamp": "2025-09-02T21:00:40.985032"
   },
   {
     "test": "Church Data",
     "status": "PASS",
     "details": "Found 2 active churches",
-    "timestamp": "2025-09-02T20:48:58.486279"
+    "timestamp": "2025-09-02T21:00:40.987039"
   },
   {
     "test": "Member Data",
     "status": "PASS",
     "details": "Found 20 active members across 2 churches",
-    "timestamp": "2025-09-02T20:48:58.488739"
+    "timestamp": "2025-09-02T21:00:40.989695"
   }
 ]

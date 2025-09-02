@@ -7,7 +7,7 @@ export default defineConfig({
   server: {
     port: 3000,
     host: '0.0.0.0', // Allow external connections
-    strictPort: true, // Fail if port is already in use
+    strictPort: false, // Allow fallback to other ports if busy
     open: false, // Don't auto-open browser
     cors: true,
     proxy: {
