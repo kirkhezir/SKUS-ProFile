@@ -79,8 +79,21 @@ const Skeleton: React.FC<SkeletonProps> = ({
 
   const dimensionClasses = cn(getWidthClass(width), getHeightClass(height));
 
+  // Create inline styles for dimensions that don't map to Tailwind classes
+  const inlineStyles: React.CSSProperties = {};
+
+  if (width && !getWidthClass(width)) {
+    inlineStyles.width = typeof width === 'number' ? `${width}px` : width;
+  }
+
+  if (height && !getHeightClass(height)) {
+    inlineStyles.height = typeof height === 'number' ? `${height}px` : height;
+  }
+
   if (lines === 1) {
-    return <div className={cn(baseClasses, dimensionClasses)} />;
+    return (
+      <div className={cn(baseClasses, dimensionClasses)} style={inlineStyles} />
+    );
   }
 
   return (
@@ -94,6 +107,7 @@ const Skeleton: React.FC<SkeletonProps> = ({
             // Vary the width of lines for more realistic appearance
             index === lines - 1 && lines > 1 && 'w-3/4'
           )}
+          style={index === lines - 1 && lines > 1 ? {} : inlineStyles}
         />
       ))}
     </div>
