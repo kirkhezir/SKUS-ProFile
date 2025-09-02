@@ -1,5 +1,11 @@
 import { test, expect } from '@playwright/test';
-import AxeBuilder from '@axe-core/playwright';
+import { AxeBuilder } from '@axe-core/playwright';
+
+interface FocusedElement {
+  tagName: string;
+  id: string | null;
+  className: string | null;
+}
 
 test.describe('Accessibility Testing', () => {
   test.beforeEach(async ({ page }) => {
@@ -97,7 +103,7 @@ test.describe('Accessibility Testing', () => {
     // Test tab navigation through the page
     await page.keyboard.press('Tab');
 
-    let focusedElements = [];
+    let focusedElements: FocusedElement[] = [];
 
     // Tab through first 10 focusable elements
     for (let i = 0; i < 10; i++) {
@@ -175,7 +181,7 @@ test.describe('Accessibility Testing', () => {
       expect(h1Count).toBeGreaterThanOrEqual(1);
 
       // Check heading hierarchy
-      const headingLevels = [];
+      const headingLevels: number[] = [];
       for (let i = 0; i < count; i++) {
         const heading = headings.nth(i);
         const tagName = await heading.evaluate(el => el.tagName.toLowerCase());
@@ -228,7 +234,6 @@ test.describe('Accessibility Testing', () => {
           // Check for validation attributes
           const required = await input.getAttribute('required');
           const ariaRequired = await input.getAttribute('aria-required');
-          const ariaInvalid = await input.getAttribute('aria-invalid');
 
           if (required !== null) {
             // Required fields should have aria-required

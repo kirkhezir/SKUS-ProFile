@@ -1,6 +1,38 @@
 import { test, expect } from '@playwright/test';
 import { playAudit } from 'playwright-lighthouse';
 
+interface NetworkRequest {
+  url: string;
+  method: string;
+  resourceType: string;
+}
+
+interface WebVitals {
+  FCP?: number;
+  LCP?: number;
+  CLS?: number;
+  TTFB?: number;
+  domContentLoaded?: number;
+  loadComplete?: number;
+}
+
+interface LayoutShift extends PerformanceEntry {
+  value: number;
+  hadRecentInput: boolean;
+}
+
+interface PerformanceMemory {
+  usedJSHeapSize: number;
+  totalJSHeapSize: number;
+  jsHeapSizeLimit: number;
+}
+
+interface ImageRequest {
+  url: string;
+  size: number;
+  format: string;
+}
+
 test.describe('Performance Testing with Lighthouse', () => {
   test('should meet Lighthouse performance thresholds', async ({ page }) => {
     await page.goto('/');
@@ -37,7 +69,7 @@ test.describe('Performance Testing with Lighthouse', () => {
 
   test('should have optimized resource loading', async ({ page }) => {
     // Monitor network requests
-    const requests: any[] = [];
+    const requests: NetworkRequest[] = [];
 
     page.on('request', request => {
       requests.push({
@@ -77,7 +109,7 @@ test.describe('Performance Testing with Lighthouse', () => {
       return new Promise(resolve => {
         const observer = new PerformanceObserver(list => {
           const entries = list.getEntries();
-          const webVitals: any = {};
+          const webVitals: WebVitals = {};
 
           entries.forEach(entry => {
             if (entry.name === 'first-contentful-paint') {
@@ -87,7 +119,7 @@ test.describe('Performance Testing with Lighthouse', () => {
               webVitals.LCP = entry.startTime;
             }
             if (entry.entryType === 'layout-shift') {
-              const layoutShift = entry as any;
+              const layoutShift = entry as LayoutShift;
               if (!layoutShift.hadRecentInput) {
                 webVitals.CLS = (webVitals.CLS || 0) + layoutShift.value;
               }
@@ -117,25 +149,27 @@ test.describe('Performance Testing with Lighthouse', () => {
 
     console.log('Core Web Vitals:', metrics);
 
+    const typedMetrics = metrics as WebVitals;
+
     // Check Core Web Vitals thresholds
-    if ((metrics as any).FCP) {
+    if (typedMetrics.FCP) {
       // First Contentful Paint should be < 1.8s
-      expect((metrics as any).FCP).toBeLessThan(1800);
+      expect(typedMetrics.FCP).toBeLessThan(1800);
     }
 
-    if ((metrics as any).LCP) {
+    if (typedMetrics.LCP) {
       // Largest Contentful Paint should be < 2.5s
-      expect((metrics as any).LCP).toBeLessThan(2500);
+      expect(typedMetrics.LCP).toBeLessThan(2500);
     }
 
-    if ((metrics as any).CLS !== undefined) {
+    if (typedMetrics.CLS !== undefined) {
       // Cumulative Layout Shift should be < 0.1
-      expect((metrics as any).CLS).toBeLessThan(0.1);
+      expect(typedMetrics.CLS).toBeLessThan(0.1);
     }
 
-    if ((metrics as any).TTFB) {
+    if (typedMetrics.TTFB) {
       // Time to First Byte should be < 600ms
-      expect((metrics as any).TTFB).toBeLessThan(600);
+      expect(typedMetrics.TTFB).toBeLessThan(600);
     }
   });
 
@@ -210,7 +244,7 @@ test.describe('Performance Testing with Lighthouse', () => {
         try {
           const buffer = await response.body();
           scriptSizes.push(buffer.length);
-        } catch (error) {
+        } catch {
           // Ignore errors for scripts we can't access
         }
       }
@@ -242,7 +276,7 @@ test.describe('Performance Testing with Lighthouse', () => {
     // Get initial memory usage
     const initialMemory = await page.evaluate(() => {
       if ('memory' in performance) {
-        return (performance as any).memory;
+        return (performance as unknown as { memory: PerformanceMemory }).memory;
       }
       return null;
     });
@@ -255,7 +289,7 @@ test.describe('Performance Testing with Lighthouse', () => {
         await page.goto(route);
         await page.waitForLoadState('domcontentloaded');
         await page.waitForTimeout(1000);
-      } catch (error) {
+      } catch {
         // Some routes might not exist
         console.log(`Route ${route} not accessible`);
       }
@@ -264,7 +298,7 @@ test.describe('Performance Testing with Lighthouse', () => {
     // Check final memory usage
     const finalMemory = await page.evaluate(() => {
       if ('memory' in performance) {
-        return (performance as any).memory;
+        return (performance as unknown as { memory: PerformanceMemory }).memory;
       }
       return null;
     });
@@ -303,7 +337,7 @@ test.describe('Performance Testing with Lighthouse', () => {
           try {
             await element.hover();
             await page.waitForTimeout(100);
-          } catch (error) {
+          } catch {
             // Some elements might not be hoverable
           }
         }
@@ -319,7 +353,7 @@ test.describe('Performance Testing with Lighthouse', () => {
   });
 
   test('should have good image optimization', async ({ page }) => {
-    const imageRequests: any[] = [];
+    const imageRequests: ImageRequest[] = [];
 
     page.on('response', async response => {
       if (
@@ -328,12 +362,13 @@ test.describe('Performance Testing with Lighthouse', () => {
       ) {
         try {
           const buffer = await response.body();
+          const url = response.url();
           imageRequests.push({
-            url: response.url(),
+            url,
             size: buffer.length,
-            contentType: response.headers()['content-type'],
+            format: url.split('.').pop() || 'unknown',
           });
-        } catch (error) {
+        } catch {
           // Ignore errors for images we can't access
         }
       }
@@ -360,8 +395,8 @@ test.describe('Performance Testing with Lighthouse', () => {
       // Check for modern image formats
       const modernFormats = imageRequests.filter(
         img =>
-          img.contentType &&
-          (img.contentType.includes('webp') || img.contentType.includes('avif'))
+          img.format &&
+          (img.format.includes('webp') || img.format.includes('avif'))
       );
 
       console.log(
