@@ -2,6 +2,7 @@
 @import './styles/variables.css';
 @import './styles/mobile.css';
 @import './styles/utilities.css';
+@import './styles/responsive.css';
 
 @tailwind base;
 @tailwind components;

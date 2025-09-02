@@ -1,10 +1,16 @@
 import React from 'react';
-import { cn } from '../../utils/cn';
+import { cn } from '../../utils';
+import { useDeviceType } from '../../hooks/useResponsive';
 
 export interface InputProps
   extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size'> {
   variant?: 'default' | 'error' | 'success';
   size?: 'sm' | 'md' | 'lg';
+  responsiveSize?: {
+    mobile?: 'sm' | 'md' | 'lg';
+    tablet?: 'sm' | 'md' | 'lg';
+    desktop?: 'sm' | 'md' | 'lg';
+  };
   leftIcon?: React.ReactNode;
   rightIcon?: React.ReactNode;
   loading?: boolean;
@@ -21,6 +27,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
       type = 'text',
       variant = 'default',
       size = 'md',
+      responsiveSize,
       leftIcon,
       rightIcon,
       loading = false,
@@ -34,6 +41,12 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
     },
     ref
   ) => {
+    // Use responsive device detection
+    const { deviceType } = useDeviceType();
+
+    // Determine the actual size to use
+    const actualSize = responsiveSize?.[deviceType] || size;
+
     // Generate unique ID
     const generatedId = React.useId();
     const inputId = id || generatedId;
@@ -42,6 +55,8 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
 
     // Determine actual variant based on error prop
     const actualVariant = error ? 'error' : variant;
+
+    const hasError = actualVariant === 'error';
 
     const baseClasses = [
       'input-base',
@@ -85,7 +100,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
 
     const widthClasses = fullWidth ? ['w-full'] : [];
 
-    // Adjust padding when icons are present
+    // Adjust padding when icons are present - use actualSize instead of size
     const iconPaddingClasses = {
       sm: {
         left: leftIcon ? 'pl-10' : '',
@@ -105,21 +120,21 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
       sm: 'w-4 h-4',
       md: 'w-5 h-5',
       lg: 'w-6 h-6',
-    }[size];
+    }[actualSize];
 
     const iconPosition = {
       sm: { left: 'left-3', right: 'right-3' },
       md: { left: 'left-4', right: 'right-4' },
       lg: { left: 'left-6', right: 'right-6' },
-    }[size];
+    }[actualSize];
 
     const inputClasses = cn([
       ...baseClasses,
       ...variantClasses[actualVariant],
-      ...sizeClasses[size],
+      ...sizeClasses[actualSize],
       ...widthClasses,
-      iconPaddingClasses[size].left,
-      iconPaddingClasses[size].right,
+      iconPaddingClasses[actualSize].left,
+      iconPaddingClasses[actualSize].right,
       className,
     ]);
 
@@ -186,7 +201,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
             className={inputClasses}
             disabled={disabled || loading}
             aria-describedby={cn(helperText && helperTextId, error && errorId)}
-            aria-invalid={actualVariant === 'error' ? 'true' : 'false'}
+            {...(hasError && { 'aria-invalid': true })}
             {...props}
           />
 

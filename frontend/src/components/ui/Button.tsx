@@ -1,10 +1,16 @@
 import React from 'react';
-import { cn } from '../../utils/cn';
+import { cn } from '../../utils';
+import { useDeviceType } from '../../hooks/useResponsive';
 
 export interface ButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger';
   size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
+  responsiveSize?: {
+    mobile?: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
+    tablet?: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
+    desktop?: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
+  };
   loading?: boolean;
   leftIcon?: React.ReactNode;
   rightIcon?: React.ReactNode;
@@ -18,6 +24,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       className,
       variant = 'primary',
       size = 'md',
+      responsiveSize,
       loading = false,
       leftIcon,
       rightIcon,
@@ -28,6 +35,12 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     },
     ref
   ) => {
+    const { deviceType } = useDeviceType();
+
+    // Determine effective size based on device type and responsive size
+    const effectiveSize = responsiveSize
+      ? responsiveSize[deviceType] || size
+      : size;
     const baseClasses = [
       'btn-base',
       'font-medium',
@@ -94,7 +107,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     const combinedClasses = cn([
       ...baseClasses,
       ...variantClasses[variant],
-      ...sizeClasses[size],
+      ...sizeClasses[effectiveSize],
       ...widthClasses,
       className,
     ]);
@@ -105,7 +118,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       md: 'w-4 h-4',
       lg: 'w-5 h-5',
       xl: 'w-6 h-6',
-    }[size];
+    }[effectiveSize];
 
     const iconSpacing = {
       xs: 'gap-1',
@@ -113,7 +126,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       md: 'gap-2',
       lg: 'gap-2.5',
       xl: 'gap-3',
-    }[size];
+    }[effectiveSize];
 
     const LoadingSpinner = () => (
       <svg
@@ -138,12 +151,14 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       </svg>
     );
 
+    const isDisabled = disabled || loading;
+
     return (
       <button
         ref={ref}
         className={combinedClasses}
-        disabled={disabled || loading}
-        aria-disabled={disabled || loading ? 'true' : 'false'}
+        disabled={isDisabled}
+        {...(isDisabled && { 'aria-disabled': true })}
         {...props}
       >
         <span className={cn('flex items-center justify-center', iconSpacing)}>
