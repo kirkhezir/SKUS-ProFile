@@ -1,76 +1,126 @@
-import { ButtonHTMLAttributes, forwardRef, ReactNode } from 'react';
-import { clsx } from 'clsx';
+import React from 'react';
+import { cn } from '../../utils/cn';
 
-export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'primary' | 'secondary' | 'ghost' | 'danger';
-  size?: 'sm' | 'md' | 'lg';
-  isLoading?: boolean;
-  leftIcon?: ReactNode;
-  rightIcon?: ReactNode;
+export interface ButtonProps
+  extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+  variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger';
+  size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
+  loading?: boolean;
+  leftIcon?: React.ReactNode;
+  rightIcon?: React.ReactNode;
+  fullWidth?: boolean;
+  children: React.ReactNode;
 }
 
-const Button = forwardRef<HTMLButtonElement, ButtonProps>(
+const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   (
     {
-      children,
       className,
       variant = 'primary',
       size = 'md',
-      isLoading = false,
+      loading = false,
       leftIcon,
       rightIcon,
+      fullWidth = false,
       disabled,
+      children,
       ...props
     },
     ref
   ) => {
-    const baseClasses = clsx(
-      'inline-flex items-center justify-center font-medium rounded-lg transition-all duration-200',
-      'focus:outline-none focus:ring-2 focus:ring-offset-2',
-      'disabled:opacity-50 disabled:cursor-not-allowed'
-    );
+    const baseClasses = [
+      'btn-base',
+      'font-medium',
+      'border',
+      'focus:outline-none',
+      'transition-fast',
+      'active:scale-[0.98]',
+      disabled || loading ? 'cursor-not-allowed opacity-50' : 'cursor-pointer',
+    ];
 
     const variantClasses = {
-      primary: clsx(
-        'bg-blue-600 text-white border border-transparent',
-        'hover:bg-blue-700 focus:ring-blue-500',
-        'active:bg-blue-800'
-      ),
-      secondary: clsx(
-        'bg-white text-gray-700 border border-gray-300',
-        'hover:bg-gray-50 focus:ring-blue-500',
-        'active:bg-gray-100'
-      ),
-      ghost: clsx(
-        'bg-transparent text-gray-700 border border-transparent',
-        'hover:bg-gray-100 focus:ring-gray-500',
-        'active:bg-gray-200'
-      ),
-      danger: clsx(
-        'bg-red-600 text-white border border-transparent',
-        'hover:bg-red-700 focus:ring-red-500',
-        'active:bg-red-800'
-      ),
+      primary: [
+        'bg-interactive-primary',
+        'text-white',
+        'border-transparent',
+        'hover:bg-interactive-primary-hover',
+        'active:bg-interactive-primary-active',
+        'focus:ring',
+        'shadow-sm',
+      ],
+      secondary: [
+        'bg-interactive-secondary',
+        'text-primary',
+        'border-border-primary',
+        'hover:bg-interactive-secondary-hover',
+        'active:bg-interactive-secondary-active',
+        'focus:ring',
+      ],
+      outline: [
+        'bg-transparent',
+        'text-primary',
+        'border-border-primary',
+        'hover:bg-surface-secondary',
+        'hover:border-border-secondary',
+        'focus:ring',
+      ],
+      ghost: [
+        'bg-transparent',
+        'text-primary',
+        'border-transparent',
+        'hover:bg-surface-secondary',
+        'focus:ring',
+      ],
+      danger: [
+        'bg-semantic-error',
+        'text-white',
+        'border-transparent',
+        'hover:bg-semantic-error-dark',
+        'focus:ring-error',
+        'shadow-sm',
+      ],
     };
 
     const sizeClasses = {
-      sm: 'px-3 py-1.5 text-sm',
-      md: 'px-4 py-2 text-sm',
-      lg: 'px-6 py-3 text-base',
+      xs: ['text-xs', 'px-2.5', 'py-1.5', 'rounded-md', 'min-h-[32px]'],
+      sm: ['text-sm', 'px-3', 'py-2', 'rounded-md', 'min-h-[36px]'],
+      md: ['text-sm', 'px-4', 'py-2.5', 'rounded-lg', 'min-h-[40px]'],
+      lg: ['text-base', 'px-6', 'py-3', 'rounded-lg', 'min-h-[44px]'],
+      xl: ['text-lg', 'px-8', 'py-4', 'rounded-xl', 'min-h-[48px]'],
     };
 
-    const iconSizeClasses = {
+    const widthClasses = fullWidth ? ['w-full'] : [];
+
+    const combinedClasses = cn([
+      ...baseClasses,
+      ...variantClasses[variant],
+      ...sizeClasses[size],
+      ...widthClasses,
+      className,
+    ]);
+
+    const iconSize = {
+      xs: 'w-3 h-3',
       sm: 'w-4 h-4',
-      md: 'w-4 h-4', 
+      md: 'w-4 h-4',
       lg: 'w-5 h-5',
-    };
+      xl: 'w-6 h-6',
+    }[size];
 
-    const loadingSpinner = (
+    const iconSpacing = {
+      xs: 'gap-1',
+      sm: 'gap-1.5',
+      md: 'gap-2',
+      lg: 'gap-2.5',
+      xl: 'gap-3',
+    }[size];
+
+    const LoadingSpinner = () => (
       <svg
-        className={clsx('animate-spin', iconSizeClasses[size])}
-        xmlns="http://www.w3.org/2000/svg"
+        className={cn('animate-spin', iconSize)}
         fill="none"
         viewBox="0 0 24 24"
+        aria-hidden="true"
       >
         <circle
           className="opacity-25"
@@ -83,7 +133,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         <path
           className="opacity-75"
           fill="currentColor"
-          d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+          d="m4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
         />
       </svg>
     );
@@ -91,34 +141,28 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     return (
       <button
         ref={ref}
-        className={clsx(
-          baseClasses,
-          variantClasses[variant],
-          sizeClasses[size],
-          className
-        )}
-        disabled={disabled || isLoading}
+        className={combinedClasses}
+        disabled={disabled || loading}
+        aria-disabled={disabled || loading ? 'true' : 'false'}
         {...props}
       >
-        {isLoading && (
-          <span className="mr-2">
-            {loadingSpinner}
-          </span>
-        )}
-        
-        {!isLoading && leftIcon && (
-          <span className={clsx('mr-2', iconSizeClasses[size])}>
-            {leftIcon}
-          </span>
-        )}
-        
-        {children}
-        
-        {!isLoading && rightIcon && (
-          <span className={clsx('ml-2', iconSizeClasses[size])}>
-            {rightIcon}
-          </span>
-        )}
+        <span className={cn('flex items-center justify-center', iconSpacing)}>
+          {loading ? (
+            <LoadingSpinner />
+          ) : leftIcon ? (
+            <span className={cn('flex-shrink-0', iconSize)} aria-hidden="true">
+              {leftIcon}
+            </span>
+          ) : null}
+
+          <span className="flex-shrink-0">{children}</span>
+
+          {!loading && rightIcon && (
+            <span className={cn('flex-shrink-0', iconSize)} aria-hidden="true">
+              {rightIcon}
+            </span>
+          )}
+        </span>
       </button>
     );
   }

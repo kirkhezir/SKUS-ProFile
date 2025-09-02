@@ -1,121 +1,234 @@
-import { InputHTMLAttributes, forwardRef, ReactNode } from 'react';
-import { clsx } from 'clsx';
+import React from 'react';
+import { cn } from '../../utils/cn';
 
-export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
+export interface InputProps
+  extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size'> {
+  variant?: 'default' | 'error' | 'success';
+  size?: 'sm' | 'md' | 'lg';
+  leftIcon?: React.ReactNode;
+  rightIcon?: React.ReactNode;
+  loading?: boolean;
   label?: string;
-  error?: string;
   helperText?: string;
-  leftIcon?: ReactNode;
-  rightIcon?: ReactNode;
-  variant?: 'default' | 'filled';
+  error?: string;
+  fullWidth?: boolean;
 }
 
-const Input = forwardRef<HTMLInputElement, InputProps>(
+const Input = React.forwardRef<HTMLInputElement, InputProps>(
   (
     {
       className,
       type = 'text',
-      label,
-      error,
-      helperText,
+      variant = 'default',
+      size = 'md',
       leftIcon,
       rightIcon,
-      variant = 'default',
-      id,
+      loading = false,
+      label,
+      helperText,
+      error,
+      fullWidth = true,
       disabled,
+      id,
       ...props
     },
     ref
   ) => {
-    const inputId = id || `input-${Math.random().toString(36).substr(2, 9)}`;
+    // Generate unique ID
+    const generatedId = React.useId();
+    const inputId = id || generatedId;
+    const helperTextId = `${inputId}-helper`;
+    const errorId = `${inputId}-error`;
 
-    const baseInputClasses = clsx(
-      'w-full rounded-lg border transition-all duration-200',
-      'focus:outline-none focus:ring-2 focus:ring-offset-0',
-      'disabled:opacity-50 disabled:cursor-not-allowed'
-    );
+    // Determine actual variant based on error prop
+    const actualVariant = error ? 'error' : variant;
+
+    const baseClasses = [
+      'input-base',
+      'transition-fast',
+      'focus:outline-none',
+      disabled ? 'cursor-not-allowed opacity-50' : 'cursor-text',
+    ];
 
     const variantClasses = {
-      default: clsx(
-        'border-gray-300 bg-white',
-        'focus:border-blue-500 focus:ring-blue-500',
-        error && 'border-red-500 focus:border-red-500 focus:ring-red-500'
-      ),
-      filled: clsx(
-        'border-transparent bg-gray-50',
-        'focus:border-blue-500 focus:ring-blue-500 focus:bg-white',
-        error && 'border-red-500 focus:border-red-500 focus:ring-red-500 bg-red-50'
-      ),
+      default: [
+        'border-border-primary',
+        'bg-surface-primary',
+        'text-primary',
+        'focus:border-border-focus',
+        'focus:ring',
+        'placeholder:text-placeholder',
+      ],
+      error: [
+        'border-border-error',
+        'bg-surface-primary',
+        'text-primary',
+        'focus:border-border-error',
+        'focus:ring-error',
+        'placeholder:text-placeholder',
+      ],
+      success: [
+        'border-semantic-success',
+        'bg-surface-primary',
+        'text-primary',
+        'focus:border-semantic-success',
+        'focus:ring',
+        'placeholder:text-placeholder',
+      ],
     };
 
-    const sizeClasses = clsx(
-      leftIcon && !rightIcon && 'pl-10 pr-3 py-2',
-      !leftIcon && rightIcon && 'pl-3 pr-10 py-2',
-      leftIcon && rightIcon && 'pl-10 pr-10 py-2',
-      !leftIcon && !rightIcon && 'px-3 py-2'
+    const sizeClasses = {
+      sm: ['text-sm', 'px-3', 'py-2', 'rounded-md', 'min-h-[36px]'],
+      md: ['text-sm', 'px-4', 'py-2.5', 'rounded-lg', 'min-h-[40px]'],
+      lg: ['text-base', 'px-6', 'py-3', 'rounded-lg', 'min-h-[44px]'],
+    };
+
+    const widthClasses = fullWidth ? ['w-full'] : [];
+
+    // Adjust padding when icons are present
+    const iconPaddingClasses = {
+      sm: {
+        left: leftIcon ? 'pl-10' : '',
+        right: rightIcon || loading ? 'pr-10' : '',
+      },
+      md: {
+        left: leftIcon ? 'pl-11' : '',
+        right: rightIcon || loading ? 'pr-11' : '',
+      },
+      lg: {
+        left: leftIcon ? 'pl-12' : '',
+        right: rightIcon || loading ? 'pr-12' : '',
+      },
+    };
+
+    const iconSize = {
+      sm: 'w-4 h-4',
+      md: 'w-5 h-5',
+      lg: 'w-6 h-6',
+    }[size];
+
+    const iconPosition = {
+      sm: { left: 'left-3', right: 'right-3' },
+      md: { left: 'left-4', right: 'right-4' },
+      lg: { left: 'left-6', right: 'right-6' },
+    }[size];
+
+    const inputClasses = cn([
+      ...baseClasses,
+      ...variantClasses[actualVariant],
+      ...sizeClasses[size],
+      ...widthClasses,
+      iconPaddingClasses[size].left,
+      iconPaddingClasses[size].right,
+      className,
+    ]);
+
+    const LoadingSpinner = () => (
+      <svg
+        className={cn('animate-spin', iconSize)}
+        fill="none"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+      >
+        <circle
+          className="opacity-25"
+          cx="12"
+          cy="12"
+          r="10"
+          stroke="currentColor"
+          strokeWidth="4"
+        />
+        <path
+          className="opacity-75"
+          fill="currentColor"
+          d="m4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+        />
+      </svg>
     );
 
     return (
-      <div className="w-full">
+      <div className={cn('relative', widthClasses)}>
         {label && (
           <label
             htmlFor={inputId}
-            className="block text-sm font-medium text-gray-700 mb-1"
+            className={cn(
+              'block text-sm font-medium mb-2',
+              actualVariant === 'error' ? 'text-semantic-error' : 'text-primary'
+            )}
           >
             {label}
           </label>
         )}
-        
+
         <div className="relative">
+          {/* Left Icon */}
           {leftIcon && (
-            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-              <span className="w-4 h-4 text-gray-400">
+            <div
+              className={cn(
+                'absolute inset-y-0 flex items-center pointer-events-none',
+                iconPosition.left
+              )}
+            >
+              <span
+                className={cn(iconSize, 'text-secondary')}
+                aria-hidden="true"
+              >
                 {leftIcon}
               </span>
             </div>
           )}
-          
+
+          {/* Input Field */}
           <input
-            type={type}
-            className={clsx(
-              baseInputClasses,
-              variantClasses[variant],
-              sizeClasses,
-              className
-            )}
             ref={ref}
+            type={type}
             id={inputId}
-            disabled={disabled}
-            {...(error ? { 'aria-invalid': 'true' } : {})}
-            aria-describedby={
-              error 
-                ? `${inputId}-error` 
-                : helperText 
-                ? `${inputId}-description`
-                : undefined
-            }
+            className={inputClasses}
+            disabled={disabled || loading}
+            aria-describedby={cn(helperText && helperTextId, error && errorId)}
+            aria-invalid={actualVariant === 'error' ? 'true' : 'false'}
             {...props}
           />
-          
-          {rightIcon && (
-            <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
-              <span className="w-4 h-4 text-gray-400">
-                {rightIcon}
-              </span>
+
+          {/* Right Icon or Loading Spinner */}
+          {(rightIcon || loading) && (
+            <div
+              className={cn(
+                'absolute inset-y-0 flex items-center',
+                iconPosition.right
+              )}
+            >
+              {loading ? (
+                <LoadingSpinner />
+              ) : (
+                <span
+                  className={cn(iconSize, 'text-secondary')}
+                  aria-hidden="true"
+                >
+                  {rightIcon}
+                </span>
+              )}
             </div>
           )}
         </div>
-        
-        {error && (
-          <p id={`${inputId}-error`} className="mt-1 text-sm text-red-600">
-            {error}
-          </p>
-        )}
-        
-        {helperText && !error && (
-          <p id={`${inputId}-description`} className="mt-1 text-sm text-gray-500">
-            {helperText}
-          </p>
+
+        {/* Helper Text or Error Message */}
+        {(helperText || error) && (
+          <div className="mt-2">
+            {error ? (
+              <p
+                id={errorId}
+                className="text-sm text-semantic-error"
+                role="alert"
+              >
+                {error}
+              </p>
+            ) : helperText ? (
+              <p id={helperTextId} className="text-sm text-secondary">
+                {helperText}
+              </p>
+            ) : null}
+          </div>
         )}
       </div>
     );

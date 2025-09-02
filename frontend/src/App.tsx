@@ -4,6 +4,9 @@ import { Routes, Route } from 'react-router-dom';
 // Query Provider
 import { QueryProvider } from './lib/query.tsx';
 
+// Theme Provider
+import { ThemeProvider } from './components/ThemeProvider';
+
 // Pages
 import Members from './pages/Members.tsx';
 import Dashboard from './pages/Dashboard';
@@ -85,33 +88,34 @@ export default function App() {
 
   return (
     <QueryProvider>
-      <AuthInitializer>
-        <div className="min-h-screen bg-gray-100 flex overflow-hidden">
-          {/* Sidebar */}
-          <Sidebar
-            collapsed={sidebarCollapsed}
-            setCollapsed={setSidebarCollapsed}
-            isMobile={isMobile}
-          />
-
-          {/* Mobile/Tablet overlay */}
-          {(isMobile || window.innerWidth < 1024) && !sidebarCollapsed && (
-            <button
-              type="button"
-              className="fixed inset-0 bg-black bg-opacity-50 z-20 lg:hidden cursor-default"
-              onClick={() => setSidebarCollapsed(true)}
-              onKeyDown={e => {
-                if (e.key === 'Escape') {
-                  setSidebarCollapsed(true);
-                }
-              }}
-              aria-label="Close sidebar"
+      <ThemeProvider>
+        <AuthInitializer>
+          <div className="min-h-screen bg-background-primary flex overflow-hidden">
+            {/* Sidebar */}
+            <Sidebar
+              collapsed={sidebarCollapsed}
+              setCollapsed={setSidebarCollapsed}
+              isMobile={isMobile}
             />
-          )}
 
-          {/* Main content */}
-          <main
-            className={`
+            {/* Mobile/Tablet overlay */}
+            {(isMobile || window.innerWidth < 1024) && !sidebarCollapsed && (
+              <button
+                type="button"
+                className="fixed inset-0 bg-black bg-opacity-50 z-20 lg:hidden cursor-default"
+                onClick={() => setSidebarCollapsed(true)}
+                onKeyDown={e => {
+                  if (e.key === 'Escape') {
+                    setSidebarCollapsed(true);
+                  }
+                }}
+                aria-label="Close sidebar"
+              />
+            )}
+
+            {/* Main content */}
+            <main
+              className={`
           flex-1 
           transition-all 
           duration-300 
@@ -124,14 +128,14 @@ export default function App() {
             sidebarCollapsed ? 'ml-0 sm:ml-0 lg:ml-16' : 'ml-0 sm:ml-0 lg:ml-64'
           }
         `}
-          >
-            {/* Mobile/Tablet Header - Clean and minimal */}
-            {(isMobile || window.innerWidth < 1024) && sidebarCollapsed && (
-              <header className="bg-white border-b border-gray-200 px-4 py-3 flex items-center justify-between lg:hidden z-10 sticky top-0">
-                <div className="flex items-center space-x-3">
-                  <button
-                    onClick={() => setSidebarCollapsed(false)}
-                    className="
+            >
+              {/* Mobile/Tablet Header - Clean and minimal */}
+              {(isMobile || window.innerWidth < 1024) && sidebarCollapsed && (
+                <header className="bg-white border-b border-gray-200 px-4 py-3 flex items-center justify-between lg:hidden z-10 sticky top-0">
+                  <div className="flex items-center space-x-3">
+                    <button
+                      onClick={() => setSidebarCollapsed(false)}
+                      className="
                   p-2 
                   rounded-lg 
                   hover:bg-gray-100 
@@ -143,68 +147,70 @@ export default function App() {
                   duration-200
                   flex-shrink-0
                 "
-                    aria-label="Open navigation menu"
-                  >
-                    <svg
-                      className="w-6 h-6 text-gray-600"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                      aria-hidden="true"
+                      aria-label="Open navigation menu"
                     >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M4 6h16M4 12h16M4 18h16"
+                      <svg
+                        className="w-6 h-6 text-gray-600"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M4 6h16M4 12h16M4 18h16"
+                        />
+                      </svg>
+                    </button>
+
+                    {/* App branding - minimal */}
+                    <div className="flex items-center space-x-2">
+                      <img
+                        src="/SKUS.svg"
+                        alt="SKUS"
+                        className="h-8 w-auto object-contain filter brightness-110 contrast-110 saturate-150"
                       />
-                    </svg>
+                      <span className="text-lg font-semibold text-gray-900">
+                        ProFile
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Mobile user profile - simplified */}
+                  <button
+                    className="p-1 rounded-full hover:bg-gray-100 transition-colors duration-200"
+                    aria-label="User menu"
+                  >
+                    <div className="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center text-white font-semibold text-sm">
+                      A
+                    </div>
                   </button>
+                </header>
+              )}
 
-                  {/* App branding - minimal */}
-                  <div className="flex items-center space-x-2">
-                    <img
-                      src="/SKUS.svg"
-                      alt="SKUS"
-                      className="h-8 w-auto object-contain filter brightness-110 contrast-110 saturate-150"
-                    />
-                    <span className="text-lg font-semibold text-gray-900">
-                      ProFile
-                    </span>
-                  </div>
-                </div>
+              <div className="flex-1 w-full h-full">
+                <Routes>
+                  <Route path="/" element={<Dashboard />} />
+                  <Route path="/members" element={<Members />} />
+                  <Route path="/events" element={<Events />} />
+                  <Route path="/settings" element={<Settings />} />
+                  {/* Catch-all route for undefined paths */}
+                  <Route path="*" element={<Dashboard />} />
+                </Routes>
+              </div>
+            </main>
 
-                {/* Mobile user profile - simplified */}
-                <button
-                  className="p-1 rounded-full hover:bg-gray-100 transition-colors duration-200"
-                  aria-label="User menu"
-                >
-                  <div className="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center text-white font-semibold text-sm">
-                    A
-                  </div>
-                </button>
-              </header>
-            )}
+            {/* Global notification container */}
+            {/* Global notification container */}
+            <NotificationContainer />
 
-            <div className="flex-1 w-full h-full">
-              <Routes>
-                <Route path="/" element={<Dashboard />} />
-                <Route path="/members" element={<Members />} />
-                <Route path="/events" element={<Events />} />
-                <Route path="/settings" element={<Settings />} />
-                {/* Catch-all route for undefined paths */}
-                <Route path="*" element={<Dashboard />} />
-              </Routes>
-            </div>
-          </main>
-
-          {/* Global notification container */}
-          <NotificationContainer />
-
-          {/* Developer tools (only in development) */}
-          <DevTools />
-        </div>
-      </AuthInitializer>
+            {/* Developer tools (only in development) */}
+            <DevTools />
+          </div>
+        </AuthInitializer>
+      </ThemeProvider>
     </QueryProvider>
   );
 }

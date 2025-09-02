@@ -1,4 +1,7 @@
-/* CSS Custom Properties for better browser compatibility */
+/**
+ * Enhanced CSS Custom Properties for MemberHub Design System
+ * These variables are dynamically updated by the ThemeProvider
+ */
 
 :root {
   /* Safe area insets for notched devices */
@@ -7,31 +10,171 @@
   --safe-area-inset-bottom: env(safe-area-inset-bottom, 0px);
   --safe-area-inset-left: env(safe-area-inset-left, 0px);
 
-  /* Sidebar dimensions */
+  /* Layout dimensions */
   --sidebar-width-expanded: 256px;
   --sidebar-width-collapsed: 64px;
   --sidebar-width-mobile: 288px;
   --sidebar-width-tablet: 288px;
+  --header-height: 64px;
+  --footer-height: 48px;
 
-  /* Z-index layers */
-  --z-overlay: 20;
-  --z-sidebar-mobile: 40;
-  --z-sidebar-desktop: 30;
-  --z-tooltips: 50;
+  /* Z-index layers (semantic) */
+  --z-base: 0;
+  --z-docked: 10;
+  --z-dropdown: 1000;
+  --z-sticky: 1100;
+  --z-banner: 1200;
+  --z-overlay: 1300;
+  --z-modal: 1400;
+  --z-popover: 1500;
+  --z-skip-link: 1600;
+  --z-toast: 1700;
+  --z-tooltip: 1800;
 
   /* Animation durations */
+  --duration-fast: 150ms;
   --duration-normal: 300ms;
-  --duration-fast: 200ms;
   --duration-slow: 500ms;
 
-  /* Border radius */
-  --radius-lg: 0.5rem;
-  --radius-md: 0.375rem;
-  --radius-sm: 0.25rem;
+  /* Easing functions */
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
 
-  /* Shadows */
-  --shadow-sidebar:
-    0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-  --shadow-tooltip:
-    0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  /* Enhanced shadows (semantic) */
+  --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg:
+    0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-xl:
+    0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+  --shadow-inner: inset 0 2px 4px 0 rgb(0 0 0 / 0.05);
+  --shadow-focus: 0 0 0 3px rgb(59 130 246 / 0.1);
+
+  /* Component-specific shadows */
+  --shadow-sidebar: var(--shadow-lg);
+  --shadow-tooltip: var(--shadow-md);
+  --shadow-card: var(--shadow-sm);
+  --shadow-modal: var(--shadow-2xl);
+
+  /* Semantic color variables (updated by ThemeProvider) */
+  /* Background colors */
+  --color-background-primary: #f9fafb;
+  --color-background-secondary: #f3f4f6;
+  --color-background-tertiary: #e5e7eb;
+  --color-background-elevated: #ffffff;
+
+  /* Text colors */
+  --color-text-primary: #111827;
+  --color-text-secondary: #4b5563;
+  --color-text-tertiary: #6b7280;
+  --color-text-inverse: #ffffff;
+  --color-text-placeholder: #9ca3af;
+
+  /* Border colors */
+  --color-border-primary: #e5e7eb;
+  --color-border-secondary: #d1d5db;
+  --color-border-focus: #3b82f6;
+  --color-border-error: #fca5a5;
+
+  /* Interactive colors */
+  --color-interactive-primary: #3b82f6;
+  --color-interactive-primary-hover: #2563eb;
+  --color-interactive-primary-active: #1d4ed8;
+  --color-interactive-secondary: #f3f4f6;
+  --color-interactive-secondary-hover: #e5e7eb;
+  --color-interactive-secondary-active: #d1d5db;
+
+  /* Surface colors */
+  --color-surface-primary: #ffffff;
+  --color-surface-secondary: #f9fafb;
+  --color-surface-tertiary: #f3f4f6;
+  --color-surface-elevated: #ffffff;
+
+  /* Font family */
+  --font-family-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-family-mono: 'SF Mono', 'Monaco', 'Cascadia Code', monospace;
+
+  /* Enhanced border radius scale */
+  --radius-none: 0px;
+  --radius-xs: 0.125rem;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+  --radius-3xl: 1.5rem;
+  --radius-full: 9999px;
+
+  /* Focus ring styles */
+  --focus-ring: 0 0 0 3px var(--color-border-focus);
+  --focus-ring-error: 0 0 0 3px var(--color-border-error);
+
+  /* Transition shortcuts */
+  --transition-fast: all var(--duration-fast) var(--ease-out);
+  --transition-normal: all var(--duration-normal) var(--ease-out);
+  --transition-slow: all var(--duration-slow) var(--ease-out);
+  --transition-colors:
+    color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+
+/* Dark mode overrides (will be applied by ThemeProvider) */
+.dark {
+  --color-background-primary: #030712;
+  --color-background-secondary: #111827;
+  --color-background-tertiary: #1f2937;
+  --color-background-elevated: #1f2937;
+
+  --color-text-primary: #f9fafb;
+  --color-text-secondary: #d1d5db;
+  --color-text-tertiary: #9ca3af;
+  --color-text-inverse: #111827;
+  --color-text-placeholder: #6b7280;
+
+  --color-border-primary: #374151;
+  --color-border-secondary: #4b5563;
+  --color-border-focus: #60a5fa;
+  --color-border-error: #f87171;
+
+  --color-interactive-primary: #60a5fa;
+  --color-interactive-primary-hover: #93c5fd;
+  --color-interactive-primary-active: #bfdbfe;
+  --color-interactive-secondary: #1f2937;
+  --color-interactive-secondary-hover: #374151;
+  --color-interactive-secondary-active: #4b5563;
+
+  --color-surface-primary: #111827;
+  --color-surface-secondary: #1f2937;
+  --color-surface-tertiary: #374151;
+  --color-surface-elevated: #1f2937;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  :root {
+    --color-border-primary: #000000;
+    --color-text-primary: #000000;
+  }
+
+  .dark {
+    --color-border-primary: #ffffff;
+    --color-text-primary: #ffffff;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-normal: 0ms;
+    --duration-slow: 0ms;
+    --transition-fast: none;
+    --transition-normal: none;
+    --transition-slow: none;
+    --transition-colors: none;
+  }
 }

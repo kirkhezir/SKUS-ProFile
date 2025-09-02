@@ -1,6 +1,7 @@
-/* Import CSS variables and mobile-specific styles */
+/* Import CSS variables and enhanced design system styles */
 @import './styles/variables.css';
 @import './styles/mobile.css';
+@import './styles/utilities.css';
 
 @tailwind base;
 @tailwind components;

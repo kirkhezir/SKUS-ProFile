@@ -1,0 +1,565 @@
+/**
+ * Enhanced Utility Classes for MemberHub Design System
+ * These classes leverage CSS custom properties for theme-aware styling
+ */
+
+/* ==========================================================================
+   SEMANTIC COLOR UTILITIES
+   ========================================================================== */
+
+/* Background utilities */
+.bg-background-primary {
+  background-color: var(--color-background-primary);
+}
+.bg-background-secondary {
+  background-color: var(--color-background-secondary);
+}
+.bg-background-tertiary {
+  background-color: var(--color-background-tertiary);
+}
+.bg-background-elevated {
+  background-color: var(--color-background-elevated);
+}
+
+.bg-surface-primary {
+  background-color: var(--color-surface-primary);
+}
+.bg-surface-secondary {
+  background-color: var(--color-surface-secondary);
+}
+.bg-surface-tertiary {
+  background-color: var(--color-surface-tertiary);
+}
+.bg-surface-elevated {
+  background-color: var(--color-surface-elevated);
+}
+
+/* Text color utilities */
+.text-primary {
+  color: var(--color-text-primary);
+}
+.text-secondary {
+  color: var(--color-text-secondary);
+}
+.text-tertiary {
+  color: var(--color-text-tertiary);
+}
+.text-inverse {
+  color: var(--color-text-inverse);
+}
+.text-placeholder {
+  color: var(--color-text-placeholder);
+}
+
+/* Border utilities */
+.border-primary {
+  border-color: var(--color-border-primary);
+}
+.border-secondary {
+  border-color: var(--color-border-secondary);
+}
+.border-focus {
+  border-color: var(--color-border-focus);
+}
+.border-error {
+  border-color: var(--color-border-error);
+}
+
+.border-t-primary {
+  border-top-color: var(--color-border-primary);
+}
+.border-r-primary {
+  border-right-color: var(--color-border-primary);
+}
+.border-b-primary {
+  border-bottom-color: var(--color-border-primary);
+}
+.border-l-primary {
+  border-left-color: var(--color-border-primary);
+}
+
+/* ==========================================================================
+   INTERACTIVE UTILITIES
+   ========================================================================== */
+
+/* Interactive background colors */
+.bg-interactive-primary {
+  background-color: var(--color-interactive-primary);
+  color: var(--color-text-inverse);
+}
+
+.bg-interactive-secondary {
+  background-color: var(--color-interactive-secondary);
+  color: var(--color-text-primary);
+}
+
+/* Hover states */
+.hover\:bg-interactive-primary-hover:hover {
+  background-color: var(--color-interactive-primary-hover);
+}
+
+.hover\:bg-interactive-secondary-hover:hover {
+  background-color: var(--color-interactive-secondary-hover);
+}
+
+/* Active states */
+.active\:bg-interactive-primary-active:active {
+  background-color: var(--color-interactive-primary-active);
+}
+
+.active\:bg-interactive-secondary-active:active {
+  background-color: var(--color-interactive-secondary-active);
+}
+
+/* ==========================================================================
+   LAYOUT UTILITIES
+   ========================================================================== */
+
+/* Safe area utilities */
+.pt-safe {
+  padding-top: var(--safe-area-inset-top);
+}
+.pr-safe {
+  padding-right: var(--safe-area-inset-right);
+}
+.pb-safe {
+  padding-bottom: var(--safe-area-inset-bottom);
+}
+.pl-safe {
+  padding-left: var(--safe-area-inset-left);
+}
+.p-safe {
+  padding: var(--safe-area-inset-top) var(--safe-area-inset-right)
+    var(--safe-area-inset-bottom) var(--safe-area-inset-left);
+}
+
+.mt-safe {
+  margin-top: var(--safe-area-inset-top);
+}
+.mr-safe {
+  margin-right: var(--safe-area-inset-right);
+}
+.mb-safe {
+  margin-bottom: var(--safe-area-inset-bottom);
+}
+.ml-safe {
+  margin-left: var(--safe-area-inset-left);
+}
+
+/* Layout dimensions */
+.h-header {
+  height: var(--header-height);
+}
+.h-footer {
+  height: var(--footer-height);
+}
+.w-sidebar-expanded {
+  width: var(--sidebar-width-expanded);
+}
+.w-sidebar-collapsed {
+  width: var(--sidebar-width-collapsed);
+}
+
+/* Screen safe heights */
+.h-screen-safe {
+  height: calc(
+    100vh - var(--safe-area-inset-top) - var(--safe-area-inset-bottom)
+  );
+}
+.min-h-screen-safe {
+  min-height: calc(
+    100vh - var(--safe-area-inset-top) - var(--safe-area-inset-bottom)
+  );
+}
+.max-h-screen-safe {
+  max-height: calc(
+    100vh - var(--safe-area-inset-top) - var(--safe-area-inset-bottom)
+  );
+}
+
+/* Modern viewport units */
+.h-dvh {
+  height: 100dvh;
+}
+.min-h-dvh {
+  min-height: 100dvh;
+}
+.max-h-dvh {
+  max-height: 100dvh;
+}
+
+.h-svh {
+  height: 100svh;
+}
+.min-h-svh {
+  min-height: 100svh;
+}
+.max-h-svh {
+  max-height: 100svh;
+}
+
+.h-lvh {
+  height: 100lvh;
+}
+.min-h-lvh {
+  min-height: 100lvh;
+}
+.max-h-lvh {
+  max-height: 100lvh;
+}
+
+/* ==========================================================================
+   SHADOW UTILITIES
+   ========================================================================== */
+
+.shadow-xs {
+  box-shadow: var(--shadow-xs);
+}
+.shadow-sm {
+  box-shadow: var(--shadow-sm);
+}
+.shadow-md {
+  box-shadow: var(--shadow-md);
+}
+.shadow-lg {
+  box-shadow: var(--shadow-lg);
+}
+.shadow-xl {
+  box-shadow: var(--shadow-xl);
+}
+.shadow-2xl {
+  box-shadow: var(--shadow-2xl);
+}
+.shadow-inner {
+  box-shadow: var(--shadow-inner);
+}
+
+/* Component-specific shadows */
+.shadow-card {
+  box-shadow: var(--shadow-card);
+}
+.shadow-sidebar {
+  box-shadow: var(--shadow-sidebar);
+}
+.shadow-tooltip {
+  box-shadow: var(--shadow-tooltip);
+}
+.shadow-modal {
+  box-shadow: var(--shadow-modal);
+}
+
+/* ==========================================================================
+   FOCUS UTILITIES
+   ========================================================================== */
+
+.focus-ring {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.focus-ring-error {
+  outline: none;
+  box-shadow: var(--focus-ring-error);
+}
+
+.focus\:ring:focus {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.focus\:ring-error:focus {
+  outline: none;
+  box-shadow: var(--focus-ring-error);
+}
+
+/* ==========================================================================
+   ANIMATION & TRANSITION UTILITIES
+   ========================================================================== */
+
+.transition-fast {
+  transition: var(--transition-fast);
+}
+.transition-normal {
+  transition: var(--transition-normal);
+}
+.transition-slow {
+  transition: var(--transition-slow);
+}
+.transition-colors {
+  transition: var(--transition-colors);
+}
+
+/* Easing utilities */
+.ease-in {
+  transition-timing-function: var(--ease-in);
+}
+.ease-out {
+  transition-timing-function: var(--ease-out);
+}
+.ease-in-out {
+  transition-timing-function: var(--ease-in-out);
+}
+
+/* Duration utilities */
+.duration-fast {
+  transition-duration: var(--duration-fast);
+}
+.duration-normal {
+  transition-duration: var(--duration-normal);
+}
+.duration-slow {
+  transition-duration: var(--duration-slow);
+}
+
+/* ==========================================================================
+   TYPOGRAPHY UTILITIES
+   ========================================================================== */
+
+.font-sans {
+  font-family: var(--font-family-sans);
+}
+.font-mono {
+  font-family: var(--font-family-mono);
+}
+
+/* Enhanced typography utilities using CSS variables */
+.text-xs {
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-xs);
+}
+.text-sm {
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-sm);
+}
+.text-base {
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+}
+.text-lg {
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-lg);
+}
+.text-xl {
+  font-size: var(--font-size-xl);
+  line-height: var(--line-height-xl);
+}
+.text-2xl {
+  font-size: var(--font-size-2xl);
+  line-height: var(--line-height-2xl);
+}
+.text-3xl {
+  font-size: var(--font-size-3xl);
+  line-height: var(--line-height-3xl);
+}
+.text-4xl {
+  font-size: var(--font-size-4xl);
+  line-height: var(--line-height-4xl);
+}
+.text-5xl {
+  font-size: var(--font-size-5xl);
+  line-height: var(--line-height-5xl);
+}
+.text-6xl {
+  font-size: var(--font-size-6xl);
+  line-height: var(--line-height-6xl);
+}
+
+/* ==========================================================================
+   BORDER RADIUS UTILITIES
+   ========================================================================== */
+
+.rounded-none {
+  border-radius: var(--radius-none);
+}
+.rounded-xs {
+  border-radius: var(--radius-xs);
+}
+.rounded-sm {
+  border-radius: var(--radius-sm);
+}
+.rounded-md {
+  border-radius: var(--radius-md);
+}
+.rounded-lg {
+  border-radius: var(--radius-lg);
+}
+.rounded-xl {
+  border-radius: var(--radius-xl);
+}
+.rounded-2xl {
+  border-radius: var(--radius-2xl);
+}
+.rounded-3xl {
+  border-radius: var(--radius-3xl);
+}
+.rounded-full {
+  border-radius: var(--radius-full);
+}
+
+/* Corner-specific radius */
+.rounded-t-lg {
+  border-top-left-radius: var(--radius-lg);
+  border-top-right-radius: var(--radius-lg);
+}
+.rounded-r-lg {
+  border-top-right-radius: var(--radius-lg);
+  border-bottom-right-radius: var(--radius-lg);
+}
+.rounded-b-lg {
+  border-bottom-left-radius: var(--radius-lg);
+  border-bottom-right-radius: var(--radius-lg);
+}
+.rounded-l-lg {
+  border-top-left-radius: var(--radius-lg);
+  border-bottom-left-radius: var(--radius-lg);
+}
+
+/* ==========================================================================
+   COMPONENT-SPECIFIC UTILITIES
+   ========================================================================== */
+
+/* Card utilities */
+.card {
+  background-color: var(--color-surface-elevated);
+  border: 1px solid var(--color-border-primary);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+}
+
+.card-interactive {
+  @apply card;
+  transition: var(--transition-colors);
+  cursor: pointer;
+}
+
+.card-interactive:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-border-secondary);
+}
+
+/* Button base */
+.btn-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+  border-radius: var(--radius-lg);
+  transition: var(--transition-colors);
+  cursor: pointer;
+  outline: none;
+}
+
+.btn-base:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-base:focus {
+  box-shadow: var(--focus-ring);
+}
+
+/* Input base */
+.input-base {
+  width: 100%;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border-primary);
+  background-color: var(--color-surface-primary);
+  color: var(--color-text-primary);
+  transition: var(--transition-colors);
+  outline: none;
+}
+
+.input-base::placeholder {
+  color: var(--color-text-placeholder);
+}
+
+.input-base:focus {
+  border-color: var(--color-border-focus);
+  box-shadow: var(--focus-ring);
+}
+
+.input-base:invalid {
+  border-color: var(--color-border-error);
+}
+
+.input-base:invalid:focus {
+  box-shadow: var(--focus-ring-error);
+}
+
+/* ==========================================================================
+   ACCESSIBILITY UTILITIES
+   ========================================================================== */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.not-sr-only {
+  position: static;
+  width: auto;
+  height: auto;
+  padding: 0;
+  margin: 0;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+}
+
+/* High contrast support */
+@media (prefers-contrast: high) {
+  .border-primary {
+    border-width: 2px;
+  }
+
+  .btn-base {
+    border-width: 2px;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .transition-fast,
+  .transition-normal,
+  .transition-slow,
+  .transition-colors {
+    transition: none;
+  }
+
+  .animate-spin,
+  .animate-pulse,
+  .animate-bounce {
+    animation: none;
+  }
+}
+
+/* ==========================================================================
+   MOBILE OPTIMIZATIONS
+   ========================================================================== */
+
+/* Touch target sizes */
+.touch-target {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* iOS-specific optimizations */
+@supports (-webkit-overflow-scrolling: touch) {
+  .scroll-smooth {
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* Android-specific optimizations */
+@supports (overscroll-behavior: contain) {
+  .overscroll-contain {
+    overscroll-behavior: contain;
+  }
+}
