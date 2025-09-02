@@ -34,9 +34,9 @@ export const useAuthStore = create<AuthState>()(
       login: async (credentials: LoginRequest) => {
         try {
           set({ isLoading: true, error: null });
-          
+
           const response = await authService.login(credentials);
-          
+
           set({
             user: response.user,
             token: response.access_token,
@@ -45,7 +45,8 @@ export const useAuthStore = create<AuthState>()(
             error: null,
           });
         } catch (error) {
-          const errorMessage = error instanceof Error ? error.message : 'Login failed';
+          const errorMessage =
+            error instanceof Error ? error.message : 'Login failed';
           set({
             user: null,
             token: null,
@@ -60,9 +61,9 @@ export const useAuthStore = create<AuthState>()(
       logout: async () => {
         try {
           set({ isLoading: true });
-          
+
           await authService.logout();
-          
+
           set({
             user: null,
             token: null,
@@ -89,21 +90,22 @@ export const useAuthStore = create<AuthState>()(
 
         try {
           set({ isLoading: true, error: null });
-          
+
           const user = await authService.getCurrentUser();
-          
+
           set({
             user,
             isLoading: false,
             error: null,
           });
         } catch (error) {
-          const errorMessage = error instanceof Error ? error.message : 'Failed to get user';
+          const errorMessage =
+            error instanceof Error ? error.message : 'Failed to get user';
           set({
             isLoading: false,
             error: errorMessage,
           });
-          
+
           // If token is invalid, clear auth state
           if (error instanceof Error && error.message.includes('401')) {
             get().logout();
@@ -114,9 +116,9 @@ export const useAuthStore = create<AuthState>()(
       refreshToken: async () => {
         try {
           set({ isLoading: true, error: null });
-          
+
           const response = await authService.refreshToken();
-          
+
           set({
             user: response.user,
             token: response.access_token,
@@ -125,12 +127,13 @@ export const useAuthStore = create<AuthState>()(
             error: null,
           });
         } catch (error) {
-          const errorMessage = error instanceof Error ? error.message : 'Token refresh failed';
+          const errorMessage =
+            error instanceof Error ? error.message : 'Token refresh failed';
           set({
             isLoading: false,
             error: errorMessage,
           });
-          
+
           // If refresh fails, logout user
           get().logout();
           throw error;
@@ -143,7 +146,7 @@ export const useAuthStore = create<AuthState>()(
 
       initializeAuth: () => {
         const { token, user } = authService.initializeAuth();
-        
+
         if (token && user) {
           set({
             user,
@@ -157,7 +160,7 @@ export const useAuthStore = create<AuthState>()(
     }),
     {
       name: 'auth-storage',
-      partialize: (state) => ({
+      partialize: state => ({
         user: state.user,
         token: state.token,
         isAuthenticated: state.isAuthenticated,

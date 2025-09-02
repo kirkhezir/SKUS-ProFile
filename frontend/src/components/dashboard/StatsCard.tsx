@@ -109,34 +109,36 @@ const StatsCard = forwardRef<HTMLDivElement, StatsCardProps>(
                 {value}
               </div>
               {subtitle && (
-                <div className="text-sm text-gray-600">
-                  {subtitle}
-                </div>
+                <div className="text-sm text-gray-600">{subtitle}</div>
               )}
               {trend && (
-                <div className={clsx(
-                  'flex items-center text-sm mt-2',
-                  getTrendColor(trend.direction)
-                )}>
+                <div
+                  className={clsx(
+                    'flex items-center text-sm mt-2',
+                    getTrendColor(trend.direction)
+                  )}
+                >
                   {getTrendIcon(trend.direction)}
                   <span className="ml-1">
-                    {trend.direction === 'up' ? '+' : trend.direction === 'down' ? '-' : ''}
+                    {trend.direction === 'up'
+                      ? '+'
+                      : trend.direction === 'down'
+                        ? '-'
+                        : ''}
                     {Math.abs(trend.value)}
                     {trend.direction !== 'neutral' ? '%' : ''}
                   </span>
-                  <span className="ml-1 text-gray-600">
-                    {trend.label}
-                  </span>
+                  <span className="ml-1 text-gray-600">{trend.label}</span>
                 </div>
               )}
             </div>
-            <div className={clsx(
-              'w-12 h-12 rounded-lg flex items-center justify-center ml-4',
-              iconColorClasses[iconColor]
-            )}>
-              <div className="w-6 h-6">
-                {icon}
-              </div>
+            <div
+              className={clsx(
+                'w-12 h-12 rounded-lg flex items-center justify-center ml-4',
+                iconColorClasses[iconColor]
+              )}
+            >
+              <div className="w-6 h-6">{icon}</div>
             </div>
           </div>
         </CardComponent>

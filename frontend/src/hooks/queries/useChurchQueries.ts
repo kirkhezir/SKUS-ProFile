@@ -1,11 +1,17 @@
-import { useQuery, useMutation, useQueryClient, useInfiniteQuery } from '@tanstack/react-query';
+import {
+  useQuery,
+  useMutation,
+  useQueryClient,
+  useInfiniteQuery,
+} from '@tanstack/react-query';
 import { churchService } from '@/services/api';
 import { queryKeys, cacheUtils } from '@/lib/query-config';
-import type { 
-  ChurchWithStats,
-  PaginatedResponse 
-} from '@/types/api';
-import type { ChurchCreate, ChurchUpdate, ChurchQueryParams } from '@/services/api/churches';
+import type { ChurchWithStats, PaginatedResponse } from '@/types/api';
+import type {
+  ChurchCreate,
+  ChurchUpdate,
+  ChurchQueryParams,
+} from '@/services/api/churches';
 
 /**
  * Hook for getting paginated list of churches
@@ -24,11 +30,13 @@ export function useChurches(params: ChurchQueryParams = {}) {
 export function useChurchesInfinite(baseParams: ChurchQueryParams = {}) {
   return useInfiniteQuery({
     queryKey: [...queryKeys.churches.lists(), 'infinite', baseParams],
-    queryFn: ({ pageParam = 1 }) => 
+    queryFn: ({ pageParam = 1 }) =>
       churchService.getChurches({ ...baseParams, page: pageParam }),
     initialPageParam: 1,
     getNextPageParam: (lastPage: PaginatedResponse<ChurchWithStats>) => {
-      return lastPage.pagination.has_next ? lastPage.pagination.page + 1 : undefined;
+      return lastPage.pagination.has_next
+        ? lastPage.pagination.page + 1
+        : undefined;
     },
     staleTime: 5 * 60 * 1000,
   });
@@ -97,7 +105,7 @@ export function useChurchStatistics(id: number, enabled = true) {
  * Hook for getting church performance metrics
  */
 export function useChurchPerformance(
-  id: number, 
+  id: number,
   timeframe: 'week' | 'month' | 'quarter' | 'year' = 'month',
   enabled = true
 ) {
@@ -127,13 +135,17 @@ export function useCreateChurch() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (churchData: ChurchCreate) => churchService.createChurch(churchData),
+    mutationFn: (churchData: ChurchCreate) =>
+      churchService.createChurch(churchData),
     onSuccess: (newChurch: ChurchWithStats) => {
       // Invalidate and refetch churches list
       cacheUtils.invalidateChurches();
 
       // Add the new church to cache
-      queryClient.setQueryData(queryKeys.churches.detail(newChurch.id), newChurch);
+      queryClient.setQueryData(
+        queryKeys.churches.detail(newChurch.id),
+        newChurch
+      );
 
       // Invalidate analytics as new church affects overall stats
       cacheUtils.invalidateAnalytics();
@@ -148,7 +160,7 @@ export function useUpdateChurch() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: ({ id, data }: { id: number; data: ChurchUpdate }) => 
+    mutationFn: ({ id, data }: { id: number; data: ChurchUpdate }) =>
       churchService.updateChurch(id, data),
     onSuccess: (updatedChurch: ChurchWithStats, { id }) => {
       // Update the church in cache
@@ -201,7 +213,7 @@ export function useActivateChurch() {
 
       // Invalidate churches lists
       queryClient.invalidateQueries({ queryKey: queryKeys.churches.lists() });
-      
+
       // Invalidate active churches list
       queryClient.invalidateQueries({ queryKey: queryKeys.churches.active() });
     },
@@ -222,7 +234,7 @@ export function useDeactivateChurch() {
 
       // Invalidate churches lists
       queryClient.invalidateQueries({ queryKey: queryKeys.churches.lists() });
-      
+
       // Invalidate active churches list
       queryClient.invalidateQueries({ queryKey: queryKeys.churches.active() });
     },

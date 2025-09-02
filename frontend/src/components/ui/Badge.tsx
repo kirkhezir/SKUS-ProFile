@@ -9,13 +9,7 @@ export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
 
 const Badge = forwardRef<HTMLSpanElement, BadgeProps>(
   (
-    {
-      children,
-      className,
-      variant = 'default',
-      size = 'md',
-      ...props
-    },
+    { children, className, variant = 'default', size = 'md', ...props },
     ref
   ) => {
     const baseClasses = clsx(

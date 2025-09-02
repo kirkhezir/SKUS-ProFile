@@ -1,8 +1,8 @@
-import type { 
-  ApiConfig, 
-  RequestConfig, 
-  ApiResponse, 
-  ApiError, 
+import type {
+  ApiConfig,
+  RequestConfig,
+  ApiResponse,
+  ApiError,
   ValidationError,
 } from '@/types/api';
 
@@ -14,7 +14,12 @@ export class ApiClientError extends Error {
   public code?: string;
   public data?: ApiError | ValidationError;
 
-  constructor(message: string, status?: number, code?: string, data?: ApiError | ValidationError) {
+  constructor(
+    message: string,
+    status?: number,
+    code?: string,
+    data?: ApiError | ValidationError
+  ) {
     super(message);
     this.name = 'ApiClientError';
     this.status = status;
@@ -59,11 +64,18 @@ export class ApiClient {
    * Make HTTP request with retry logic and error handling
    */
   async request<T>(config: RequestConfig): Promise<ApiResponse<T>> {
-    const { method, url, data, params, headers = {}, requiresAuth = true } = config;
+    const {
+      method,
+      url,
+      data,
+      params,
+      headers = {},
+      requiresAuth = true,
+    } = config;
 
     // Build full URL
     const fullUrl = new URL(url, this.config.baseURL);
-    
+
     // Add query parameters
     if (params) {
       Object.entries(params).forEach(([key, value]) => {
@@ -114,7 +126,7 @@ export class ApiClient {
     for (let attempt = 0; attempt <= this.config.retries; attempt++) {
       try {
         const response = await fetch(fullUrl.toString(), requestOptions);
-        
+
         // Handle response
         if (response.ok) {
           const contentType = response.headers.get('content-type');
@@ -123,7 +135,7 @@ export class ApiClient {
           if (contentType?.includes('application/json')) {
             responseData = await response.json();
           } else {
-            responseData = await response.text() as T;
+            responseData = (await response.text()) as T;
           }
 
           return {
@@ -136,9 +148,13 @@ export class ApiClient {
         }
       } catch (error) {
         lastError = error as Error;
-        
+
         // Don't retry on authentication errors or client errors (4xx)
-        if (error instanceof ApiClientError && error.status && error.status < 500) {
+        if (
+          error instanceof ApiClientError &&
+          error.status &&
+          error.status < 500
+        ) {
           throw error;
         }
 
@@ -160,19 +176,35 @@ export class ApiClient {
   /**
    * Convenience methods for common HTTP verbs
    */
-  async get<T>(url: string, params?: Record<string, string | number | boolean>, requiresAuth = true): Promise<ApiResponse<T>> {
+  async get<T>(
+    url: string,
+    params?: Record<string, string | number | boolean>,
+    requiresAuth = true
+  ): Promise<ApiResponse<T>> {
     return this.request<T>({ method: 'GET', url, params, requiresAuth });
   }
 
-  async post<T>(url: string, data?: Record<string, unknown> | FormData, requiresAuth = true): Promise<ApiResponse<T>> {
+  async post<T>(
+    url: string,
+    data?: Record<string, unknown> | FormData,
+    requiresAuth = true
+  ): Promise<ApiResponse<T>> {
     return this.request<T>({ method: 'POST', url, data, requiresAuth });
   }
 
-  async put<T>(url: string, data?: Record<string, unknown>, requiresAuth = true): Promise<ApiResponse<T>> {
+  async put<T>(
+    url: string,
+    data?: Record<string, unknown>,
+    requiresAuth = true
+  ): Promise<ApiResponse<T>> {
     return this.request<T>({ method: 'PUT', url, data, requiresAuth });
   }
 
-  async patch<T>(url: string, data?: Record<string, unknown>, requiresAuth = true): Promise<ApiResponse<T>> {
+  async patch<T>(
+    url: string,
+    data?: Record<string, unknown>,
+    requiresAuth = true
+  ): Promise<ApiResponse<T>> {
     return this.request<T>({ method: 'PATCH', url, data, requiresAuth });
   }
 
@@ -183,14 +215,16 @@ export class ApiClient {
   /**
    * Parse error response from API
    */
-  private async parseErrorResponse(response: Response): Promise<ApiError | ValidationError> {
+  private async parseErrorResponse(
+    response: Response
+  ): Promise<ApiError | ValidationError> {
     try {
       const contentType = response.headers.get('content-type');
       if (contentType?.includes('application/json')) {
         return await response.json();
       } else {
         return {
-          detail: await response.text() || response.statusText,
+          detail: (await response.text()) || response.statusText,
           error_code: 'UNKNOWN_ERROR',
         };
       }
@@ -205,8 +239,16 @@ export class ApiClient {
   /**
    * Create appropriate API error instance
    */
-  private createApiError(status: number, errorData: ApiError | ValidationError): ApiClientError {
-    const error = new ApiClientError(errorData.detail, status, errorData.error_code, errorData);
+  private createApiError(
+    status: number,
+    errorData: ApiError | ValidationError
+  ): ApiClientError {
+    const error = new ApiClientError(
+      errorData.detail,
+      status,
+      errorData.error_code,
+      errorData
+    );
     return error;
   }
 

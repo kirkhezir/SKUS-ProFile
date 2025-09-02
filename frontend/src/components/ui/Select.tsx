@@ -51,7 +51,8 @@ const Select = forwardRef<HTMLSelectElement, SelectProps>(
       filled: clsx(
         'border-transparent bg-gray-50',
         'focus:border-blue-500 focus:ring-blue-500 focus:bg-white',
-        error && 'border-red-500 focus:border-red-500 focus:ring-red-500 bg-red-50'
+        error &&
+          'border-red-500 focus:border-red-500 focus:ring-red-500 bg-red-50'
       ),
     };
 
@@ -65,7 +66,7 @@ const Select = forwardRef<HTMLSelectElement, SelectProps>(
             {label}
           </label>
         )}
-        
+
         <div className="relative">
           <select
             className={clsx(
@@ -78,11 +79,11 @@ const Select = forwardRef<HTMLSelectElement, SelectProps>(
             disabled={disabled}
             {...(error ? { 'aria-invalid': 'true' } : {})}
             aria-describedby={
-              error 
-                ? `${selectId}-error` 
-                : helperText 
-                ? `${selectId}-description`
-                : undefined
+              error
+                ? `${selectId}-error`
+                : helperText
+                  ? `${selectId}-description`
+                  : undefined
             }
             {...props}
           >
@@ -91,7 +92,7 @@ const Select = forwardRef<HTMLSelectElement, SelectProps>(
                 {placeholder}
               </option>
             )}
-            {options.map((option) => (
+            {options.map(option => (
               <option
                 key={option.value}
                 value={option.value}
@@ -101,7 +102,7 @@ const Select = forwardRef<HTMLSelectElement, SelectProps>(
               </option>
             ))}
           </select>
-          
+
           {/* Chevron Down Icon */}
           <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
             <svg
@@ -120,15 +121,18 @@ const Select = forwardRef<HTMLSelectElement, SelectProps>(
             </svg>
           </div>
         </div>
-        
+
         {error && (
           <p id={`${selectId}-error`} className="mt-1 text-sm text-red-600">
             {error}
           </p>
         )}
-        
+
         {helperText && !error && (
-          <p id={`${selectId}-description`} className="mt-1 text-sm text-gray-500">
+          <p
+            id={`${selectId}-description`}
+            className="mt-1 text-sm text-gray-500"
+          >
             {helperText}
           </p>
         )}

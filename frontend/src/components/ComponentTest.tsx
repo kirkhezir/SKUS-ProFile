@@ -10,8 +10,18 @@ export function ComponentTest() {
   ];
 
   const testIcon = (
-    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+    <svg
+      className="w-6 h-6"
+      fill="none"
+      stroke="currentColor"
+      viewBox="0 0 24 24"
+    >
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth={2}
+        d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"
+      />
     </svg>
   );
 
@@ -20,11 +30,9 @@ export function ComponentTest() {
       <PageHeader
         title="Component Test"
         description="Testing our new component library"
-        actions={
-          <Button variant="primary">Test Action</Button>
-        }
+        actions={<Button variant="primary">Test Action</Button>}
       />
-      
+
       <Container>
         <GridContainer cols={4} gap="md">
           <StatsCard
@@ -36,10 +44,10 @@ export function ComponentTest() {
             trend={{
               value: 12,
               direction: 'up',
-              label: 'from last month'
+              label: 'from last month',
             }}
           />
-          
+
           <Card>
             <Button variant="secondary" size="lg">
               Test Button
@@ -47,7 +55,7 @@ export function ComponentTest() {
             <Badge variant="success">Success</Badge>
             <Spinner size="md" />
           </Card>
-          
+
           <div>
             <Input
               label="Test Input"
@@ -55,7 +63,7 @@ export function ComponentTest() {
               helperText="This is a helper text"
             />
           </div>
-          
+
           <div>
             <Select
               label="Test Select"

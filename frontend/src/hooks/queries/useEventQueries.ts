@@ -1,23 +1,30 @@
-import { useQuery, useMutation, useQueryClient, useInfiniteQuery } from '@tanstack/react-query';
+import {
+  useQuery,
+  useMutation,
+  useQueryClient,
+  useInfiniteQuery,
+} from '@tanstack/react-query';
 import { eventService } from '@/services/api';
 import { queryKeys, cacheUtils } from '@/lib/query-config';
-import type { 
+import type {
   Event,
   EventType,
   EventQueryParams,
-  PaginatedResponse 
+  PaginatedResponse,
 } from '@/types/api';
 import type { EventUpdate } from '@/services/api/events';
 
 /**
  * Hook for getting paginated list of events
  */
-export function useEvents(params: EventQueryParams & {
-  page?: number;
-  limit?: number;
-  search?: string;
-  is_active?: boolean;
-} = {}) {
+export function useEvents(
+  params: EventQueryParams & {
+    page?: number;
+    limit?: number;
+    search?: string;
+    is_active?: boolean;
+  } = {}
+) {
   return useQuery({
     queryKey: queryKeys.events.list(params as Record<string, unknown>),
     queryFn: () => eventService.getEvents(params),
@@ -31,11 +38,13 @@ export function useEvents(params: EventQueryParams & {
 export function useEventsInfinite(baseParams: EventQueryParams = {}) {
   return useInfiniteQuery({
     queryKey: [...queryKeys.events.lists(), 'infinite', baseParams],
-    queryFn: ({ pageParam = 1 }) => 
+    queryFn: ({ pageParam = 1 }) =>
       eventService.getEvents({ ...baseParams, page: pageParam }),
     initialPageParam: 1,
     getNextPageParam: (lastPage: PaginatedResponse<Event>) => {
-      return lastPage.pagination.has_next ? lastPage.pagination.page + 1 : undefined;
+      return lastPage.pagination.has_next
+        ? lastPage.pagination.page + 1
+        : undefined;
     },
     staleTime: 2 * 60 * 1000,
   });
@@ -56,11 +65,13 @@ export function useEvent(id: number, enabled = true) {
 /**
  * Hook for getting upcoming events
  */
-export function useUpcomingEvents(params: {
-  church_id?: number;
-  limit?: number;
-  days_ahead?: number;
-} = {}) {
+export function useUpcomingEvents(
+  params: {
+    church_id?: number;
+    limit?: number;
+    days_ahead?: number;
+  } = {}
+) {
   return useQuery({
     queryKey: queryKeys.events.upcoming(params as Record<string, unknown>),
     queryFn: () => eventService.getUpcomingEvents(params),
@@ -71,11 +82,13 @@ export function useUpcomingEvents(params: {
 /**
  * Hook for getting past events
  */
-export function usePastEvents(params: {
-  church_id?: number;
-  limit?: number;
-  days_back?: number;
-} = {}) {
+export function usePastEvents(
+  params: {
+    church_id?: number;
+    limit?: number;
+    days_back?: number;
+  } = {}
+) {
   return useQuery({
     queryKey: queryKeys.events.past(params as Record<string, unknown>),
     queryFn: () => eventService.getPastEvents(params),
@@ -86,11 +99,14 @@ export function usePastEvents(params: {
 /**
  * Hook for getting events by church
  */
-export function useChurchEvents(churchId: number, params: Omit<EventQueryParams, 'church_id'> & {
-  page?: number;
-  limit?: number;
-  is_active?: boolean;
-} = {}) {
+export function useChurchEvents(
+  churchId: number,
+  params: Omit<EventQueryParams, 'church_id'> & {
+    page?: number;
+    limit?: number;
+    is_active?: boolean;
+  } = {}
+) {
   return useQuery({
     queryKey: queryKeys.events.byChurch(churchId),
     queryFn: () => eventService.getChurchEvents(churchId, params),
@@ -114,7 +130,11 @@ export function useEventsByType(eventType: EventType, churchId?: number) {
 /**
  * Hook for searching events
  */
-export function useSearchEvents(query: string, churchId?: number, enabled = true) {
+export function useSearchEvents(
+  query: string,
+  churchId?: number,
+  enabled = true
+) {
   return useQuery({
     queryKey: [...queryKeys.events.all(), 'search', query, churchId || 'all'],
     queryFn: () => eventService.searchEvents(query, churchId),
@@ -166,7 +186,7 @@ export function useCreateEvent() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (eventData: Parameters<typeof eventService.createEvent>[0]) => 
+    mutationFn: (eventData: Parameters<typeof eventService.createEvent>[0]) =>
       eventService.createEvent(eventData),
     onSuccess: (newEvent: Event) => {
       // Invalidate and refetch events list
@@ -190,7 +210,7 @@ export function useUpdateEvent() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: ({ id, data }: { id: number; data: EventUpdate }) => 
+    mutationFn: ({ id, data }: { id: number; data: EventUpdate }) =>
       eventService.updateEvent(id, data),
     onSuccess: (updatedEvent: Event, { id }) => {
       // Update the event in cache
@@ -235,14 +255,23 @@ export function useRegisterForEvent() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: ({ eventId, memberId }: { eventId: number; memberId: number }) => 
-      eventService.registerMemberForEvent(eventId, memberId),
+    mutationFn: ({
+      eventId,
+      memberId,
+    }: {
+      eventId: number;
+      memberId: number;
+    }) => eventService.registerMemberForEvent(eventId, memberId),
     onSuccess: (_, { eventId }) => {
       // Invalidate event registrations
-      queryClient.invalidateQueries({ queryKey: queryKeys.events.registrations(eventId) });
-      
+      queryClient.invalidateQueries({
+        queryKey: queryKeys.events.registrations(eventId),
+      });
+
       // Invalidate event statistics
-      queryClient.invalidateQueries({ queryKey: queryKeys.events.statistics(eventId) });
+      queryClient.invalidateQueries({
+        queryKey: queryKeys.events.statistics(eventId),
+      });
     },
   });
 }
@@ -254,14 +283,23 @@ export function useUnregisterFromEvent() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: ({ eventId, memberId }: { eventId: number; memberId: number }) => 
-      eventService.unregisterMemberFromEvent(eventId, memberId),
+    mutationFn: ({
+      eventId,
+      memberId,
+    }: {
+      eventId: number;
+      memberId: number;
+    }) => eventService.unregisterMemberFromEvent(eventId, memberId),
     onSuccess: (_, { eventId }) => {
       // Invalidate event registrations
-      queryClient.invalidateQueries({ queryKey: queryKeys.events.registrations(eventId) });
-      
+      queryClient.invalidateQueries({
+        queryKey: queryKeys.events.registrations(eventId),
+      });
+
       // Invalidate event statistics
-      queryClient.invalidateQueries({ queryKey: queryKeys.events.statistics(eventId) });
+      queryClient.invalidateQueries({
+        queryKey: queryKeys.events.statistics(eventId),
+      });
     },
   });
 }
@@ -273,15 +311,24 @@ export function useRecordAttendance() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: ({ eventId, memberIds }: { eventId: number; memberIds: number[] }) => 
-      eventService.recordAttendance(eventId, memberIds),
+    mutationFn: ({
+      eventId,
+      memberIds,
+    }: {
+      eventId: number;
+      memberIds: number[];
+    }) => eventService.recordAttendance(eventId, memberIds),
     onSuccess: (_, { eventId }) => {
       // Invalidate event attendance
-      queryClient.invalidateQueries({ queryKey: queryKeys.events.attendance(eventId) });
-      
+      queryClient.invalidateQueries({
+        queryKey: queryKeys.events.attendance(eventId),
+      });
+
       // Invalidate event statistics
-      queryClient.invalidateQueries({ queryKey: queryKeys.events.statistics(eventId) });
-      
+      queryClient.invalidateQueries({
+        queryKey: queryKeys.events.statistics(eventId),
+      });
+
       // Invalidate analytics as attendance affects metrics
       cacheUtils.invalidateAnalytics();
     },

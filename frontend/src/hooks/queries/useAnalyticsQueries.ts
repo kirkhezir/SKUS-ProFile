@@ -32,7 +32,9 @@ export function useChurchAnalyticsStatistics(churchId: number, enabled = true) {
  */
 export function useMemberGrowthTrend(params: AnalyticsQueryParams = {}) {
   return useQuery({
-    queryKey: queryKeys.analytics.memberGrowth(params as Record<string, unknown>),
+    queryKey: queryKeys.analytics.memberGrowth(
+      params as Record<string, unknown>
+    ),
     queryFn: () => analyticsService.getMemberGrowthTrend(params),
     staleTime: 5 * 60 * 1000,
   });
@@ -43,7 +45,9 @@ export function useMemberGrowthTrend(params: AnalyticsQueryParams = {}) {
  */
 export function useGenderDistribution(params: AnalyticsQueryParams = {}) {
   return useQuery({
-    queryKey: queryKeys.analytics.genderDistribution(params as Record<string, unknown>),
+    queryKey: queryKeys.analytics.genderDistribution(
+      params as Record<string, unknown>
+    ),
     queryFn: () => analyticsService.getGenderDistribution(params),
     staleTime: 10 * 60 * 1000, // 10 minutes - demographic data changes slowly
   });
@@ -63,7 +67,9 @@ export function useAgeDistribution(params: AnalyticsQueryParams = {}) {
 /**
  * Hook for getting church analytics performance metrics
  */
-export function useChurchAnalyticsPerformance(params: AnalyticsQueryParams = {}) {
+export function useChurchAnalyticsPerformance(
+  params: AnalyticsQueryParams = {}
+) {
   return useQuery({
     queryKey: [...queryKeys.analytics.all(), 'church-performance', params],
     queryFn: () => analyticsService.getChurchPerformance(params),

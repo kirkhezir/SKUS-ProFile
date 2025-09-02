@@ -43,8 +43,10 @@ export function DashboardCharts({
 }: DashboardChartsProps) {
   return (
     <div className="space-y-6">
-      <h2 className="text-xl font-semibold text-gray-900">Analytics & Insights</h2>
-      
+      <h2 className="text-xl font-semibold text-gray-900">
+        Analytics & Insights
+      </h2>
+
       <GridContainer cols={2} gap="lg" responsive={{ md: 1, lg: 2 }}>
         <ChartWidget
           title="Member Growth Trend"

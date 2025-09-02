@@ -91,7 +91,7 @@ class ListMembersUseCase:
             offset=offset,
             sort_by=sort_by,
             sort_order=sort_order,
-            **repo_filters
+            **repo_filters,
         )
 
         # Convert to response DTOs

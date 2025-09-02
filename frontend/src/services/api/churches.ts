@@ -1,9 +1,9 @@
 import { apiClient } from './client';
-import type { 
+import type {
   ChurchSummary,
   ChurchWithStats,
   ChurchStatistics,
-  PaginatedResponse
+  PaginatedResponse,
 } from '@/types/api';
 
 // Church management types
@@ -45,13 +45,18 @@ export class ChurchService {
   /**
    * Get paginated list of churches with optional filtering
    */
-  async getChurches(params: ChurchQueryParams = {}): Promise<PaginatedResponse<ChurchWithStats>> {
+  async getChurches(
+    params: ChurchQueryParams = {}
+  ): Promise<PaginatedResponse<ChurchWithStats>> {
     // Filter out undefined values to match API client expectations
     const filteredParams = Object.fromEntries(
       Object.entries(params).filter(([, value]) => value !== undefined)
     ) as Record<string, string | number | boolean>;
-    
-    const response = await apiClient.get<PaginatedResponse<ChurchWithStats>>('/churches', filteredParams);
+
+    const response = await apiClient.get<PaginatedResponse<ChurchWithStats>>(
+      '/churches',
+      filteredParams
+    );
     return response.data;
   }
 
@@ -67,7 +72,9 @@ export class ChurchService {
    * Get church summary information by ID
    */
   async getChurchSummary(id: number): Promise<ChurchSummary> {
-    const response = await apiClient.get<ChurchSummary>(`/churches/${id}/summary`);
+    const response = await apiClient.get<ChurchSummary>(
+      `/churches/${id}/summary`
+    );
     return response.data;
   }
 
@@ -75,15 +82,24 @@ export class ChurchService {
    * Create a new church
    */
   async createChurch(churchData: ChurchCreate): Promise<ChurchWithStats> {
-    const response = await apiClient.post<ChurchWithStats>('/churches', churchData);
+    const response = await apiClient.post<ChurchWithStats>(
+      '/churches',
+      churchData
+    );
     return response.data;
   }
 
   /**
    * Update an existing church
    */
-  async updateChurch(id: number, churchData: ChurchUpdate): Promise<ChurchWithStats> {
-    const response = await apiClient.put<ChurchWithStats>(`/churches/${id}`, churchData);
+  async updateChurch(
+    id: number,
+    churchData: ChurchUpdate
+  ): Promise<ChurchWithStats> {
+    const response = await apiClient.put<ChurchWithStats>(
+      `/churches/${id}`,
+      churchData
+    );
     return response.data;
   }
 
@@ -98,7 +114,9 @@ export class ChurchService {
    * Activate a church
    */
   async activateChurch(id: number): Promise<ChurchWithStats> {
-    const response = await apiClient.post<ChurchWithStats>(`/churches/${id}/activate`);
+    const response = await apiClient.post<ChurchWithStats>(
+      `/churches/${id}/activate`
+    );
     return response.data;
   }
 
@@ -106,7 +124,9 @@ export class ChurchService {
    * Deactivate a church
    */
   async deactivateChurch(id: number): Promise<ChurchWithStats> {
-    const response = await apiClient.post<ChurchWithStats>(`/churches/${id}/deactivate`);
+    const response = await apiClient.post<ChurchWithStats>(
+      `/churches/${id}/deactivate`
+    );
     return response.data;
   }
 
@@ -114,7 +134,9 @@ export class ChurchService {
    * Get church statistics
    */
   async getChurchStatistics(id: number): Promise<ChurchStatistics> {
-    const response = await apiClient.get<ChurchStatistics>(`/churches/${id}/statistics`);
+    const response = await apiClient.get<ChurchStatistics>(
+      `/churches/${id}/statistics`
+    );
     return response.data;
   }
 
@@ -130,30 +152,39 @@ export class ChurchService {
    * Search churches by name or location
    */
   async searchChurches(query: string): Promise<ChurchSummary[]> {
-    const response = await apiClient.get<ChurchSummary[]>('/churches/search', { q: query });
+    const response = await apiClient.get<ChurchSummary[]>('/churches/search', {
+      q: query,
+    });
     return response.data;
   }
 
   /**
    * Get churches with member count
    */
-  async getChurchesWithMemberCount(): Promise<Array<ChurchSummary & { member_count: number }>> {
-    const response = await apiClient.get<Array<ChurchSummary & { member_count: number }>>('/churches/member-counts');
+  async getChurchesWithMemberCount(): Promise<
+    Array<ChurchSummary & { member_count: number }>
+  > {
+    const response = await apiClient.get<
+      Array<ChurchSummary & { member_count: number }>
+    >('/churches/member-counts');
     return response.data;
   }
 
   /**
    * Get church performance metrics
    */
-  async getChurchPerformanceMetrics(id: number, timeframe: 'week' | 'month' | 'quarter' | 'year' = 'month'): Promise<{
-    engagement_trend: { labels: string[], data: number[] };
-    member_growth: { labels: string[], data: number[] };
+  async getChurchPerformanceMetrics(
+    id: number,
+    timeframe: 'week' | 'month' | 'quarter' | 'year' = 'month'
+  ): Promise<{
+    engagement_trend: { labels: string[]; data: number[] };
+    member_growth: { labels: string[]; data: number[] };
     attendance_rate: number;
     active_member_ratio: number;
   }> {
     const response = await apiClient.get<{
-      engagement_trend: { labels: string[], data: number[] };
-      member_growth: { labels: string[], data: number[] };
+      engagement_trend: { labels: string[]; data: number[] };
+      member_growth: { labels: string[]; data: number[] };
       attendance_rate: number;
       active_member_ratio: number;
     }>(`/churches/${id}/performance`, { timeframe });

@@ -102,7 +102,11 @@ const navigationItems: NavigationItem[] = [
  * Sidebar Component
  * Responsive navigation sidebar with collapsible functionality
  */
-const Sidebar: React.FC<SidebarProps> = ({ collapsed, setCollapsed, isMobile }) => {
+const Sidebar: React.FC<SidebarProps> = ({
+  collapsed,
+  setCollapsed,
+  isMobile,
+}) => {
   const location = useLocation();
   const sidebarRef = useRef<HTMLElement>(null);
 
@@ -229,7 +233,9 @@ const Sidebar: React.FC<SidebarProps> = ({ collapsed, setCollapsed, isMobile }) 
       `}
       role="navigation"
       aria-label="Main navigation"
-      {...(collapsed && (isMobile || isTablet) ? { 'aria-hidden': 'true' } : {})}
+      {...(collapsed && (isMobile || isTablet)
+        ? { 'aria-hidden': 'true' }
+        : {})}
     >
       {/* Header */}
       <header
@@ -376,7 +382,9 @@ const Sidebar: React.FC<SidebarProps> = ({ collapsed, setCollapsed, isMobile }) 
       <footer
         className={`border-t border-gray-200 ${collapsed && isDesktop ? 'p-2' : 'p-4'} ${collapsed && isDesktop ? 'flex items-center justify-center' : ''} flex-shrink-0 ${!isDesktop ? 'min-h-[4rem] safe-area-inset-bottom' : ''}`}
       >
-        <div className={`${collapsed && isDesktop ? 'group relative flex items-center justify-center w-12 h-12 rounded-lg hover:bg-gray-100 transition-all duration-200 cursor-pointer' : 'flex items-center space-x-3'}`}>
+        <div
+          className={`${collapsed && isDesktop ? 'group relative flex items-center justify-center w-12 h-12 rounded-lg hover:bg-gray-100 transition-all duration-200 cursor-pointer' : 'flex items-center space-x-3'}`}
+        >
           <div
             className={`
               ${collapsed && isDesktop ? 'w-6 h-6' : 'w-8 h-8 sm:w-10 sm:h-10'}

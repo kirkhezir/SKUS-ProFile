@@ -1,12 +1,12 @@
 import { apiClient } from './client';
-import type { 
-  Member, 
+import type {
+  Member,
   MemberDetail,
-  MemberCreate, 
+  MemberCreate,
   MemberUpdate,
   MemberQueryParams,
   PaginatedResponse,
-  ApiResponse 
+  ApiResponse,
 } from '@/types/api';
 
 /**
@@ -16,13 +16,18 @@ export class MemberService {
   /**
    * Get paginated list of members with optional filtering
    */
-  async getMembers(params: MemberQueryParams = {}): Promise<PaginatedResponse<Member>> {
+  async getMembers(
+    params: MemberQueryParams = {}
+  ): Promise<PaginatedResponse<Member>> {
     // Filter out undefined values to match API client expectations
     const filteredParams = Object.fromEntries(
       Object.entries(params).filter(([, value]) => value !== undefined)
     ) as Record<string, string | number | boolean>;
-    
-    const response = await apiClient.get<PaginatedResponse<Member>>('/members', filteredParams);
+
+    const response = await apiClient.get<PaginatedResponse<Member>>(
+      '/members',
+      filteredParams
+    );
     return response.data;
   }
 
@@ -53,22 +58,27 @@ export class MemberService {
   /**
    * Delete a member (soft delete)
    */
-  async deleteMember(id: number): Promise<ApiResponse<{ message: string; id: number }>> {
+  async deleteMember(
+    id: number
+  ): Promise<ApiResponse<{ message: string; id: number }>> {
     return apiClient.delete(`/members/${id}`);
   }
 
   /**
    * Upload member profile image
    */
-  async uploadMemberImage(id: number, file: File): Promise<{ image_url: string; message: string }> {
+  async uploadMemberImage(
+    id: number,
+    file: File
+  ): Promise<{ image_url: string; message: string }> {
     const formData = new FormData();
     formData.append('file', file);
-    
-    const response = await apiClient.post<{ image_url: string; message: string }>(
-      `/members/${id}/upload-image`,
-      formData
-    );
-    
+
+    const response = await apiClient.post<{
+      image_url: string;
+      message: string;
+    }>(`/members/${id}/upload-image`, formData);
+
     return response.data;
   }
 
@@ -77,31 +87,50 @@ export class MemberService {
    */
   async searchMembers(query: string, limit = 10): Promise<Member[]> {
     const params = { search: query, limit };
-    const response = await apiClient.get<PaginatedResponse<Member>>('/members', params);
+    const response = await apiClient.get<PaginatedResponse<Member>>(
+      '/members',
+      params
+    );
     return response.data.data;
   }
 
   /**
    * Get members by church
    */
-  async getMembersByChurch(churchId: number, params: Partial<MemberQueryParams> = {}): Promise<PaginatedResponse<Member>> {
+  async getMembersByChurch(
+    churchId: number,
+    params: Partial<MemberQueryParams> = {}
+  ): Promise<PaginatedResponse<Member>> {
     const filteredParams = Object.fromEntries(
-      Object.entries({ church_id: churchId, ...params }).filter(([, value]) => value !== undefined)
+      Object.entries({ church_id: churchId, ...params }).filter(
+        ([, value]) => value !== undefined
+      )
     ) as Record<string, string | number | boolean>;
-    
-    const response = await apiClient.get<PaginatedResponse<Member>>('/members', filteredParams);
+
+    const response = await apiClient.get<PaginatedResponse<Member>>(
+      '/members',
+      filteredParams
+    );
     return response.data;
   }
 
   /**
    * Get members by status
    */
-  async getMembersByStatus(status: string, params: Partial<MemberQueryParams> = {}): Promise<PaginatedResponse<Member>> {
+  async getMembersByStatus(
+    status: string,
+    params: Partial<MemberQueryParams> = {}
+  ): Promise<PaginatedResponse<Member>> {
     const filteredParams = Object.fromEntries(
-      Object.entries({ status, ...params }).filter(([, value]) => value !== undefined)
+      Object.entries({ status, ...params }).filter(
+        ([, value]) => value !== undefined
+      )
     ) as Record<string, string | number | boolean>;
-    
-    const response = await apiClient.get<PaginatedResponse<Member>>('/members', filteredParams);
+
+    const response = await apiClient.get<PaginatedResponse<Member>>(
+      '/members',
+      filteredParams
+    );
     return response.data;
   }
 
@@ -136,42 +165,59 @@ export class MemberService {
   /**
    * Export members data
    */
-  async exportMembers(format: 'csv' | 'excel', _params: MemberQueryParams = {}): Promise<Blob> {
+  async exportMembers(
+    format: 'csv' | 'excel',
+    _params: MemberQueryParams = {}
+  ): Promise<Blob> {
     // Note: This would need backend support for export endpoints
-    const response = await fetch(`${apiClient.getAuthToken() ? '/members/export' : ''}?format=${format}`, {
-      method: 'GET',
-      headers: {
-        'Authorization': `Bearer ${apiClient.getAuthToken()}`,
-      },
-    });
-    
+    const response = await fetch(
+      `${apiClient.getAuthToken() ? '/members/export' : ''}?format=${format}`,
+      {
+        method: 'GET',
+        headers: {
+          Authorization: `Bearer ${apiClient.getAuthToken()}`,
+        },
+      }
+    );
+
     if (!response.ok) {
       throw new Error('Export failed');
     }
-    
+
     return response.blob();
   }
 
   /**
    * Bulk update members
    */
-  async bulkUpdateMembers(memberIds: number[], updates: Partial<MemberUpdate>): Promise<{ updated: number; message: string }> {
-    const response = await apiClient.post<{ updated: number; message: string }>('/members/bulk-update', {
-      member_ids: memberIds,
-      updates,
-    });
-    
+  async bulkUpdateMembers(
+    memberIds: number[],
+    updates: Partial<MemberUpdate>
+  ): Promise<{ updated: number; message: string }> {
+    const response = await apiClient.post<{ updated: number; message: string }>(
+      '/members/bulk-update',
+      {
+        member_ids: memberIds,
+        updates,
+      }
+    );
+
     return response.data;
   }
 
   /**
    * Bulk delete members
    */
-  async bulkDeleteMembers(memberIds: number[]): Promise<{ deleted: number; message: string }> {
-    const response = await apiClient.post<{ deleted: number; message: string }>('/members/bulk-delete', {
-      member_ids: memberIds,
-    });
-    
+  async bulkDeleteMembers(
+    memberIds: number[]
+  ): Promise<{ deleted: number; message: string }> {
+    const response = await apiClient.post<{ deleted: number; message: string }>(
+      '/members/bulk-delete',
+      {
+        member_ids: memberIds,
+      }
+    );
+
     return response.data;
   }
 }

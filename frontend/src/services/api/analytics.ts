@@ -1,8 +1,8 @@
 import { apiClient } from './client';
-import type { 
+import type {
   DashboardAnalytics,
   AnalyticsQueryParams,
-  ChurchStatistics 
+  ChurchStatistics,
 } from '@/types/api';
 
 /**
@@ -12,13 +12,18 @@ export class AnalyticsService {
   /**
    * Get dashboard analytics data
    */
-  async getDashboardAnalytics(params: AnalyticsQueryParams = {}): Promise<DashboardAnalytics> {
+  async getDashboardAnalytics(
+    params: AnalyticsQueryParams = {}
+  ): Promise<DashboardAnalytics> {
     // Filter out undefined values to match API client expectations
     const filteredParams = Object.fromEntries(
       Object.entries(params).filter(([, value]) => value !== undefined)
     ) as Record<string, string | number | boolean>;
-    
-    const response = await apiClient.get<DashboardAnalytics>('/analytics/dashboard', filteredParams);
+
+    const response = await apiClient.get<DashboardAnalytics>(
+      '/analytics/dashboard',
+      filteredParams
+    );
     return response.data;
   }
 
@@ -26,7 +31,9 @@ export class AnalyticsService {
    * Get church statistics
    */
   async getChurchStatistics(churchId: number): Promise<ChurchStatistics> {
-    const response = await apiClient.get<ChurchStatistics>(`/churches/${churchId}/statistics`);
+    const response = await apiClient.get<ChurchStatistics>(
+      `/churches/${churchId}/statistics`
+    );
     return response.data;
   }
 
@@ -55,7 +62,9 @@ export class AnalyticsService {
   /**
    * Get age distribution data
    */
-  async getAgeDistribution(params: AnalyticsQueryParams = {}): Promise<Record<string, number>> {
+  async getAgeDistribution(
+    params: AnalyticsQueryParams = {}
+  ): Promise<Record<string, number>> {
     const analytics = await this.getDashboardAnalytics(params);
     return analytics.demographics.age_distribution;
   }
@@ -63,12 +72,14 @@ export class AnalyticsService {
   /**
    * Get church performance comparison
    */
-  async getChurchPerformance(params: AnalyticsQueryParams = {}): Promise<Array<{
-    church: { id: number; name: string; location: string };
-    total_members: number;
-    engagement_rate: number;
-    rank: number;
-  }>> {
+  async getChurchPerformance(params: AnalyticsQueryParams = {}): Promise<
+    Array<{
+      church: { id: number; name: string; location: string };
+      total_members: number;
+      engagement_rate: number;
+      rank: number;
+    }>
+  > {
     const analytics = await this.getDashboardAnalytics(params);
     return analytics.church_performance;
   }
@@ -108,7 +119,10 @@ export class AnalyticsService {
     churches?: number[];
     format: 'pdf' | 'excel' | 'json';
   }): Promise<Blob | object> {
-    const response = await apiClient.post<Blob>('/analytics/custom-report', reportConfig);
+    const response = await apiClient.post<Blob>(
+      '/analytics/custom-report',
+      reportConfig
+    );
     return response.data;
   }
 
@@ -161,7 +175,7 @@ export class AnalyticsService {
       }>;
       system_status: 'healthy' | 'warning' | 'error';
     }>('/analytics/realtime');
-    
+
     return response.data;
   }
 }

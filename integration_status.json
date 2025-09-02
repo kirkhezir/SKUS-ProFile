@@ -1,0 +1,53 @@
+{
+  "timestamp": "2025-09-02T19:24:38.534435",
+  "backend": {
+    "status": "error",
+    "response_time_ms": null,
+    "error": "All connection attempts failed"
+  },
+  "frontend": {
+    "status": "healthy",
+    "response_time_ms": 530.7,
+    "content_length": 821
+  },
+  "api_endpoints": {
+    "/health": {
+      "status": "error",
+      "error": "All connection attempts failed",
+      "response_time_ms": null
+    },
+    "/docs": {
+      "status": "error",
+      "error": "All connection attempts failed",
+      "response_time_ms": null
+    },
+    "/openapi.json": {
+      "status": "error",
+      "error": "All connection attempts failed",
+      "response_time_ms": null
+    },
+    "/api/v1/auth/login": {
+      "status": "error",
+      "error": "All connection attempts failed",
+      "response_time_ms": null
+    },
+    "/api/v1/members": {
+      "status": "error",
+      "error": "All connection attempts failed",
+      "response_time_ms": null
+    },
+    "/api/v1/churches": {
+      "status": "error",
+      "error": "All connection attempts failed",
+      "response_time_ms": null
+    }
+  },
+  "database": {
+    "status": "error",
+    "error": "Database file not found"
+  },
+  "test_results": {
+    "backend": null,
+    "frontend": null
+  }
+}

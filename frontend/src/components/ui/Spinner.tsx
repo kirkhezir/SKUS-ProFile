@@ -7,15 +7,7 @@ export interface SpinnerProps extends HTMLAttributes<HTMLDivElement> {
 }
 
 const Spinner = forwardRef<HTMLDivElement, SpinnerProps>(
-  (
-    {
-      className,
-      size = 'md',
-      variant = 'primary',
-      ...props
-    },
-    ref
-  ) => {
+  ({ className, size = 'md', variant = 'primary', ...props }, ref) => {
     const sizeClasses = {
       sm: 'w-4 h-4',
       md: 'w-6 h-6',
@@ -30,11 +22,7 @@ const Spinner = forwardRef<HTMLDivElement, SpinnerProps>(
     };
 
     return (
-      <div
-        ref={ref}
-        className={clsx('inline-block', className)}
-        {...props}
-      >
+      <div ref={ref} className={clsx('inline-block', className)} {...props}>
         <svg
           className={clsx(
             'animate-spin',

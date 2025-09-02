@@ -9,13 +9,7 @@ export interface CardProps extends HTMLAttributes<HTMLDivElement> {
 
 const Card = forwardRef<HTMLDivElement, CardProps>(
   (
-    {
-      children,
-      className,
-      variant = 'default',
-      padding = 'md',
-      ...props
-    },
+    { children, className, variant = 'default', padding = 'md', ...props },
     ref
   ) => {
     const baseClasses = clsx(
@@ -59,18 +53,13 @@ const Card = forwardRef<HTMLDivElement, CardProps>(
 Card.displayName = 'Card';
 
 // Card sub-components
-const CardHeader = forwardRef<
-  HTMLDivElement,
-  HTMLAttributes<HTMLDivElement>
->(({ children, className, ...props }, ref) => (
-  <div
-    ref={ref}
-    className={clsx('mb-4', className)}
-    {...props}
-  >
-    {children}
-  </div>
-));
+const CardHeader = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
+  ({ children, className, ...props }, ref) => (
+    <div ref={ref} className={clsx('mb-4', className)} {...props}>
+      {children}
+    </div>
+  )
+);
 
 CardHeader.displayName = 'CardHeader';
 
@@ -80,10 +69,7 @@ const CardTitle = forwardRef<
 >(({ children, className, ...props }, ref) => (
   <h3
     ref={ref}
-    className={clsx(
-      'text-lg font-semibold text-gray-900 leading-6',
-      className
-    )}
+    className={clsx('text-lg font-semibold text-gray-900 leading-6', className)}
     {...props}
   >
     {children}
@@ -107,37 +93,38 @@ const CardDescription = forwardRef<
 
 CardDescription.displayName = 'CardDescription';
 
-const CardContent = forwardRef<
-  HTMLDivElement,
-  HTMLAttributes<HTMLDivElement>
->(({ children, className, ...props }, ref) => (
-  <div
-    ref={ref}
-    className={clsx(className)}
-    {...props}
-  >
-    {children}
-  </div>
-));
+const CardContent = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
+  ({ children, className, ...props }, ref) => (
+    <div ref={ref} className={clsx(className)} {...props}>
+      {children}
+    </div>
+  )
+);
 
 CardContent.displayName = 'CardContent';
 
-const CardFooter = forwardRef<
-  HTMLDivElement,
-  HTMLAttributes<HTMLDivElement>
->(({ children, className, ...props }, ref) => (
-  <div
-    ref={ref}
-    className={clsx(
-      'mt-6 pt-4 border-t border-gray-100 flex items-center justify-between',
-      className
-    )}
-    {...props}
-  >
-    {children}
-  </div>
-));
+const CardFooter = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
+  ({ children, className, ...props }, ref) => (
+    <div
+      ref={ref}
+      className={clsx(
+        'mt-6 pt-4 border-t border-gray-100 flex items-center justify-between',
+        className
+      )}
+      {...props}
+    >
+      {children}
+    </div>
+  )
+);
 
 CardFooter.displayName = 'CardFooter';
 
-export { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter };
+export {
+  Card,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+  CardContent,
+  CardFooter,
+};

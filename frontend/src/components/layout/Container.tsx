@@ -8,16 +8,7 @@ export interface ContainerProps extends HTMLAttributes<HTMLDivElement> {
 }
 
 const Container = forwardRef<HTMLDivElement, ContainerProps>(
-  (
-    {
-      children,
-      className,
-      size = 'xl',
-      padding = 'md',
-      ...props
-    },
-    ref
-  ) => {
+  ({ children, className, size = 'xl', padding = 'md', ...props }, ref) => {
     const sizeClasses = {
       sm: 'max-w-2xl',
       md: 'max-w-4xl',

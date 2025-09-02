@@ -1,6 +1,12 @@
 import type { StateCreator } from 'zustand';
 import { authService } from '../../services/api';
-import type { RootStore, AuthState, AuthActions, LoginCredentials, UserPreferences } from '../types';
+import type {
+  RootStore,
+  AuthState,
+  AuthActions,
+  LoginCredentials,
+  UserPreferences,
+} from '../types';
 import type { LoginRequest } from '../../types/api';
 
 // Auth slice type combining state and actions
@@ -22,7 +28,7 @@ export const createAuthSlice: StateCreator<
 
   // Actions
   login: async (credentials: LoginCredentials) => {
-    set((state) => {
+    set(state => {
       state.auth.isLoading = true;
       state.auth.error = null;
     });
@@ -33,16 +39,19 @@ export const createAuthSlice: StateCreator<
         username: credentials.email, // Assuming email is used as username
         password: credentials.password,
       };
-      
+
       const response = await authService.login(apiCredentials);
-      
-      set((state) => {
+
+      set(state => {
         state.auth.user = {
           id: response.user.id.toString(),
           firstName: response.user.first_name,
           lastName: response.user.last_name,
           email: response.user.email,
-          role: response.user.role.toLowerCase() as 'admin' | 'staff' | 'member',
+          role: response.user.role.toLowerCase() as
+            | 'admin'
+            | 'staff'
+            | 'member',
           preferences: {
             theme: 'system',
             sidebarCollapsed: false,
@@ -63,11 +72,11 @@ export const createAuthSlice: StateCreator<
         message: `Welcome back, ${response.user.first_name}!`,
         duration: 3000,
       });
-
     } catch (error) {
-      set((state) => {
+      set(state => {
         state.auth.isLoading = false;
-        state.auth.error = error instanceof Error ? error.message : 'Login failed';
+        state.auth.error =
+          error instanceof Error ? error.message : 'Login failed';
         state.auth.isAuthenticated = false;
       });
 
@@ -75,7 +84,10 @@ export const createAuthSlice: StateCreator<
       get().addNotification({
         type: 'error',
         title: 'Login Failed',
-        message: error instanceof Error ? error.message : 'Please check your credentials',
+        message:
+          error instanceof Error
+            ? error.message
+            : 'Please check your credentials',
         duration: 5000,
       });
     }
@@ -87,8 +99,8 @@ export const createAuthSlice: StateCreator<
     } catch (error) {
       console.error('Logout error:', error);
     }
-    
-    set((state) => {
+
+    set(state => {
       state.auth.user = null;
       state.auth.token = null;
       state.auth.isAuthenticated = false;
@@ -96,7 +108,7 @@ export const createAuthSlice: StateCreator<
     });
 
     // Clear sensitive data from other slices
-    set((state) => {
+    set(state => {
       state.members.members = [];
       state.members.currentMember = null;
       state.churches.churches = [];
@@ -121,21 +133,24 @@ export const createAuthSlice: StateCreator<
     const currentToken = get().auth.token;
     if (!currentToken) return;
 
-    set((state) => {
+    set(state => {
       state.auth.isLoading = true;
       state.auth.error = null;
     });
 
     try {
       const response = await authService.refreshToken();
-      
-      set((state) => {
+
+      set(state => {
         state.auth.user = {
           id: response.user.id.toString(),
           firstName: response.user.first_name,
           lastName: response.user.last_name,
           email: response.user.email,
-          role: response.user.role.toLowerCase() as 'admin' | 'staff' | 'member',
+          role: response.user.role.toLowerCase() as
+            | 'admin'
+            | 'staff'
+            | 'member',
           preferences: state.auth.user?.preferences || {
             theme: 'system',
             sidebarCollapsed: false,
@@ -146,11 +161,11 @@ export const createAuthSlice: StateCreator<
         state.auth.token = response.access_token;
         state.auth.isLoading = false;
       });
-
     } catch (error) {
-      set((state) => {
+      set(state => {
         state.auth.isLoading = false;
-        state.auth.error = error instanceof Error ? error.message : 'Token refresh failed';
+        state.auth.error =
+          error instanceof Error ? error.message : 'Token refresh failed';
       });
 
       // If refresh fails, logout user
@@ -159,13 +174,13 @@ export const createAuthSlice: StateCreator<
   },
 
   clearError: () => {
-    set((state) => {
+    set(state => {
       state.auth.error = null;
     });
   },
 
   updateUserPreferences: (preferences: Partial<UserPreferences>) => {
-    set((state) => {
+    set(state => {
       if (state.auth.user && state.auth.user.preferences) {
         Object.assign(state.auth.user.preferences, preferences);
       } else if (state.auth.user) {
@@ -193,9 +208,9 @@ export const createAuthSlice: StateCreator<
   // Initialize authentication from stored data
   initializeAuth: () => {
     const { token, user } = authService.initializeAuth();
-    
+
     if (token && user) {
-      set((state) => {
+      set(state => {
         state.auth.user = {
           id: user.id.toString(),
           firstName: user.first_name,

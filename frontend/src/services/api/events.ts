@@ -1,10 +1,10 @@
 import { apiClient } from './client';
-import type { 
+import type {
   Event,
   EventCreate,
   EventType,
   EventQueryParams,
-  PaginatedResponse
+  PaginatedResponse,
 } from '@/types/api';
 
 // Event management types
@@ -21,7 +21,14 @@ export interface EventUpdate {
   recurrence_pattern?: {
     type: 'daily' | 'weekly' | 'monthly' | 'yearly';
     interval: number;
-    day_of_week?: 'monday' | 'tuesday' | 'wednesday' | 'thursday' | 'friday' | 'saturday' | 'sunday';
+    day_of_week?:
+      | 'monday'
+      | 'tuesday'
+      | 'wednesday'
+      | 'thursday'
+      | 'friday'
+      | 'saturday'
+      | 'sunday';
     end_date?: string;
   };
   [key: string]: unknown; // Allow additional properties
@@ -61,18 +68,23 @@ export class EventService {
   /**
    * Get paginated list of events with optional filtering
    */
-  async getEvents(params: EventQueryParams & {
-    page?: number;
-    limit?: number;
-    search?: string;
-    is_active?: boolean;
-  } = {}): Promise<PaginatedResponse<Event>> {
+  async getEvents(
+    params: EventQueryParams & {
+      page?: number;
+      limit?: number;
+      search?: string;
+      is_active?: boolean;
+    } = {}
+  ): Promise<PaginatedResponse<Event>> {
     // Filter out undefined values to match API client expectations
     const filteredParams = Object.fromEntries(
       Object.entries(params).filter(([, value]) => value !== undefined)
     ) as Record<string, string | number | boolean>;
-    
-    const response = await apiClient.get<PaginatedResponse<Event>>('/events', filteredParams);
+
+    const response = await apiClient.get<PaginatedResponse<Event>>(
+      '/events',
+      filteredParams
+    );
     return response.data;
   }
 
@@ -87,7 +99,9 @@ export class EventService {
   /**
    * Create a new event
    */
-  async createEvent(eventData: EventCreate & { [key: string]: unknown }): Promise<Event> {
+  async createEvent(
+    eventData: EventCreate & { [key: string]: unknown }
+  ): Promise<Event> {
     const response = await apiClient.post<Event>('/events', eventData);
     return response.data;
   }
@@ -126,11 +140,14 @@ export class EventService {
   /**
    * Get events for a specific church
    */
-  async getChurchEvents(churchId: number, params: Omit<EventQueryParams, 'church_id'> & {
-    page?: number;
-    limit?: number;
-    is_active?: boolean;
-  } = {}): Promise<PaginatedResponse<Event>> {
+  async getChurchEvents(
+    churchId: number,
+    params: Omit<EventQueryParams, 'church_id'> & {
+      page?: number;
+      limit?: number;
+      is_active?: boolean;
+    } = {}
+  ): Promise<PaginatedResponse<Event>> {
     const queryParams = { ...params, church_id: churchId };
     return this.getEvents(queryParams);
   }
@@ -138,55 +155,80 @@ export class EventService {
   /**
    * Get upcoming events
    */
-  async getUpcomingEvents(params: {
-    church_id?: number;
-    limit?: number;
-    days_ahead?: number;
-  } = {}): Promise<Event[]> {
+  async getUpcomingEvents(
+    params: {
+      church_id?: number;
+      limit?: number;
+      days_ahead?: number;
+    } = {}
+  ): Promise<Event[]> {
     const filteredParams = Object.fromEntries(
       Object.entries(params).filter(([, value]) => value !== undefined)
     ) as Record<string, string | number | boolean>;
-    
-    const response = await apiClient.get<Event[]>('/events/upcoming', filteredParams);
+
+    const response = await apiClient.get<Event[]>(
+      '/events/upcoming',
+      filteredParams
+    );
     return response.data;
   }
 
   /**
    * Get past events
    */
-  async getPastEvents(params: {
-    church_id?: number;
-    limit?: number;
-    days_back?: number;
-  } = {}): Promise<Event[]> {
+  async getPastEvents(
+    params: {
+      church_id?: number;
+      limit?: number;
+      days_back?: number;
+    } = {}
+  ): Promise<Event[]> {
     const filteredParams = Object.fromEntries(
       Object.entries(params).filter(([, value]) => value !== undefined)
     ) as Record<string, string | number | boolean>;
-    
-    const response = await apiClient.get<Event[]>('/events/past', filteredParams);
+
+    const response = await apiClient.get<Event[]>(
+      '/events/past',
+      filteredParams
+    );
     return response.data;
   }
 
   /**
    * Register a member for an event
    */
-  async registerMemberForEvent(eventId: number, memberId: number): Promise<EventRegistration> {
-    const response = await apiClient.post<EventRegistration>(`/events/${eventId}/register`, { member_id: memberId });
+  async registerMemberForEvent(
+    eventId: number,
+    memberId: number
+  ): Promise<EventRegistration> {
+    const response = await apiClient.post<EventRegistration>(
+      `/events/${eventId}/register`,
+      { member_id: memberId }
+    );
     return response.data;
   }
 
   /**
    * Unregister a member from an event
    */
-  async unregisterMemberFromEvent(eventId: number, memberId: number): Promise<void> {
+  async unregisterMemberFromEvent(
+    eventId: number,
+    memberId: number
+  ): Promise<void> {
     await apiClient.delete(`/events/${eventId}/register/${memberId}`);
   }
 
   /**
    * Record attendance for an event
    */
-  async recordAttendance(eventId: number, memberIds: number[]): Promise<EventAttendance[]> {
-    const response = await apiClient.post<EventAttendance[]>(`/events/${eventId}/attendance`, { member_ids: memberIds });
+  async recordAttendance(
+    eventId: number,
+    memberIds: number[]
+  ): Promise<EventAttendance[]> {
+    const response = await apiClient.post<EventAttendance[]>(
+      `/events/${eventId}/attendance`,
+      { member_ids: memberIds }
+    );
     return response.data;
   }
 
@@ -194,7 +236,9 @@ export class EventService {
    * Get event registrations
    */
   async getEventRegistrations(eventId: number): Promise<EventRegistration[]> {
-    const response = await apiClient.get<EventRegistration[]>(`/events/${eventId}/registrations`);
+    const response = await apiClient.get<EventRegistration[]>(
+      `/events/${eventId}/registrations`
+    );
     return response.data;
   }
 
@@ -202,7 +246,9 @@ export class EventService {
    * Get event attendance
    */
   async getEventAttendance(eventId: number): Promise<EventAttendance[]> {
-    const response = await apiClient.get<EventAttendance[]>(`/events/${eventId}/attendance`);
+    const response = await apiClient.get<EventAttendance[]>(
+      `/events/${eventId}/attendance`
+    );
     return response.data;
   }
 
@@ -232,7 +278,7 @@ export class EventService {
     if (churchId) {
       params.church_id = churchId;
     }
-    
+
     const response = await apiClient.get<Event[]>('/events/search', params);
     return response.data;
   }
@@ -240,12 +286,15 @@ export class EventService {
   /**
    * Get events by type
    */
-  async getEventsByType(eventType: EventType, churchId?: number): Promise<Event[]> {
+  async getEventsByType(
+    eventType: EventType,
+    churchId?: number
+  ): Promise<Event[]> {
     const params: Record<string, string | number> = { type: eventType };
     if (churchId) {
       params.church_id = churchId;
     }
-    
+
     const response = await apiClient.get<Event[]>('/events/by-type', params);
     return response.data;
   }
@@ -254,11 +303,13 @@ export class EventService {
    * Get recurring events
    */
   async getRecurringEvents(churchId?: number): Promise<Event[]> {
-    const params: Record<string, string | number | boolean> = { recurring: true };
+    const params: Record<string, string | number | boolean> = {
+      recurring: true,
+    };
     if (churchId) {
       params.church_id = churchId;
     }
-    
+
     const response = await apiClient.get<Event[]>('/events/recurring', params);
     return response.data;
   }
@@ -266,8 +317,14 @@ export class EventService {
   /**
    * Generate recurrence instances for a recurring event
    */
-  async generateRecurrenceInstances(eventId: number, endDate: string): Promise<Event[]> {
-    const response = await apiClient.post<Event[]>(`/events/${eventId}/generate-instances`, { end_date: endDate });
+  async generateRecurrenceInstances(
+    eventId: number,
+    endDate: string
+  ): Promise<Event[]> {
+    const response = await apiClient.post<Event[]>(
+      `/events/${eventId}/generate-instances`,
+      { end_date: endDate }
+    );
     return response.data;
   }
 }

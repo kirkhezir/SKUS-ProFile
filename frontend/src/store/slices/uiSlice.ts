@@ -10,7 +10,7 @@ export const createUISlice: StateCreator<
   [['zustand/immer', never]],
   [],
   UISlice
-> = (set) => ({
+> = set => ({
   // Initial state
   sidebarOpen: true,
   theme: 'light',
@@ -34,19 +34,19 @@ export const createUISlice: StateCreator<
 
   // Actions
   toggleSidebar: () => {
-    set((state) => {
+    set(state => {
       state.ui.sidebarOpen = !state.ui.sidebarOpen;
     });
   },
 
   setSidebarOpen: (open: boolean) => {
-    set((state) => {
+    set(state => {
       state.ui.sidebarOpen = open;
     });
   },
 
   setTheme: (theme: UIState['theme']) => {
-    set((state) => {
+    set(state => {
       state.ui.theme = theme;
     });
 
@@ -58,7 +58,9 @@ export const createUISlice: StateCreator<
       root.classList.remove('dark');
     } else {
       // System theme - check system preference
-      const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const systemTheme = window.matchMedia(
+        '(prefers-color-scheme: dark)'
+      ).matches;
       if (systemTheme) {
         root.classList.add('dark');
       } else {
@@ -70,8 +72,8 @@ export const createUISlice: StateCreator<
   addNotification: (notification: Omit<Notification, 'id' | 'createdAt'>) => {
     const id = `notification-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
     const createdAt = new Date().toISOString();
-    
-    set((state) => {
+
+    set(state => {
       state.ui.notifications.push({
         ...notification,
         id,
@@ -82,46 +84,48 @@ export const createUISlice: StateCreator<
     // Auto-remove notification after duration
     if (notification.duration && notification.duration > 0) {
       setTimeout(() => {
-        set((state) => {
-          state.ui.notifications = state.ui.notifications.filter(n => n.id !== id);
+        set(state => {
+          state.ui.notifications = state.ui.notifications.filter(
+            n => n.id !== id
+          );
         });
       }, notification.duration);
     }
   },
 
   removeNotification: (id: string) => {
-    set((state) => {
+    set(state => {
       state.ui.notifications = state.ui.notifications.filter(n => n.id !== id);
     });
   },
 
   clearNotifications: () => {
-    set((state) => {
+    set(state => {
       state.ui.notifications = [];
     });
   },
 
   setLoading: (key: keyof UIState['loading'], loading: boolean) => {
-    set((state) => {
+    set(state => {
       state.ui.loading[key] = loading;
     });
   },
 
   openModal: (modal: keyof UIState['modals']) => {
-    set((state) => {
+    set(state => {
       state.ui.modals[modal] = true;
     });
   },
 
   closeModal: (modal: keyof UIState['modals']) => {
-    set((state) => {
+    set(state => {
       state.ui.modals[modal] = false;
     });
   },
 
   closeAllModals: () => {
-    set((state) => {
-      Object.keys(state.ui.modals).forEach((modal) => {
+    set(state => {
+      Object.keys(state.ui.modals).forEach(modal => {
         state.ui.modals[modal as keyof UIState['modals']] = false;
       });
     });

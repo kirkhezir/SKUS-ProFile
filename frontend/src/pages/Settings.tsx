@@ -25,7 +25,10 @@ const Settings: React.FC = () => {
             </h2>
             <div className="space-y-4">
               <div>
-                <label htmlFor="org-name" className="block text-sm font-medium text-gray-700 mb-2">
+                <label
+                  htmlFor="org-name"
+                  className="block text-sm font-medium text-gray-700 mb-2"
+                >
                   Organization Name
                 </label>
                 <input
@@ -36,10 +39,13 @@ const Settings: React.FC = () => {
                 />
               </div>
               <div>
-                <label htmlFor="timezone" className="block text-sm font-medium text-gray-700 mb-2">
+                <label
+                  htmlFor="timezone"
+                  className="block text-sm font-medium text-gray-700 mb-2"
+                >
                   Time Zone
                 </label>
-                <select 
+                <select
                   id="timezone"
                   title="Select your timezone"
                   className="block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
@@ -68,7 +74,10 @@ const Settings: React.FC = () => {
                     Receive updates via email
                   </p>
                 </div>
-                <label htmlFor="email-notifications" className="relative inline-flex items-center cursor-pointer">
+                <label
+                  htmlFor="email-notifications"
+                  className="relative inline-flex items-center cursor-pointer"
+                >
                   <span className="sr-only">Enable email notifications</span>
                   <input
                     id="email-notifications"
@@ -88,12 +97,15 @@ const Settings: React.FC = () => {
                     Receive push notifications in browser
                   </p>
                 </div>
-                <label htmlFor="push-notifications" className="relative inline-flex items-center cursor-pointer">
+                <label
+                  htmlFor="push-notifications"
+                  className="relative inline-flex items-center cursor-pointer"
+                >
                   <span className="sr-only">Enable push notifications</span>
-                  <input 
+                  <input
                     id="push-notifications"
-                    type="checkbox" 
-                    className="sr-only peer" 
+                    type="checkbox"
+                    className="sr-only peer"
                   />
                   <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
                 </label>

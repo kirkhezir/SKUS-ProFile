@@ -1,12 +1,12 @@
 import type { StateCreator } from 'zustand';
-import type { 
-  RootStore, 
-  EventsState, 
-  EventsActions, 
-  Event, 
-  CreateEventDTO, 
+import type {
+  RootStore,
+  EventsState,
+  EventsActions,
+  Event,
+  CreateEventDTO,
   UpdateEventDTO,
-  QueryParams 
+  QueryParams,
 } from '../types';
 
 // Events slice type combining state and actions
@@ -33,7 +33,7 @@ export const createEventsSlice: StateCreator<
 
   // Actions
   fetchEvents: async (params?: QueryParams) => {
-    set((state) => {
+    set(state => {
       state.events.isLoading = true;
       state.events.error = null;
     });
@@ -44,22 +44,23 @@ export const createEventsSlice: StateCreator<
     try {
       // TODO: Replace with actual API call
       const events = await mockFetchEvents(params);
-      
-      set((state) => {
+
+      set(state => {
         state.events.events = events;
         state.events.isLoading = false;
       });
-
     } catch (error) {
-      set((state) => {
+      set(state => {
         state.events.isLoading = false;
-        state.events.error = error instanceof Error ? error.message : 'Failed to fetch events';
+        state.events.error =
+          error instanceof Error ? error.message : 'Failed to fetch events';
       });
 
       get().addNotification({
         type: 'error',
         title: 'Error Loading Events',
-        message: error instanceof Error ? error.message : 'Failed to fetch events',
+        message:
+          error instanceof Error ? error.message : 'Failed to fetch events',
         duration: 5000,
       });
     } finally {
@@ -68,7 +69,7 @@ export const createEventsSlice: StateCreator<
   },
 
   fetchUpcomingEvents: async () => {
-    set((state) => {
+    set(state => {
       state.events.isLoading = true;
       state.events.error = null;
     });
@@ -76,22 +77,24 @@ export const createEventsSlice: StateCreator<
     try {
       // TODO: Replace with actual API call
       const upcomingEvents = await mockFetchUpcomingEvents();
-      
-      set((state) => {
+
+      set(state => {
         state.events.upcomingEvents = upcomingEvents;
         state.events.isLoading = false;
       });
-
     } catch (error) {
-      set((state) => {
+      set(state => {
         state.events.isLoading = false;
-        state.events.error = error instanceof Error ? error.message : 'Failed to fetch upcoming events';
+        state.events.error =
+          error instanceof Error
+            ? error.message
+            : 'Failed to fetch upcoming events';
       });
     }
   },
 
   addEvent: async (eventData: CreateEventDTO) => {
-    set((state) => {
+    set(state => {
       state.events.isLoading = true;
       state.events.error = null;
     });
@@ -99,8 +102,8 @@ export const createEventsSlice: StateCreator<
     try {
       // TODO: Replace with actual API call
       const newEvent = await mockAddEvent(eventData);
-      
-      set((state) => {
+
+      set(state => {
         state.events.events.push(newEvent);
         // Add to upcoming events if it's in the future
         const eventDate = new Date(newEvent.startDate);
@@ -119,11 +122,11 @@ export const createEventsSlice: StateCreator<
         message: `${eventData.title} has been added successfully`,
         duration: 3000,
       });
-
     } catch (error) {
-      set((state) => {
+      set(state => {
         state.events.isLoading = false;
-        state.events.error = error instanceof Error ? error.message : 'Failed to add event';
+        state.events.error =
+          error instanceof Error ? error.message : 'Failed to add event';
       });
 
       get().addNotification({
@@ -136,7 +139,7 @@ export const createEventsSlice: StateCreator<
   },
 
   updateEvent: async (id: string, updates: UpdateEventDTO) => {
-    set((state) => {
+    set(state => {
       state.events.isLoading = true;
       state.events.error = null;
     });
@@ -144,30 +147,34 @@ export const createEventsSlice: StateCreator<
     try {
       // TODO: Replace with actual API call
       const updatedEvent = await mockUpdateEvent(id, updates);
-      
-      set((state) => {
+
+      set(state => {
         const index = state.events.events.findIndex(e => e.id === id);
         if (index !== -1) {
           state.events.events[index] = updatedEvent;
         }
-        
+
         // Update in upcoming events if present
-        const upcomingIndex = state.events.upcomingEvents.findIndex(e => e.id === id);
+        const upcomingIndex = state.events.upcomingEvents.findIndex(
+          e => e.id === id
+        );
         if (upcomingIndex !== -1) {
           const eventDate = new Date(updatedEvent.startDate);
           if (eventDate > new Date()) {
             state.events.upcomingEvents[upcomingIndex] = updatedEvent;
           } else {
             // Remove from upcoming if date has passed
-            state.events.upcomingEvents = state.events.upcomingEvents.filter(e => e.id !== id);
+            state.events.upcomingEvents = state.events.upcomingEvents.filter(
+              e => e.id !== id
+            );
           }
         }
-        
+
         // Update current event if it's the one being updated
         if (state.events.currentEvent?.id === id) {
           state.events.currentEvent = updatedEvent;
         }
-        
+
         state.events.isLoading = false;
       });
 
@@ -180,17 +187,18 @@ export const createEventsSlice: StateCreator<
         message: `${updatedEvent.title} has been updated successfully`,
         duration: 3000,
       });
-
     } catch (error) {
-      set((state) => {
+      set(state => {
         state.events.isLoading = false;
-        state.events.error = error instanceof Error ? error.message : 'Failed to update event';
+        state.events.error =
+          error instanceof Error ? error.message : 'Failed to update event';
       });
 
       get().addNotification({
         type: 'error',
         title: 'Error Updating Event',
-        message: error instanceof Error ? error.message : 'Failed to update event',
+        message:
+          error instanceof Error ? error.message : 'Failed to update event',
         duration: 5000,
       });
     }
@@ -198,8 +206,8 @@ export const createEventsSlice: StateCreator<
 
   deleteEvent: async (id: string) => {
     const eventToDelete = get().events.events.find(e => e.id === id);
-    
-    set((state) => {
+
+    set(state => {
       state.events.isLoading = true;
       state.events.error = null;
     });
@@ -207,66 +215,75 @@ export const createEventsSlice: StateCreator<
     try {
       // TODO: Replace with actual API call
       await mockDeleteEvent(id);
-      
-      set((state) => {
+
+      set(state => {
         state.events.events = state.events.events.filter(e => e.id !== id);
-        state.events.upcomingEvents = state.events.upcomingEvents.filter(e => e.id !== id);
-        
+        state.events.upcomingEvents = state.events.upcomingEvents.filter(
+          e => e.id !== id
+        );
+
         // Clear current event if it's the one being deleted
         if (state.events.currentEvent?.id === id) {
           state.events.currentEvent = null;
         }
-        
+
         state.events.isLoading = false;
       });
 
       get().addNotification({
         type: 'success',
         title: 'Event Deleted',
-        message: eventToDelete ? 
-          `${eventToDelete.title} has been deleted` :
-          'Event has been deleted successfully',
+        message: eventToDelete
+          ? `${eventToDelete.title} has been deleted`
+          : 'Event has been deleted successfully',
         duration: 3000,
       });
-
     } catch (error) {
-      set((state) => {
+      set(state => {
         state.events.isLoading = false;
-        state.events.error = error instanceof Error ? error.message : 'Failed to delete event';
+        state.events.error =
+          error instanceof Error ? error.message : 'Failed to delete event';
       });
 
       get().addNotification({
         type: 'error',
         title: 'Error Deleting Event',
-        message: error instanceof Error ? error.message : 'Failed to delete event',
+        message:
+          error instanceof Error ? error.message : 'Failed to delete event',
         duration: 5000,
       });
     }
   },
 
   setCurrentEvent: (event: Event | null) => {
-    set((state) => {
+    set(state => {
       state.events.currentEvent = event;
     });
   },
 
   setFilters: (filters: Partial<EventsState['filters']>) => {
-    set((state) => {
+    set(state => {
       state.events.filters = { ...state.events.filters, ...filters };
     });
 
     // Refetch events with new filters
     get().fetchEvents({
       filters: {
-        eventType: get().events.filters.eventType !== 'all' ? get().events.filters.eventType : undefined,
-        church: get().events.filters.church !== 'all' ? get().events.filters.church : undefined,
+        eventType:
+          get().events.filters.eventType !== 'all'
+            ? get().events.filters.eventType
+            : undefined,
+        church:
+          get().events.filters.church !== 'all'
+            ? get().events.filters.church
+            : undefined,
         dateRange: get().events.filters.dateRange,
       },
     });
   },
 
   clearError: () => {
-    set((state) => {
+    set(state => {
       state.events.error = null;
     });
   },
@@ -275,7 +292,7 @@ export const createEventsSlice: StateCreator<
 // Mock API functions (to be replaced with actual API calls)
 async function mockFetchEvents(_params?: QueryParams): Promise<Event[]> {
   // Simulate API delay
-  await new Promise((resolve) => setTimeout(resolve, 700));
+  await new Promise(resolve => setTimeout(resolve, 700));
 
   const mockEvents: Event[] = [
     {
@@ -318,18 +335,18 @@ async function mockFetchEvents(_params?: QueryParams): Promise<Event[]> {
 
 async function mockFetchUpcomingEvents(): Promise<Event[]> {
   // Simulate API delay
-  await new Promise((resolve) => setTimeout(resolve, 500));
+  await new Promise(resolve => setTimeout(resolve, 500));
 
   // Return events that are in the future
   const allEvents = await mockFetchEvents();
   const now = new Date();
-  
+
   return allEvents.filter(event => new Date(event.startDate) > now);
 }
 
 async function mockAddEvent(eventData: CreateEventDTO): Promise<Event> {
   // Simulate API delay
-  await new Promise((resolve) => setTimeout(resolve, 500));
+  await new Promise(resolve => setTimeout(resolve, 500));
 
   const newEvent: Event = {
     id: `event-${Date.now()}`,
@@ -344,9 +361,12 @@ async function mockAddEvent(eventData: CreateEventDTO): Promise<Event> {
   return newEvent;
 }
 
-async function mockUpdateEvent(id: string, updates: UpdateEventDTO): Promise<Event> {
+async function mockUpdateEvent(
+  id: string,
+  updates: UpdateEventDTO
+): Promise<Event> {
   // Simulate API delay
-  await new Promise((resolve) => setTimeout(resolve, 500));
+  await new Promise(resolve => setTimeout(resolve, 500));
 
   // Get current event (in real app, this would come from API)
   const currentEvent = {
@@ -371,7 +391,7 @@ async function mockUpdateEvent(id: string, updates: UpdateEventDTO): Promise<Eve
 
 async function mockDeleteEvent(id: string): Promise<void> {
   // Simulate API delay
-  await new Promise((resolve) => setTimeout(resolve, 500));
+  await new Promise(resolve => setTimeout(resolve, 500));
 
   // In real implementation, this would make an API call
   console.log(`Deleting event with ID: ${id}`);

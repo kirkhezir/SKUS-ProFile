@@ -1,12 +1,12 @@
 import type { StateCreator } from 'zustand';
-import type { 
-  RootStore, 
-  MembersState, 
-  MembersActions, 
-  Member, 
-  CreateMemberDTO, 
+import type {
+  RootStore,
+  MembersState,
+  MembersActions,
+  Member,
+  CreateMemberDTO,
   UpdateMemberDTO,
-  QueryParams 
+  QueryParams,
 } from '../types';
 
 // Members slice type combining state and actions
@@ -38,7 +38,7 @@ export const createMembersSlice: StateCreator<
 
   // Actions
   fetchMembers: async (params?: QueryParams) => {
-    set((state) => {
+    set(state => {
       state.members.isLoading = true;
       state.members.error = null;
     });
@@ -49,24 +49,25 @@ export const createMembersSlice: StateCreator<
     try {
       // TODO: Replace with actual API call
       const response = await mockFetchMembers(params);
-      
-      set((state) => {
+
+      set(state => {
         state.members.members = response.data;
         state.members.totalMembers = response.pagination.total;
         state.members.pagination = response.pagination;
         state.members.isLoading = false;
       });
-
     } catch (error) {
-      set((state) => {
+      set(state => {
         state.members.isLoading = false;
-        state.members.error = error instanceof Error ? error.message : 'Failed to fetch members';
+        state.members.error =
+          error instanceof Error ? error.message : 'Failed to fetch members';
       });
 
       get().addNotification({
         type: 'error',
         title: 'Error Loading Members',
-        message: error instanceof Error ? error.message : 'Failed to fetch members',
+        message:
+          error instanceof Error ? error.message : 'Failed to fetch members',
         duration: 5000,
       });
     } finally {
@@ -75,7 +76,7 @@ export const createMembersSlice: StateCreator<
   },
 
   addMember: async (memberData: CreateMemberDTO) => {
-    set((state) => {
+    set(state => {
       state.members.isLoading = true;
       state.members.error = null;
     });
@@ -83,8 +84,8 @@ export const createMembersSlice: StateCreator<
     try {
       // TODO: Replace with actual API call
       const newMember = await mockAddMember(memberData);
-      
-      set((state) => {
+
+      set(state => {
         state.members.members.push(newMember);
         state.members.totalMembers += 1;
         state.members.isLoading = false;
@@ -99,24 +100,25 @@ export const createMembersSlice: StateCreator<
         message: `${memberData.firstName} ${memberData.lastName} has been added successfully`,
         duration: 3000,
       });
-
     } catch (error) {
-      set((state) => {
+      set(state => {
         state.members.isLoading = false;
-        state.members.error = error instanceof Error ? error.message : 'Failed to add member';
+        state.members.error =
+          error instanceof Error ? error.message : 'Failed to add member';
       });
 
       get().addNotification({
         type: 'error',
         title: 'Error Adding Member',
-        message: error instanceof Error ? error.message : 'Failed to add member',
+        message:
+          error instanceof Error ? error.message : 'Failed to add member',
         duration: 5000,
       });
     }
   },
 
   updateMember: async (id: string, updates: UpdateMemberDTO) => {
-    set((state) => {
+    set(state => {
       state.members.isLoading = true;
       state.members.error = null;
     });
@@ -124,18 +126,18 @@ export const createMembersSlice: StateCreator<
     try {
       // TODO: Replace with actual API call
       const updatedMember = await mockUpdateMember(id, updates);
-      
-      set((state) => {
+
+      set(state => {
         const index = state.members.members.findIndex(m => m.id === id);
         if (index !== -1) {
           state.members.members[index] = updatedMember;
         }
-        
+
         // Update current member if it's the one being updated
         if (state.members.currentMember?.id === id) {
           state.members.currentMember = updatedMember;
         }
-        
+
         state.members.isLoading = false;
       });
 
@@ -148,17 +150,18 @@ export const createMembersSlice: StateCreator<
         message: `${updatedMember.firstName} ${updatedMember.lastName} has been updated successfully`,
         duration: 3000,
       });
-
     } catch (error) {
-      set((state) => {
+      set(state => {
         state.members.isLoading = false;
-        state.members.error = error instanceof Error ? error.message : 'Failed to update member';
+        state.members.error =
+          error instanceof Error ? error.message : 'Failed to update member';
       });
 
       get().addNotification({
         type: 'error',
         title: 'Error Updating Member',
-        message: error instanceof Error ? error.message : 'Failed to update member',
+        message:
+          error instanceof Error ? error.message : 'Failed to update member',
         duration: 5000,
       });
     }
@@ -166,8 +169,8 @@ export const createMembersSlice: StateCreator<
 
   deleteMember: async (id: string) => {
     const memberToDelete = get().members.members.find(m => m.id === id);
-    
-    set((state) => {
+
+    set(state => {
       state.members.isLoading = true;
       state.members.error = null;
     });
@@ -175,16 +178,16 @@ export const createMembersSlice: StateCreator<
     try {
       // TODO: Replace with actual API call
       await mockDeleteMember(id);
-      
-      set((state) => {
+
+      set(state => {
         state.members.members = state.members.members.filter(m => m.id !== id);
         state.members.totalMembers -= 1;
-        
+
         // Clear current member if it's the one being deleted
         if (state.members.currentMember?.id === id) {
           state.members.currentMember = null;
         }
-        
+
         state.members.isLoading = false;
       });
 
@@ -194,35 +197,36 @@ export const createMembersSlice: StateCreator<
       get().addNotification({
         type: 'success',
         title: 'Member Deleted',
-        message: memberToDelete ? 
-          `${memberToDelete.firstName} ${memberToDelete.lastName} has been deleted` :
-          'Member has been deleted successfully',
+        message: memberToDelete
+          ? `${memberToDelete.firstName} ${memberToDelete.lastName} has been deleted`
+          : 'Member has been deleted successfully',
         duration: 3000,
       });
-
     } catch (error) {
-      set((state) => {
+      set(state => {
         state.members.isLoading = false;
-        state.members.error = error instanceof Error ? error.message : 'Failed to delete member';
+        state.members.error =
+          error instanceof Error ? error.message : 'Failed to delete member';
       });
 
       get().addNotification({
         type: 'error',
         title: 'Error Deleting Member',
-        message: error instanceof Error ? error.message : 'Failed to delete member',
+        message:
+          error instanceof Error ? error.message : 'Failed to delete member',
         duration: 5000,
       });
     }
   },
 
   setCurrentMember: (member: Member | null) => {
-    set((state) => {
+    set(state => {
       state.members.currentMember = member;
     });
   },
 
   setFilters: (filters: Partial<MembersState['filters']>) => {
-    set((state) => {
+    set(state => {
       state.members.filters = { ...state.members.filters, ...filters };
       // Reset pagination when filters change
       state.members.pagination.page = 1;
@@ -234,14 +238,20 @@ export const createMembersSlice: StateCreator<
       limit: get().members.pagination.limit,
       search: get().members.filters.search,
       filters: {
-        status: get().members.filters.status !== 'all' ? get().members.filters.status : undefined,
-        church: get().members.filters.church !== 'all' ? get().members.filters.church : undefined,
+        status:
+          get().members.filters.status !== 'all'
+            ? get().members.filters.status
+            : undefined,
+        church:
+          get().members.filters.church !== 'all'
+            ? get().members.filters.church
+            : undefined,
       },
     });
   },
 
   setPagination: (pagination: Partial<MembersState['pagination']>) => {
-    set((state) => {
+    set(state => {
       state.members.pagination = { ...state.members.pagination, ...pagination };
     });
 
@@ -252,14 +262,16 @@ export const createMembersSlice: StateCreator<
       limit: get().members.pagination.limit,
       search: currentFilters.search,
       filters: {
-        status: currentFilters.status !== 'all' ? currentFilters.status : undefined,
-        church: currentFilters.church !== 'all' ? currentFilters.church : undefined,
+        status:
+          currentFilters.status !== 'all' ? currentFilters.status : undefined,
+        church:
+          currentFilters.church !== 'all' ? currentFilters.church : undefined,
       },
     });
   },
 
   clearError: () => {
-    set((state) => {
+    set(state => {
       state.members.error = null;
     });
   },
@@ -268,7 +280,7 @@ export const createMembersSlice: StateCreator<
 // Mock API functions (to be replaced with actual API calls)
 async function mockFetchMembers(params?: QueryParams) {
   // Simulate API delay
-  await new Promise((resolve) => setTimeout(resolve, 800));
+  await new Promise(resolve => setTimeout(resolve, 800));
 
   // Mock data
   const mockMembers: Member[] = [
@@ -316,10 +328,11 @@ async function mockFetchMembers(params?: QueryParams) {
   let filteredMembers = mockMembers;
   if (params?.search) {
     const searchTerm = params.search.toLowerCase();
-    filteredMembers = mockMembers.filter(member => 
-      member.firstName.toLowerCase().includes(searchTerm) ||
-      member.lastName.toLowerCase().includes(searchTerm) ||
-      member.email.toLowerCase().includes(searchTerm)
+    filteredMembers = mockMembers.filter(
+      member =>
+        member.firstName.toLowerCase().includes(searchTerm) ||
+        member.lastName.toLowerCase().includes(searchTerm) ||
+        member.email.toLowerCase().includes(searchTerm)
     );
   }
 
@@ -336,7 +349,7 @@ async function mockFetchMembers(params?: QueryParams) {
 
 async function mockAddMember(memberData: CreateMemberDTO): Promise<Member> {
   // Simulate API delay
-  await new Promise((resolve) => setTimeout(resolve, 500));
+  await new Promise(resolve => setTimeout(resolve, 500));
 
   const newMember: Member = {
     id: `member-${Date.now()}`,
@@ -350,9 +363,12 @@ async function mockAddMember(memberData: CreateMemberDTO): Promise<Member> {
   return newMember;
 }
 
-async function mockUpdateMember(id: string, updates: UpdateMemberDTO): Promise<Member> {
+async function mockUpdateMember(
+  id: string,
+  updates: UpdateMemberDTO
+): Promise<Member> {
   // Simulate API delay
-  await new Promise((resolve) => setTimeout(resolve, 500));
+  await new Promise(resolve => setTimeout(resolve, 500));
 
   // Get current member (in real app, this would come from API)
   const currentMember = {
@@ -373,7 +389,7 @@ async function mockUpdateMember(id: string, updates: UpdateMemberDTO): Promise<M
 
 async function mockDeleteMember(id: string): Promise<void> {
   // Simulate API delay
-  await new Promise((resolve) => setTimeout(resolve, 500));
+  await new Promise(resolve => setTimeout(resolve, 500));
 
   // In real implementation, this would make an API call
   console.log(`Deleting member with ID: ${id}`);

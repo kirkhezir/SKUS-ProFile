@@ -5,12 +5,12 @@ import { useStore } from '@/store';
  * Authentication hook for login/logout operations and auth state management
  */
 export function useAuth() {
-  const auth = useStore((state) => state.auth);
-  const login = useStore((state) => state.login);
-  const logout = useStore((state) => state.logout);
-  const refreshToken = useStore((state) => state.refreshToken);
-  const clearError = useStore((state) => state.clearError);
-  const initializeAuth = useStore((state) => state.initializeAuth);
+  const auth = useStore(state => state.auth);
+  const login = useStore(state => state.login);
+  const logout = useStore(state => state.logout);
+  const refreshToken = useStore(state => state.refreshToken);
+  const clearError = useStore(state => state.clearError);
+  const initializeAuth = useStore(state => state.initializeAuth);
 
   // Derived state
   const isAuthenticated = auth.isAuthenticated;
@@ -19,15 +19,18 @@ export function useAuth() {
   const error = auth.error;
 
   // Check if user has specific role
-  const hasRole = useCallback((role: string | string[]) => {
-    if (!user) return false;
-    
-    if (Array.isArray(role)) {
-      return role.includes(user.role);
-    }
-    
-    return user.role === role;
-  }, [user]);
+  const hasRole = useCallback(
+    (role: string | string[]) => {
+      if (!user) return false;
+
+      if (Array.isArray(role)) {
+        return role.includes(user.role);
+      }
+
+      return user.role === role;
+    },
+    [user]
+  );
 
   // Check if user is admin
   const isAdmin = useCallback(() => {
@@ -43,7 +46,7 @@ export function useAuth() {
   const userFullName = user ? `${user.firstName} ${user.lastName}` : '';
 
   // Get user's initials
-  const userInitials = user 
+  const userInitials = user
     ? `${user.firstName.charAt(0)}${user.lastName.charAt(0)}`.toUpperCase()
     : '';
 

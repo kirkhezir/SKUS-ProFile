@@ -83,8 +83,19 @@ export interface Event {
   updatedAt: string;
 }
 
-export type EventType = 'service' | 'meeting' | 'event' | 'conference' | 'retreat' | 'other';
-export type EventStatus = 'draft' | 'published' | 'ongoing' | 'completed' | 'cancelled';
+export type EventType =
+  | 'service'
+  | 'meeting'
+  | 'event'
+  | 'conference'
+  | 'retreat'
+  | 'other';
+export type EventStatus =
+  | 'draft'
+  | 'published'
+  | 'ongoing'
+  | 'completed'
+  | 'cancelled';
 
 export interface Notification {
   id: string;
@@ -310,7 +321,9 @@ export interface UIActions {
   toggleSidebar: () => void;
   setSidebarOpen: (open: boolean) => void;
   setTheme: (theme: UIState['theme']) => void;
-  addNotification: (notification: Omit<Notification, 'id' | 'createdAt'>) => void;
+  addNotification: (
+    notification: Omit<Notification, 'id' | 'createdAt'>
+  ) => void;
   removeNotification: (id: string) => void;
   clearNotifications: () => void;
   setLoading: (key: keyof UIState['loading'], loading: boolean) => void;
@@ -326,7 +339,7 @@ export interface RootStore {
   churches: ChurchesState & ChurchesActions;
   events: EventsState & EventsActions;
   ui: UIState & UIActions;
-  
+
   // Auth actions at root level
   login: AuthActions['login'];
   logout: AuthActions['logout'];
@@ -334,7 +347,7 @@ export interface RootStore {
   clearError: AuthActions['clearError'];
   updateUserPreferences: AuthActions['updateUserPreferences'];
   initializeAuth: AuthActions['initializeAuth'];
-  
+
   // Members actions at root level
   fetchMembers: MembersActions['fetchMembers'];
   addMember: MembersActions['addMember'];
@@ -343,14 +356,14 @@ export interface RootStore {
   setCurrentMember: MembersActions['setCurrentMember'];
   setFilters: MembersActions['setFilters'];
   setPagination: MembersActions['setPagination'];
-  
+
   // Churches actions at root level
   fetchChurches: ChurchesActions['fetchChurches'];
   addChurch: ChurchesActions['addChurch'];
   updateChurch: ChurchesActions['updateChurch'];
   deleteChurch: ChurchesActions['deleteChurch'];
   setCurrentChurch: ChurchesActions['setCurrentChurch'];
-  
+
   // Events actions at root level
   fetchEvents: EventsActions['fetchEvents'];
   fetchUpcomingEvents: EventsActions['fetchUpcomingEvents'];
@@ -358,7 +371,7 @@ export interface RootStore {
   updateEvent: EventsActions['updateEvent'];
   deleteEvent: EventsActions['deleteEvent'];
   setCurrentEvent: EventsActions['setCurrentEvent'];
-  
+
   // UI actions at root level
   toggleSidebar: UIActions['toggleSidebar'];
   setSidebarOpen: UIActions['setSidebarOpen'];

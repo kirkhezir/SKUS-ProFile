@@ -15,14 +15,7 @@ export interface GridContainerProps extends HTMLAttributes<HTMLDivElement> {
 
 const GridContainer = forwardRef<HTMLDivElement, GridContainerProps>(
   (
-    {
-      children,
-      className,
-      cols = 1,
-      gap = 'md',
-      responsive,
-      ...props
-    },
+    { children, className, cols = 1, gap = 'md', responsive, ...props },
     ref
   ) => {
     const baseClasses = 'grid';
@@ -45,12 +38,14 @@ const GridContainer = forwardRef<HTMLDivElement, GridContainerProps>(
       xl: 'gap-8',
     };
 
-    const responsiveClasses = responsive ? [
-      responsive.sm && `sm:grid-cols-${responsive.sm}`,
-      responsive.md && `md:grid-cols-${responsive.md}`,
-      responsive.lg && `lg:grid-cols-${responsive.lg}`,
-      responsive.xl && `xl:grid-cols-${responsive.xl}`,
-    ].filter(Boolean) : [];
+    const responsiveClasses = responsive
+      ? [
+          responsive.sm && `sm:grid-cols-${responsive.sm}`,
+          responsive.md && `md:grid-cols-${responsive.md}`,
+          responsive.lg && `lg:grid-cols-${responsive.lg}`,
+          responsive.xl && `xl:grid-cols-${responsive.xl}`,
+        ].filter(Boolean)
+      : [];
 
     return (
       <div

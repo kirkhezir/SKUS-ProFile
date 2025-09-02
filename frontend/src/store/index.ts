@@ -20,7 +20,7 @@ export const useStore = create<RootStore>()(
             const churchesSlice = createChurchesSlice(set, get, api);
             const eventsSlice = createEventsSlice(set, get, api);
             const uiSlice = createUISlice(set, get, api);
-            
+
             return {
               // Auth slice
               auth: authSlice,
@@ -30,7 +30,7 @@ export const useStore = create<RootStore>()(
               clearError: authSlice.clearError,
               updateUserPreferences: authSlice.updateUserPreferences,
               initializeAuth: authSlice.initializeAuth,
-              
+
               // Members slice
               members: membersSlice,
               fetchMembers: membersSlice.fetchMembers,
@@ -40,7 +40,7 @@ export const useStore = create<RootStore>()(
               setCurrentMember: membersSlice.setCurrentMember,
               setFilters: membersSlice.setFilters,
               setPagination: membersSlice.setPagination,
-              
+
               // Churches slice
               churches: churchesSlice,
               fetchChurches: churchesSlice.fetchChurches,
@@ -48,7 +48,7 @@ export const useStore = create<RootStore>()(
               updateChurch: churchesSlice.updateChurch,
               deleteChurch: churchesSlice.deleteChurch,
               setCurrentChurch: churchesSlice.setCurrentChurch,
-              
+
               // Events slice
               events: eventsSlice,
               fetchEvents: eventsSlice.fetchEvents,
@@ -57,7 +57,7 @@ export const useStore = create<RootStore>()(
               updateEvent: eventsSlice.updateEvent,
               deleteEvent: eventsSlice.deleteEvent,
               setCurrentEvent: eventsSlice.setCurrentEvent,
-              
+
               // UI slice
               ui: uiSlice,
               toggleSidebar: uiSlice.toggleSidebar,
@@ -75,7 +75,7 @@ export const useStore = create<RootStore>()(
           {
             name: 'memberhub-store',
             // Only persist specific slices
-            partialize: (state) => ({
+            partialize: state => ({
               auth: {
                 token: state.auth.token,
                 user: state.auth.user,
@@ -93,14 +93,14 @@ export const useStore = create<RootStore>()(
             }),
             // Custom storage for sensitive data
             storage: {
-              getItem: (name) => {
+              getItem: name => {
                 const value = localStorage.getItem(name);
                 return value ? JSON.parse(value) : null;
               },
               setItem: (name, value) => {
                 localStorage.setItem(name, JSON.stringify(value));
               },
-              removeItem: (name) => {
+              removeItem: name => {
                 localStorage.removeItem(name);
               },
             },
@@ -116,64 +116,69 @@ export const useStore = create<RootStore>()(
 );
 
 // Export individual slice selectors for better performance
-export const useAuth = () => useStore((state) => state.auth);
-export const useMembers = () => useStore((state) => state.members);
-export const useChurches = () => useStore((state) => state.churches);
-export const useEvents = () => useStore((state) => state.events);
-export const useUI = () => useStore((state) => state.ui);
+export const useAuth = () => useStore(state => state.auth);
+export const useMembers = () => useStore(state => state.members);
+export const useChurches = () => useStore(state => state.churches);
+export const useEvents = () => useStore(state => state.events);
+export const useUI = () => useStore(state => state.ui);
 
 // Export specific action selectors
-export const useAuthActions = () => useStore((state) => ({
-  login: state.login,
-  logout: state.logout,
-  refreshToken: state.refreshToken,
-  clearError: state.clearError,
-  updateUserPreferences: state.updateUserPreferences,
-}));
+export const useAuthActions = () =>
+  useStore(state => ({
+    login: state.login,
+    logout: state.logout,
+    refreshToken: state.refreshToken,
+    clearError: state.clearError,
+    updateUserPreferences: state.updateUserPreferences,
+  }));
 
-export const useMembersActions = () => useStore((state) => ({
-  fetchMembers: state.fetchMembers,
-  addMember: state.addMember,
-  updateMember: state.updateMember,
-  deleteMember: state.deleteMember,
-  setCurrentMember: state.setCurrentMember,
-  setFilters: state.setFilters,
-  setPagination: state.setPagination,
-  clearError: state.clearError,
-}));
+export const useMembersActions = () =>
+  useStore(state => ({
+    fetchMembers: state.fetchMembers,
+    addMember: state.addMember,
+    updateMember: state.updateMember,
+    deleteMember: state.deleteMember,
+    setCurrentMember: state.setCurrentMember,
+    setFilters: state.setFilters,
+    setPagination: state.setPagination,
+    clearError: state.clearError,
+  }));
 
-export const useChurchesActions = () => useStore((state) => ({
-  fetchChurches: state.fetchChurches,
-  addChurch: state.addChurch,
-  updateChurch: state.updateChurch,
-  deleteChurch: state.deleteChurch,
-  setCurrentChurch: state.setCurrentChurch,
-  clearError: state.clearError,
-}));
+export const useChurchesActions = () =>
+  useStore(state => ({
+    fetchChurches: state.fetchChurches,
+    addChurch: state.addChurch,
+    updateChurch: state.updateChurch,
+    deleteChurch: state.deleteChurch,
+    setCurrentChurch: state.setCurrentChurch,
+    clearError: state.clearError,
+  }));
 
-export const useEventsActions = () => useStore((state) => ({
-  fetchEvents: state.fetchEvents,
-  fetchUpcomingEvents: state.fetchUpcomingEvents,
-  addEvent: state.addEvent,
-  updateEvent: state.updateEvent,
-  deleteEvent: state.deleteEvent,
-  setCurrentEvent: state.setCurrentEvent,
-  setFilters: state.setFilters,
-  clearError: state.clearError,
-}));
+export const useEventsActions = () =>
+  useStore(state => ({
+    fetchEvents: state.fetchEvents,
+    fetchUpcomingEvents: state.fetchUpcomingEvents,
+    addEvent: state.addEvent,
+    updateEvent: state.updateEvent,
+    deleteEvent: state.deleteEvent,
+    setCurrentEvent: state.setCurrentEvent,
+    setFilters: state.setFilters,
+    clearError: state.clearError,
+  }));
 
-export const useUIActions = () => useStore((state) => ({
-  toggleSidebar: state.toggleSidebar,
-  setSidebarOpen: state.setSidebarOpen,
-  setTheme: state.setTheme,
-  addNotification: state.addNotification,
-  removeNotification: state.removeNotification,
-  clearNotifications: state.clearNotifications,
-  setLoading: state.setLoading,
-  openModal: state.openModal,
-  closeModal: state.closeModal,
-  closeAllModals: state.closeAllModals,
-}));
+export const useUIActions = () =>
+  useStore(state => ({
+    toggleSidebar: state.toggleSidebar,
+    setSidebarOpen: state.setSidebarOpen,
+    setTheme: state.setTheme,
+    addNotification: state.addNotification,
+    removeNotification: state.removeNotification,
+    clearNotifications: state.clearNotifications,
+    setLoading: state.setLoading,
+    openModal: state.openModal,
+    closeModal: state.closeModal,
+    closeAllModals: state.closeAllModals,
+  }));
 
 // Store utilities for development and testing
 export const resetStore = () => {
@@ -185,6 +190,8 @@ export const getStoreSnapshot = () => {
 };
 
 // Subscribe to store changes (useful for debugging)
-export const subscribeToStoreChanges = (callback: (state: RootStore) => void) => {
+export const subscribeToStoreChanges = (
+  callback: (state: RootStore) => void
+) => {
   return useStore.subscribe(callback);
 };

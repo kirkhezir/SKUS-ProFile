@@ -1,0 +1,38 @@
+[
+  {
+    "test": "Database Connectivity",
+    "status": "PASS",
+    "details": "Churches: 2, Users: 2, Members: 20",
+    "timestamp": "2025-09-02T19:11:24.453280"
+  },
+  {
+    "test": "Database Schema",
+    "status": "PASS",
+    "details": "All required tables exist: churches, users, members, events",
+    "timestamp": "2025-09-02T19:11:24.457370"
+  },
+  {
+    "test": "Admin User Exists",
+    "status": "PASS",
+    "details": "User: System Administrator (admin)",
+    "timestamp": "2025-09-02T19:11:24.462532"
+  },
+  {
+    "test": "Pastor User Exists",
+    "status": "PASS",
+    "details": "User: John Smith (pastor)",
+    "timestamp": "2025-09-02T19:11:24.463691"
+  },
+  {
+    "test": "Church Data",
+    "status": "PASS",
+    "details": "Found 2 active churches",
+    "timestamp": "2025-09-02T19:11:24.468165"
+  },
+  {
+    "test": "Member Data",
+    "status": "PASS",
+    "details": "Found 20 active members across 2 churches",
+    "timestamp": "2025-09-02T19:11:24.473984"
+  }
+]

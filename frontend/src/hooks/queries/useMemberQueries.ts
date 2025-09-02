@@ -1,12 +1,17 @@
-import { useQuery, useMutation, useQueryClient, useInfiniteQuery } from '@tanstack/react-query';
+import {
+  useQuery,
+  useMutation,
+  useQueryClient,
+  useInfiniteQuery,
+} from '@tanstack/react-query';
 import { memberService } from '@/services/api';
 import { queryKeys, cacheUtils } from '@/lib/query-config';
-import type { 
-  Member, 
-  MemberCreate, 
-  MemberUpdate, 
+import type {
+  Member,
+  MemberCreate,
+  MemberUpdate,
   MemberQueryParams,
-  PaginatedResponse 
+  PaginatedResponse,
 } from '@/types/api';
 
 /**
@@ -26,11 +31,13 @@ export function useMembers(params: MemberQueryParams = {}) {
 export function useMembersInfinite(baseParams: MemberQueryParams = {}) {
   return useInfiniteQuery({
     queryKey: [...queryKeys.members.lists(), 'infinite', baseParams],
-    queryFn: ({ pageParam = 1 }) => 
+    queryFn: ({ pageParam = 1 }) =>
       memberService.getMembers({ ...baseParams, page: pageParam }),
     initialPageParam: 1,
     getNextPageParam: (lastPage: PaginatedResponse<Member>) => {
-      return lastPage.pagination.has_next ? lastPage.pagination.page + 1 : undefined;
+      return lastPage.pagination.has_next
+        ? lastPage.pagination.page + 1
+        : undefined;
     },
     staleTime: 2 * 60 * 1000,
   });
@@ -51,7 +58,10 @@ export function useMember(id: number, enabled = true) {
 /**
  * Hook for getting members by church
  */
-export function useMembersByChurch(churchId: number, params: Partial<MemberQueryParams> = {}) {
+export function useMembersByChurch(
+  churchId: number,
+  params: Partial<MemberQueryParams> = {}
+) {
   return useQuery({
     queryKey: queryKeys.members.byChurch(churchId),
     queryFn: () => memberService.getMembersByChurch(churchId, params),
@@ -63,7 +73,10 @@ export function useMembersByChurch(churchId: number, params: Partial<MemberQuery
 /**
  * Hook for getting members by status
  */
-export function useMembersByStatus(status: string, params: Partial<MemberQueryParams> = {}) {
+export function useMembersByStatus(
+  status: string,
+  params: Partial<MemberQueryParams> = {}
+) {
   return useQuery({
     queryKey: queryKeys.members.byStatus(status),
     queryFn: () => memberService.getMembersByStatus(status, params),
@@ -91,13 +104,17 @@ export function useCreateMember() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (memberData: MemberCreate) => memberService.createMember(memberData),
+    mutationFn: (memberData: MemberCreate) =>
+      memberService.createMember(memberData),
     onSuccess: (newMember: Member) => {
       // Invalidate and refetch members list
       cacheUtils.invalidateMembers();
 
       // Add the new member to existing cache if possible
-      queryClient.setQueryData(queryKeys.members.detail(newMember.id), newMember);
+      queryClient.setQueryData(
+        queryKeys.members.detail(newMember.id),
+        newMember
+      );
 
       // If the member belongs to a church, invalidate church-related data
       if (newMember.church.id) {
@@ -114,7 +131,7 @@ export function useUpdateMember() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: ({ id, data }: { id: number; data: MemberUpdate }) => 
+    mutationFn: ({ id, data }: { id: number; data: MemberUpdate }) =>
       memberService.updateMember(id, data),
     onSuccess: (updatedMember: Member, { id }) => {
       // Update the member in cache
@@ -159,7 +176,8 @@ export function useBulkDeleteMembers() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (memberIds: number[]) => memberService.bulkDeleteMembers(memberIds),
+    mutationFn: (memberIds: number[]) =>
+      memberService.bulkDeleteMembers(memberIds),
     onSuccess: (_, memberIds) => {
       // Remove all deleted members from cache
       memberIds.forEach(id => {

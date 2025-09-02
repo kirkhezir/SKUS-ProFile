@@ -1,20 +1,25 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { authService } from '@/services/api';
 import { queryKeys, invalidateQueries } from '@/lib/query-config';
-import type { LoginCredentials, ChangePasswordData, LoginResponse } from '@/types/api';
+import type {
+  LoginCredentials,
+  ChangePasswordData,
+  LoginResponse,
+} from '@/types/api';
 
 /**
  * Mutation for user login
  */
 export function useLoginMutation() {
   const queryClient = useQueryClient();
-  
+
   return useMutation({
-    mutationFn: (credentials: LoginCredentials) => authService.login(credentials),
+    mutationFn: (credentials: LoginCredentials) =>
+      authService.login(credentials),
     onSuccess: (response: LoginResponse) => {
       // Set user data in cache
       queryClient.setQueryData(queryKeys.auth.me(), response.user);
-      
+
       // Invalidate and refetch relevant queries
       invalidateQueries(queryClient, [
         queryKeys.auth.all(),
@@ -34,7 +39,7 @@ export function useLoginMutation() {
  */
 export function useLogoutMutation() {
   const queryClient = useQueryClient();
-  
+
   return useMutation({
     mutationFn: () => authService.logout(),
     onSuccess: () => {
@@ -53,7 +58,8 @@ export function useLogoutMutation() {
  */
 export function useChangePasswordMutation() {
   return useMutation({
-    mutationFn: (data: ChangePasswordData) => authService.changePassword(data.old_password, data.new_password),
+    mutationFn: (data: ChangePasswordData) =>
+      authService.changePassword(data.old_password, data.new_password),
     // Password change doesn't need cache updates
   });
 }
@@ -73,7 +79,7 @@ export function useRequestPasswordResetMutation() {
  */
 export function useResetPasswordMutation() {
   return useMutation({
-    mutationFn: ({ token, password }: { token: string; password: string }) => 
+    mutationFn: ({ token, password }: { token: string; password: string }) =>
       authService.resetPassword(token, password),
     // Password reset doesn't need cache updates
   });
@@ -84,7 +90,7 @@ export function useResetPasswordMutation() {
  */
 export function useRefreshTokenMutation() {
   const queryClient = useQueryClient();
-  
+
   return useMutation({
     mutationFn: () => authService.refreshToken(),
     onSuccess: (response: LoginResponse) => {

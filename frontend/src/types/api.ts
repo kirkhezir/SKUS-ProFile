@@ -151,9 +151,21 @@ export interface MemberDetail extends Member {
 }
 
 // Event Types
-export type EventType = 'SERVICE' | 'BIBLE_STUDY' | 'FELLOWSHIP' | 'MINISTRY' | 'OUTREACH';
+export type EventType =
+  | 'SERVICE'
+  | 'BIBLE_STUDY'
+  | 'FELLOWSHIP'
+  | 'MINISTRY'
+  | 'OUTREACH';
 export type RecurrenceType = 'daily' | 'weekly' | 'monthly' | 'yearly';
-export type DayOfWeek = 'monday' | 'tuesday' | 'wednesday' | 'thursday' | 'friday' | 'saturday' | 'sunday';
+export type DayOfWeek =
+  | 'monday'
+  | 'tuesday'
+  | 'wednesday'
+  | 'thursday'
+  | 'friday'
+  | 'saturday'
+  | 'sunday';
 
 export interface EventCreate {
   name: string;
@@ -284,7 +296,7 @@ export type ChangePasswordData = {
 export type CreateMemberData = MemberCreate;
 export type UpdateMemberData = MemberUpdate;
 
-// Church types  
+// Church types
 export type Church = ChurchSummary;
 export type CreateChurchData = {
   name: string;

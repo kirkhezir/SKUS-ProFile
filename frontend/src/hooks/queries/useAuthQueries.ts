@@ -26,7 +26,7 @@ export function useLogin() {
     onSuccess: (data: LoginResponse) => {
       // Update the user cache with the login response
       queryClient.setQueryData(queryKeys.auth.me(), data.user);
-      
+
       // Invalidate and refetch any auth-related queries
       queryClient.invalidateQueries({ queryKey: queryKeys.auth.me() });
     },
@@ -80,8 +80,13 @@ export function useRefreshToken() {
  */
 export function useChangePassword() {
   return useMutation({
-    mutationFn: ({ oldPassword, newPassword }: { oldPassword: string; newPassword: string }) =>
-      authService.changePassword(oldPassword, newPassword),
+    mutationFn: ({
+      oldPassword,
+      newPassword,
+    }: {
+      oldPassword: string;
+      newPassword: string;
+    }) => authService.changePassword(oldPassword, newPassword),
   });
 }
 
@@ -99,8 +104,13 @@ export function useRequestPasswordReset() {
  */
 export function useResetPassword() {
   return useMutation({
-    mutationFn: ({ token, newPassword }: { token: string; newPassword: string }) =>
-      authService.resetPassword(token, newPassword),
+    mutationFn: ({
+      token,
+      newPassword,
+    }: {
+      token: string;
+      newPassword: string;
+    }) => authService.resetPassword(token, newPassword),
   });
 }
 

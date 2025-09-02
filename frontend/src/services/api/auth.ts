@@ -1,9 +1,9 @@
 import { apiClient } from './client';
-import type { 
-  LoginRequest, 
-  LoginResponse, 
-  User, 
-  ApiResponse 
+import type {
+  LoginRequest,
+  LoginResponse,
+  User,
+  ApiResponse,
 } from '@/types/api';
 
 /**
@@ -19,16 +19,16 @@ export class AuthService {
       credentials,
       false // Don't require auth for login
     );
-    
+
     // Store the token in the API client
     if (response.data.access_token) {
       apiClient.setAuthToken(response.data.access_token);
-      
+
       // Store token in localStorage for persistence
       localStorage.setItem('auth_token', response.data.access_token);
       localStorage.setItem('user', JSON.stringify(response.data.user));
     }
-    
+
     return response.data;
   }
 
@@ -54,10 +54,10 @@ export class AuthService {
    */
   async getCurrentUser(): Promise<User> {
     const response = await apiClient.get<User>('/auth/me');
-    
+
     // Update stored user data
     localStorage.setItem('user', JSON.stringify(response.data));
-    
+
     return response.data;
   }
 
@@ -66,13 +66,13 @@ export class AuthService {
    */
   async refreshToken(): Promise<LoginResponse> {
     const response = await apiClient.post<LoginResponse>('/auth/refresh');
-    
+
     if (response.data.access_token) {
       apiClient.setAuthToken(response.data.access_token);
       localStorage.setItem('auth_token', response.data.access_token);
       localStorage.setItem('user', JSON.stringify(response.data.user));
     }
-    
+
     return response.data;
   }
 
@@ -82,7 +82,7 @@ export class AuthService {
   initializeAuth(): { token: string | null; user: User | null } {
     const token = localStorage.getItem('auth_token');
     const userJson = localStorage.getItem('user');
-    
+
     let user: User | null = null;
     if (userJson) {
       try {
@@ -92,11 +92,11 @@ export class AuthService {
         localStorage.removeItem('user');
       }
     }
-    
+
     if (token) {
       apiClient.setAuthToken(token);
     }
-    
+
     return { token, user };
   }
 
@@ -144,7 +144,10 @@ export class AuthService {
   /**
    * Change user password
    */
-  async changePassword(oldPassword: string, newPassword: string): Promise<ApiResponse<{ message: string }>> {
+  async changePassword(
+    oldPassword: string,
+    newPassword: string
+  ): Promise<ApiResponse<{ message: string }>> {
     return apiClient.post('/auth/change-password', {
       old_password: oldPassword,
       new_password: newPassword,
@@ -154,18 +157,27 @@ export class AuthService {
   /**
    * Request password reset
    */
-  async requestPasswordReset(email: string): Promise<ApiResponse<{ message: string }>> {
+  async requestPasswordReset(
+    email: string
+  ): Promise<ApiResponse<{ message: string }>> {
     return apiClient.post('/auth/reset-password', { email }, false);
   }
 
   /**
    * Reset password with token
    */
-  async resetPassword(token: string, newPassword: string): Promise<ApiResponse<{ message: string }>> {
-    return apiClient.post('/auth/reset-password/confirm', {
-      token,
-      new_password: newPassword,
-    }, false);
+  async resetPassword(
+    token: string,
+    newPassword: string
+  ): Promise<ApiResponse<{ message: string }>> {
+    return apiClient.post(
+      '/auth/reset-password/confirm',
+      {
+        token,
+        new_password: newPassword,
+      },
+      false
+    );
   }
 }
 
