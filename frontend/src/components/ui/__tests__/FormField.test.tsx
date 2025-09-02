@@ -1,12 +1,26 @@
 import React from 'react';
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect } from 'vitest';
 import { render, screen, userEvent, waitFor } from '../../../test/test-utils';
 import { useForm } from 'react-hook-form';
 import { FormField } from '../FormFields';
 
+interface TestFormFieldProps {
+  type?: string;
+  label?: string;
+  required?: boolean;
+  placeholder?: string;
+  helpText?: string;
+  disabled?: boolean;
+  validate?: (value: unknown) => string | boolean;
+}
+
+interface TestFormData {
+  testField: string;
+}
+
 // Test component wrapper for FormField
-const TestFormField = (props: any) => {
-  const form = useForm({
+const TestFormField = (props: TestFormFieldProps) => {
+  const form = useForm<TestFormData>({
     defaultValues: {
       testField: '',
     },
@@ -14,7 +28,7 @@ const TestFormField = (props: any) => {
 
   return (
     <form>
-      <FormField
+      <FormField<TestFormData>
         name="testField"
         control={form.control}
         label="Test Field"
@@ -81,8 +95,12 @@ describe('FormField Component', () => {
   });
 
   it('integrates with React Hook Form validation', async () => {
+    interface EmailFormData {
+      email: string;
+    }
+
     const TestFormWithValidation = () => {
-      const form = useForm({
+      const form = useForm<EmailFormData>({
         defaultValues: {
           email: '',
         },
@@ -90,14 +108,15 @@ describe('FormField Component', () => {
 
       return (
         <form>
-          <FormField
+          <FormField<EmailFormData>
             name="email"
             control={form.control}
             label="Email"
             type="email"
             validate={value => {
               if (!value) return 'Email is required';
-              if (!/\S+@\S+\.\S+/.test(value)) return 'Invalid email format';
+              if (typeof value === 'string' && !/\S+@\S+\.\S+/.test(value))
+                return 'Invalid email format';
               return true;
             }}
           />

@@ -9,7 +9,7 @@ import { queryKeys } from './query-config';
 export const CACHE_TIMES = {
   IMMEDIATE: 0,
   SHORT: 30 * 1000, // 30 seconds
-  MEDIUM: 5 * 60 * 1000, // 5 minutes  
+  MEDIUM: 5 * 60 * 1000, // 5 minutes
   LONG: 15 * 60 * 1000, // 15 minutes
   VERY_LONG: 60 * 60 * 1000, // 1 hour
   STATIC: 24 * 60 * 60 * 1000, // 24 hours
@@ -40,25 +40,28 @@ export class CacheManager {
         queryKey: queryKeys.auth.me(),
         staleTime: STALE_TIMES.SEMI_STATIC,
       }),
-      
+
       // User's churches (if admin/manager)
       this.queryClient.prefetchQuery({
         queryKey: queryKeys.churches.list({}),
         staleTime: STALE_TIMES.SEMI_STATIC,
       }),
-      
+
       // Recent members
       this.queryClient.prefetchQuery({
-        queryKey: queryKeys.members.list({ limit: 20, sort: 'created_at:desc' }),
+        queryKey: queryKeys.members.list({
+          limit: 20,
+          sort: 'created_at:desc',
+        }),
         staleTime: STALE_TIMES.DYNAMIC,
       }),
-      
+
       // Upcoming events
       this.queryClient.prefetchQuery({
         queryKey: queryKeys.events.upcoming({}),
         staleTime: STALE_TIMES.DYNAMIC,
       }),
-      
+
       // Dashboard analytics
       this.queryClient.prefetchQuery({
         queryKey: queryKeys.analytics.dashboard({}),
@@ -79,25 +82,25 @@ export class CacheManager {
         queryKey: queryKeys.churches.detail(churchId),
         staleTime: STALE_TIMES.SEMI_STATIC,
       }),
-      
+
       // Church statistics
       this.queryClient.prefetchQuery({
         queryKey: queryKeys.churches.stats(churchId),
         staleTime: STALE_TIMES.DYNAMIC,
       }),
-      
+
       // Church members
       this.queryClient.prefetchQuery({
         queryKey: queryKeys.members.list({ churchId, limit: 50 }),
         staleTime: STALE_TIMES.DYNAMIC,
       }),
-      
+
       // Church events
       this.queryClient.prefetchQuery({
         queryKey: queryKeys.events.list({ churchId, limit: 20 }),
         staleTime: STALE_TIMES.DYNAMIC,
       }),
-      
+
       // Church analytics
       this.queryClient.prefetchQuery({
         queryKey: queryKeys.analytics.churchStats(churchId),
@@ -111,12 +114,18 @@ export class CacheManager {
   /**
    * Intelligent cache invalidation based on data relationships
    */
-  invalidateRelatedData(entityType: string, entityId?: number, churchId?: number) {
+  invalidateRelatedData(
+    entityType: string,
+    entityId?: number,
+    churchId?: number
+  ) {
     const invalidationMap: Record<string, () => (readonly string[])[]> = {
       member: () => [
         queryKeys.members.all(),
         queryKeys.analytics.all(),
-        ...(churchId ? [['churches', 'detail', churchId.toString(), 'statistics']] : []),
+        ...(churchId
+          ? [['churches', 'detail', churchId.toString(), 'statistics']]
+          : []),
       ],
       church: () => [
         queryKeys.churches.all(),
@@ -127,11 +136,15 @@ export class CacheManager {
       event: () => [
         queryKeys.events.all(),
         queryKeys.analytics.all(),
-        ...(churchId ? [['churches', 'detail', churchId.toString(), 'statistics']] : []),
+        ...(churchId
+          ? [['churches', 'detail', churchId.toString(), 'statistics']]
+          : []),
       ],
       attendance: () => [
         queryKeys.analytics.all(),
-        ...(entityId ? [['events', 'detail', entityId.toString(), 'attendance']] : []),
+        ...(entityId
+          ? [['events', 'detail', entityId.toString(), 'attendance']]
+          : []),
       ],
     };
 
@@ -153,58 +166,79 @@ export class CacheManager {
     operation: 'add' | 'update' | 'remove',
     getId: (item: T) => number | string
   ) {
-    this.queryClient.setQueryData(queryKey, (old: any) => {
-      if (!old) return old;
+    this.queryClient.setQueryData(
+      queryKey,
+      (
+        old:
+          | {
+              pages?: Array<{ data: T[]; meta: { total: number } }>;
+              data?: T[];
+              meta?: { total: number };
+            }
+          | undefined
+      ) => {
+        if (!old) return old;
 
-      if (old.pages) {
-        // Handle infinite queries
-        const newPages = [...old.pages];
-        const firstPage = newPages[0];
-        
-        switch (operation) {
-          case 'add':
-            firstPage.data = [newItem, ...firstPage.data];
-            firstPage.meta = { ...firstPage.meta, total: firstPage.meta.total + 1 };
-            break;
-          case 'update':
-            firstPage.data = firstPage.data.map((item: T) =>
-              getId(item) === getId(newItem) ? newItem : item
-            );
-            break;
-          case 'remove':
-            firstPage.data = firstPage.data.filter((item: T) => getId(item) !== getId(newItem));
-            firstPage.meta = { ...firstPage.meta, total: firstPage.meta.total - 1 };
-            break;
-        }
-        
-        return { ...old, pages: newPages };
-      } else if (old.data) {
-        // Handle regular list queries
-        switch (operation) {
-          case 'add':
-            return {
-              ...old,
-              data: [newItem, ...old.data],
-              meta: { ...old.meta, total: old.meta.total + 1 },
-            };
-          case 'update':
-            return {
-              ...old,
-              data: old.data.map((item: T) =>
+        if (old.pages) {
+          // Handle infinite queries
+          const newPages = [...old.pages];
+          const firstPage = newPages[0];
+
+          switch (operation) {
+            case 'add':
+              firstPage.data = [newItem, ...firstPage.data];
+              firstPage.meta = {
+                ...firstPage.meta,
+                total: firstPage.meta.total + 1,
+              };
+              break;
+            case 'update':
+              firstPage.data = firstPage.data.map((item: T) =>
                 getId(item) === getId(newItem) ? newItem : item
-              ),
-            };
-          case 'remove':
-            return {
-              ...old,
-              data: old.data.filter((item: T) => getId(item) !== getId(newItem)),
-              meta: { ...old.meta, total: old.meta.total - 1 },
-            };
+              );
+              break;
+            case 'remove':
+              firstPage.data = firstPage.data.filter(
+                (item: T) => getId(item) !== getId(newItem)
+              );
+              firstPage.meta = {
+                ...firstPage.meta,
+                total: firstPage.meta.total - 1,
+              };
+              break;
+          }
+
+          return { ...old, pages: newPages };
+        } else if (old.data) {
+          // Handle regular list queries
+          switch (operation) {
+            case 'add':
+              return {
+                ...old,
+                data: [newItem, ...old.data],
+                meta: { ...old.meta, total: (old.meta?.total || 0) + 1 },
+              };
+            case 'update':
+              return {
+                ...old,
+                data: old.data.map((item: T) =>
+                  getId(item) === getId(newItem) ? newItem : item
+                ),
+              };
+            case 'remove':
+              return {
+                ...old,
+                data: old.data.filter(
+                  (item: T) => getId(item) !== getId(newItem)
+                ),
+                meta: { ...old.meta, total: (old.meta?.total || 0) - 1 },
+              };
+          }
         }
+
+        return old;
       }
-      
-      return old;
-    });
+    );
   }
 
   /**
@@ -222,7 +256,10 @@ export class CacheManager {
     if (permissions.includes('manage_members')) {
       // Pre-load recent members for managers
       this.queryClient.prefetchQuery({
-        queryKey: queryKeys.members.list({ limit: 10, sort: 'updated_at:desc' }),
+        queryKey: queryKeys.members.list({
+          limit: 10,
+          sort: 'updated_at:desc',
+        }),
         staleTime: STALE_TIMES.DYNAMIC,
       });
     }
@@ -242,7 +279,7 @@ export class CacheManager {
   performCacheCleanup() {
     // Remove old query data (older than 1 hour for most queries)
     this.queryClient.clear();
-    
+
     // Alternatively, selective cleanup:
     // this.queryClient.removeQueries({
     //   predicate: (query) => {
@@ -256,19 +293,22 @@ export class CacheManager {
    */
   setupBackgroundRefresh() {
     // Refresh critical data every 5 minutes when app is active
-    setInterval(() => {
-      if (document.visibilityState === 'visible') {
-        this.queryClient.invalidateQueries({
-          queryKey: queryKeys.analytics.dashboard({}),
-          refetchType: 'active',
-        });
-        
-        this.queryClient.invalidateQueries({
-          queryKey: queryKeys.events.upcoming({}),
-          refetchType: 'active',
-        });
-      }
-    }, 5 * 60 * 1000); // 5 minutes
+    setInterval(
+      () => {
+        if (document.visibilityState === 'visible') {
+          this.queryClient.invalidateQueries({
+            queryKey: queryKeys.analytics.dashboard({}),
+            refetchType: 'active',
+          });
+
+          this.queryClient.invalidateQueries({
+            queryKey: queryKeys.events.upcoming({}),
+            refetchType: 'active',
+          });
+        }
+      },
+      5 * 60 * 1000
+    ); // 5 minutes
   }
 }
 
@@ -290,27 +330,38 @@ export const createCachePersister = () => {
  * Query error retry strategy
  */
 export const retryConfig = {
-  retry: (failureCount: number, error: any) => {
+  retry: (
+    failureCount: number,
+    error: Error & { response?: { status: number } }
+  ) => {
     // Don't retry 4xx errors except 408 (timeout)
-    if (error.response?.status >= 400 && error.response?.status < 500 && error.response?.status !== 408) {
+    if (
+      error.response?.status &&
+      error.response.status >= 400 &&
+      error.response.status < 500 &&
+      error.response.status !== 408
+    ) {
       return false;
     }
-    
+
     // Don't retry more than 3 times
     if (failureCount >= 3) {
       return false;
     }
-    
+
     return true;
   },
-  
-  retryDelay: (attemptIndex: number) => Math.min(1000 * 2 ** attemptIndex, 30000),
+
+  retryDelay: (attemptIndex: number) =>
+    Math.min(1000 * 2 ** attemptIndex, 30000),
 };
 
 /**
  * Default query options for different types of data
  */
-export const getDefaultQueryOptions = (dataType: 'static' | 'dynamic' | 'realtime') => {
+export const getDefaultQueryOptions = (
+  dataType: 'static' | 'dynamic' | 'realtime'
+) => {
   const baseOptions = {
     retry: retryConfig.retry,
     retryDelay: retryConfig.retryDelay,
@@ -325,7 +376,7 @@ export const getDefaultQueryOptions = (dataType: 'static' | 'dynamic' | 'realtim
         cacheTime: CACHE_TIMES.VERY_LONG,
         refetchOnWindowFocus: false,
       };
-    
+
     case 'dynamic':
       return {
         ...baseOptions,
@@ -333,7 +384,7 @@ export const getDefaultQueryOptions = (dataType: 'static' | 'dynamic' | 'realtim
         cacheTime: CACHE_TIMES.MEDIUM,
         refetchOnWindowFocus: true,
       };
-    
+
     case 'realtime':
       return {
         ...baseOptions,
@@ -342,7 +393,7 @@ export const getDefaultQueryOptions = (dataType: 'static' | 'dynamic' | 'realtim
         refetchOnWindowFocus: true,
         refetchInterval: 30 * 1000, // 30 seconds
       };
-    
+
     default:
       return baseOptions;
   }

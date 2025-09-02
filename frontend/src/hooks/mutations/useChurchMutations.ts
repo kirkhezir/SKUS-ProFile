@@ -8,30 +8,35 @@ import type { CreateChurchData, UpdateChurchData, Church } from '@/types/api';
  */
 export function useCreateChurchMutation() {
   const queryClient = useQueryClient();
-  
+
   return useMutation({
     mutationFn: (data: CreateChurchData) => churchService.createChurch(data),
-    onSuccess: (newChurch) => {
+    onSuccess: newChurch => {
       // Invalidate church lists and analytics
       invalidateQueries(queryClient, [
         queryKeys.churches.all(),
         queryKeys.analytics.all(),
       ]);
-      
+
       // Optimistically add to church list cache
-      queryClient.setQueryData(queryKeys.churches.list({}), (old: any) => {
-        if (old?.data) {
-          return {
-            ...old,
-            data: [newChurch, ...old.data],
-            meta: {
-              ...old.meta,
-              total: old.meta.total + 1,
-            },
-          };
+      queryClient.setQueryData(
+        queryKeys.churches.list({}),
+        (old: { data?: Church[]; meta?: { total: number } } | undefined) => {
+          if (old?.data) {
+            return {
+              ...old,
+              data: [newChurch, ...old.data],
+              meta: old.meta
+                ? {
+                    ...old.meta,
+                    total: old.meta.total + 1,
+                  }
+                : undefined,
+            };
+          }
+          return old;
         }
-        return old;
-      });
+      );
     },
   });
 }
@@ -41,31 +46,43 @@ export function useCreateChurchMutation() {
  */
 export function useUpdateChurchMutation() {
   const queryClient = useQueryClient();
-  
+
   return useMutation({
-    mutationFn: ({ id, data }: { id: number; data: UpdateChurchData }) => 
+    mutationFn: ({ id, data }: { id: number; data: UpdateChurchData }) =>
       churchService.updateChurch(id, data),
-    onSuccess: (updatedChurch) => {
+    onSuccess: updatedChurch => {
       // Update the specific church in cache
-      queryClient.setQueryData(queryKeys.churches.detail(updatedChurch.id), updatedChurch);
-      
+      queryClient.setQueryData(
+        queryKeys.churches.detail(updatedChurch.id),
+        updatedChurch
+      );
+
       // Update church in list cache
-      queryClient.setQueryData(queryKeys.churches.list({}), (old: any) => {
-        if (old?.data) {
-          return {
-            ...old,
-            data: old.data.map((church: Church) =>
-              church.id === updatedChurch.id ? updatedChurch : church
-            ),
-          };
+      queryClient.setQueryData(
+        queryKeys.churches.list({}),
+        (
+          old:
+            | {
+                pages?: Array<{ data: Church[]; meta: { total: number } }>;
+                data?: Church[];
+                meta?: { total: number };
+              }
+            | undefined
+        ) => {
+          if (old?.data) {
+            return {
+              ...old,
+              data: old.data.map((church: Church) =>
+                church.id === updatedChurch.id ? updatedChurch : church
+              ),
+            };
+          }
+          return old;
         }
-        return old;
-      });
-      
+      );
+
       // Invalidate analytics that might be affected
-      invalidateQueries(queryClient, [
-        queryKeys.analytics.all(),
-      ]);
+      invalidateQueries(queryClient, [queryKeys.analytics.all()]);
     },
   });
 }
@@ -75,29 +92,46 @@ export function useUpdateChurchMutation() {
  */
 export function useDeleteChurchMutation() {
   const queryClient = useQueryClient();
-  
+
   return useMutation({
     mutationFn: (id: number) => churchService.deleteChurch(id),
     onSuccess: (_, deletedId) => {
       // Remove from cache
-      queryClient.removeQueries({ queryKey: queryKeys.churches.detail(deletedId) });
-      queryClient.removeQueries({ queryKey: queryKeys.churches.stats(deletedId) });
-      
-      // Remove from list cache
-      queryClient.setQueryData(queryKeys.churches.list({}), (old: any) => {
-        if (old?.data) {
-          return {
-            ...old,
-            data: old.data.filter((church: Church) => church.id !== deletedId),
-            meta: {
-              ...old.meta,
-              total: old.meta.total - 1,
-            },
-          };
-        }
-        return old;
+      queryClient.removeQueries({
+        queryKey: queryKeys.churches.detail(deletedId),
       });
-      
+      queryClient.removeQueries({
+        queryKey: queryKeys.churches.stats(deletedId),
+      });
+
+      // Remove from list cache
+      queryClient.setQueryData(
+        queryKeys.churches.list({}),
+        (
+          old:
+            | {
+                pages?: Array<{ data: Church[]; meta: { total: number } }>;
+                data?: Church[];
+                meta?: { total: number };
+              }
+            | undefined
+        ) => {
+          if (old?.data) {
+            return {
+              ...old,
+              data: old.data.filter(
+                (church: Church) => church.id !== deletedId
+              ),
+              meta: {
+                ...old.meta,
+                total: (old.meta?.total || 0) - 1,
+              },
+            };
+          }
+          return old;
+        }
+      );
+
       // Invalidate related queries
       invalidateQueries(queryClient, [
         queryKeys.members.all(), // Members might be affected
@@ -113,26 +147,40 @@ export function useDeleteChurchMutation() {
  */
 export function useActivateChurchMutation() {
   const queryClient = useQueryClient();
-  
+
   return useMutation({
     mutationFn: (id: number) => churchService.activateChurch(id),
-    onSuccess: (updatedChurch) => {
+    onSuccess: updatedChurch => {
       // Update the specific church in cache
-      queryClient.setQueryData(queryKeys.churches.detail(updatedChurch.id), updatedChurch);
-      
+      queryClient.setQueryData(
+        queryKeys.churches.detail(updatedChurch.id),
+        updatedChurch
+      );
+
       // Update church status in list cache
-      queryClient.setQueryData(queryKeys.churches.list({}), (old: any) => {
-        if (old?.data) {
-          return {
-            ...old,
-            data: old.data.map((church: Church) =>
-              church.id === updatedChurch.id ? updatedChurch : church
-            ),
-          };
+      queryClient.setQueryData(
+        queryKeys.churches.list({}),
+        (
+          old:
+            | {
+                pages?: Array<{ data: Church[]; meta: { total: number } }>;
+                data?: Church[];
+                meta?: { total: number };
+              }
+            | undefined
+        ) => {
+          if (old?.data) {
+            return {
+              ...old,
+              data: old.data.map((church: Church) =>
+                church.id === updatedChurch.id ? updatedChurch : church
+              ),
+            };
+          }
+          return old;
         }
-        return old;
-      });
-      
+      );
+
       // Invalidate analytics
       invalidateQueries(queryClient, [queryKeys.analytics.all()]);
     },
@@ -144,26 +192,40 @@ export function useActivateChurchMutation() {
  */
 export function useDeactivateChurchMutation() {
   const queryClient = useQueryClient();
-  
+
   return useMutation({
     mutationFn: (id: number) => churchService.deactivateChurch(id),
-    onSuccess: (updatedChurch) => {
+    onSuccess: updatedChurch => {
       // Update the specific church in cache
-      queryClient.setQueryData(queryKeys.churches.detail(updatedChurch.id), updatedChurch);
-      
+      queryClient.setQueryData(
+        queryKeys.churches.detail(updatedChurch.id),
+        updatedChurch
+      );
+
       // Update church status in list cache
-      queryClient.setQueryData(queryKeys.churches.list({}), (old: any) => {
-        if (old?.data) {
-          return {
-            ...old,
-            data: old.data.map((church: Church) =>
-              church.id === updatedChurch.id ? updatedChurch : church
-            ),
-          };
+      queryClient.setQueryData(
+        queryKeys.churches.list({}),
+        (
+          old:
+            | {
+                pages?: Array<{ data: Church[]; meta: { total: number } }>;
+                data?: Church[];
+                meta?: { total: number };
+              }
+            | undefined
+        ) => {
+          if (old?.data) {
+            return {
+              ...old,
+              data: old.data.map((church: Church) =>
+                church.id === updatedChurch.id ? updatedChurch : church
+              ),
+            };
+          }
+          return old;
         }
-        return old;
-      });
-      
+      );
+
       // Invalidate analytics
       invalidateQueries(queryClient, [queryKeys.analytics.all()]);
     },

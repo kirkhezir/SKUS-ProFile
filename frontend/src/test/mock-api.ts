@@ -114,7 +114,7 @@ export const resetAllMocks = () => {
 
 // Helper to make a service method fail
 export const makeServiceFail = (
-  service: Record<string, any>,
+  service: Record<string, ReturnType<typeof vi.fn>>,
   method: string,
   error = new Error('Mock API Error')
 ) => {
@@ -123,7 +123,7 @@ export const makeServiceFail = (
 
 // Helper to make a service method return specific data
 export const makeServiceReturn = <T>(
-  service: Record<string, any>,
+  service: Record<string, ReturnType<typeof vi.fn>>,
   method: string,
   data: T
 ) => {

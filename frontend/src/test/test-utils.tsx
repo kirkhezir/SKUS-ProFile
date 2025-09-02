@@ -42,11 +42,9 @@ export { customRender as render };
 export const renderWithProviders = (
   ui: ReactElement,
   {
-    preloadedState = {},
     queryClient,
     ...renderOptions
   }: {
-    preloadedState?: Record<string, any>;
     queryClient?: QueryClient;
   } & Omit<RenderOptions, 'wrapper'> = {}
 ) => {
@@ -78,7 +76,7 @@ export const renderWithProviders = (
 
 // Utility to create a mock component for testing
 export const createMockComponent = (name: string) => {
-  const MockComponent = (props: any) => (
+  const MockComponent = (props: Record<string, unknown>) => (
     <div data-testid={`mock-${name.toLowerCase()}`} {...props}>
       {name} Mock
     </div>
