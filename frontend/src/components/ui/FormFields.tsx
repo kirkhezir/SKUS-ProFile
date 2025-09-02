@@ -69,7 +69,7 @@ export const FormField = <TFieldValues extends FieldValues = FieldValues>({
                   ? 'border-red-300 focus:ring-red-500 focus:border-red-500'
                   : 'border-gray-300 focus:ring-blue-500 focus:border-blue-500'
               )}
-              aria-invalid={!!fieldState.error}
+              aria-invalid={fieldState.error ? 'true' : 'false'}
               aria-describedby={
                 fieldState.error
                   ? `${String(name)}-error`
@@ -163,7 +163,7 @@ export const FormSelect = <TFieldValues extends FieldValues = FieldValues>({
                   ? 'border-red-300 focus:ring-red-500 focus:border-red-500'
                   : 'border-gray-300 focus:ring-blue-500 focus:border-blue-500'
               )}
-              aria-invalid={!!fieldState.error}
+              aria-invalid={fieldState.error ? 'true' : 'false'}
               aria-describedby={
                 fieldState.error
                   ? `${String(name)}-error`
@@ -285,7 +285,7 @@ export const FormTextarea = <TFieldValues extends FieldValues = FieldValues>({
                     ? 'border-red-300 focus:ring-red-500 focus:border-red-500'
                     : 'border-gray-300 focus:ring-blue-500 focus:border-blue-500'
                 )}
-                aria-invalid={!!fieldState.error}
+                aria-invalid={fieldState.error ? 'true' : 'false'}
                 aria-describedby={
                   fieldState.error
                     ? `${String(name)}-error`
