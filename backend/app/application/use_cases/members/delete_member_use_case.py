@@ -5,7 +5,7 @@ Handles member deletion (soft delete).
 
 from typing import Optional
 
-from ....domain.repositories.interfaces import IMemberRepository, IActivityRepository
+from ....domain.repositories.interfaces import IActivityRepository, IMemberRepository
 from ....domain.services.business_services import MembershipService
 from ...dtos.common_dtos import NotFoundError, ValidationError
 

@@ -3,9 +3,10 @@ Database session management for MemberHub application.
 Provides SessionLocal and database session management utilities.
 """
 
-from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker, Session
 from typing import Generator
+
+from sqlalchemy import create_engine
+from sqlalchemy.orm import Session, sessionmaker
 
 from app.config import settings
 

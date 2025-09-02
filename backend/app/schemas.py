@@ -1,6 +1,8 @@
-from pydantic import BaseModel
-from typing import Optional
 from datetime import datetime
+from typing import Optional
+
+from pydantic import BaseModel
+
 
 class MemberBase(BaseModel):
     first_name: str
@@ -11,11 +13,14 @@ class MemberBase(BaseModel):
     role: Optional[str]
     join_date: Optional[datetime]
 
+
 class MemberCreate(MemberBase):
     pass
 
+
 class MemberUpdate(MemberBase):
     pass
+
 
 class MemberOut(MemberBase):
     id: int

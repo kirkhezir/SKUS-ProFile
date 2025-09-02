@@ -3,6 +3,7 @@ Authentication service wrapper for backward compatibility.
 """
 
 from typing import Optional
+
 from app.domain.entities.user import User
 from app.infrastructure.database.repositories.sqlalchemy_user_repository import (
     SQLAlchemyUserRepository,

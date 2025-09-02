@@ -4,11 +4,11 @@ Repository interfaces package
 """
 
 from .interfaces import (
-    IUserRepository,
-    IMemberRepository,
+    IActivityRepository,
     IChurchRepository,
     IEventRepository,
-    IActivityRepository,
+    IMemberRepository,
+    IUserRepository,
 )
 
 __all__ = [

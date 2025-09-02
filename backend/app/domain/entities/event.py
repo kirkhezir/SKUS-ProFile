@@ -4,9 +4,9 @@ Represents church events and activities.
 """
 
 from dataclasses import dataclass
-from datetime import datetime, date, time
-from typing import Optional, List
+from datetime import date, datetime, time
 from enum import Enum
+from typing import List, Optional
 
 
 class EventType(Enum):

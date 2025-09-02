@@ -4,20 +4,20 @@ Manages the creation and lifecycle of application dependencies.
 """
 
 from typing import Generator, Optional
-from sqlalchemy.orm import Session
-from fastapi import Depends, HTTPException, status
-from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
-from jose import JWTError, jwt
 
+from fastapi import Depends, HTTPException, status
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+from jose import JWTError, jwt
+from sqlalchemy.orm import Session
+
+from app.application.services.auth_service import AuthService
 from app.config import get_settings
-from app.infrastructure.database.database import get_db as get_database_session
-from app.infrastructure.security.jwt_handler import JWTHandler
 from app.domain.entities.user import User
+from app.infrastructure.database.database import get_db as get_database_session
 from app.infrastructure.database.repositories.sqlalchemy_user_repository import (
     SQLAlchemyUserRepository,
 )
-from app.application.services.auth_service import AuthService
-
+from app.infrastructure.security.jwt_handler import JWTHandler
 
 # Security scheme for JWT tokens
 security = HTTPBearer()

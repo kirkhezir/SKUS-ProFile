@@ -4,7 +4,7 @@ API v1 router configuration
 
 from fastapi import APIRouter
 
-from app.presentation.api.v1 import auth, members, churches, events, analytics
+from app.presentation.api.v1 import analytics, auth, churches, events, members
 
 # Create main API router
 api_router = APIRouter(prefix="/api/v1")

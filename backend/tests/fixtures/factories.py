@@ -2,16 +2,17 @@
 Factory classes for creating test data using Factory Boy.
 """
 
+from datetime import date, datetime
+
 import factory
 import factory.fuzzy
-from datetime import datetime, date
 from faker import Faker
 
 from app.infrastructure.database.models import (
-    UserModel,
-    MemberModel,
     ChurchModel,
     EventModel,
+    MemberModel,
+    UserModel,
 )
 
 fake = Faker()

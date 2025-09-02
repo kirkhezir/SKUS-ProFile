@@ -3,11 +3,11 @@ Register use case implementation.
 Handles user registration and account creation.
 """
 
-from typing import Optional
 from datetime import datetime
+from typing import Optional
 
 from ....domain.entities.user import User, UserRole
-from ....domain.repositories.interfaces import IUserRepository, IChurchRepository
+from ....domain.repositories.interfaces import IChurchRepository, IUserRepository
 from ....domain.services.business_services import IAuthenticationService, IEmailService
 from ...dtos.auth_dtos import RegisterRequest, RegisterResponse
 

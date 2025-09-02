@@ -4,14 +4,14 @@ Domain services package
 """
 
 from .business_services import (
+    ActivityStats,
+    AnalyticsService,
+    EventService,
+    EventStats,
     IAuthenticationService,
     IEmailService,
     MembershipService,
-    EventService,
-    AnalyticsService,
     MembershipStats,
-    EventStats,
-    ActivityStats,
 )
 
 __all__ = [

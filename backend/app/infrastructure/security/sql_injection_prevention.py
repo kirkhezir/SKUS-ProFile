@@ -3,12 +3,13 @@ SQL injection prevention utilities and sanitization functions.
 Provides input validation and sanitization to prevent SQL injection attacks.
 """
 
-import re
 import html
+import logging
+import re
 from typing import Any, Dict, List, Optional, Union
+
 from sqlalchemy import text
 from sqlalchemy.orm import Session
-import logging
 
 logger = logging.getLogger(__name__)
 

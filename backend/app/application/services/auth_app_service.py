@@ -5,32 +5,32 @@ Coordinates authentication-related use cases and operations.
 
 from typing import Optional
 
-from ...domain.repositories.interfaces import IUserRepository, IChurchRepository
+from ...domain.repositories.interfaces import IChurchRepository, IUserRepository
 from ...domain.services.business_services import IAuthenticationService, IEmailService
-from ..use_cases.auth.login_use_case import LoginUseCase
-from ..use_cases.auth.register_use_case import RegisterUseCase
+from ..common import (
+    AuditLogger,
+    IErrorHandler,
+    ITransactionManager,
+    PerformanceMonitor,
+    audit_user_action,
+    error_handler,
+    transactional,
+)
 from ..dtos.auth_dtos import (
-    LoginRequest,
-    LoginResponse,
-    RegisterRequest,
-    RegisterResponse,
-    PasswordResetRequest,
-    PasswordResetResponse,
     ChangePasswordRequest,
     ChangePasswordResponse,
-    UserProfileResponse,
+    LoginRequest,
+    LoginResponse,
+    PasswordResetRequest,
+    PasswordResetResponse,
+    RegisterRequest,
+    RegisterResponse,
     UpdateProfileRequest,
     UpdateProfileResponse,
+    UserProfileResponse,
 )
-from ..common import (
-    ITransactionManager,
-    transactional,
-    IErrorHandler,
-    error_handler,
-    AuditLogger,
-    audit_user_action,
-    PerformanceMonitor,
-)
+from ..use_cases.auth.login_use_case import LoginUseCase
+from ..use_cases.auth.register_use_case import RegisterUseCase
 
 
 class AuthApplicationService:

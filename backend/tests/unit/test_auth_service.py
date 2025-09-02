@@ -2,12 +2,13 @@
 Unit tests for authentication service.
 """
 
-import pytest
 from datetime import datetime, timedelta
-from unittest.mock import Mock, AsyncMock
+from unittest.mock import AsyncMock, Mock
 
-from app.infrastructure.security.jwt_service import JWTAuthenticationService
+import pytest
+
 from app.application.dtos.auth_dtos import LoginRequest, LoginResponse
+from app.infrastructure.security.jwt_service import JWTAuthenticationService
 
 
 class TestJWTAuthenticationService:

@@ -8,8 +8,8 @@ from typing import Optional
 from ....domain.entities.member import Member
 from ....domain.repositories.interfaces import IMemberRepository
 from ....domain.services.business_services import MembershipService
-from ...dtos.member_dtos import MemberResponse
 from ...dtos.common_dtos import NotFoundError
+from ...dtos.member_dtos import MemberResponse
 
 
 class GetMemberUseCase:

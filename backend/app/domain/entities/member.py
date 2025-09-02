@@ -4,9 +4,9 @@ Represents a church member with personal information and membership details.
 """
 
 from dataclasses import dataclass
-from datetime import datetime, date
-from typing import Optional, List
+from datetime import date, datetime
 from enum import Enum
+from typing import List, Optional
 
 
 class MembershipStatus(Enum):

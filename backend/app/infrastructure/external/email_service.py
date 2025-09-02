@@ -6,13 +6,13 @@ Provides email sending capabilities for the application.
 import logging
 import smtplib
 from abc import ABC, abstractmethod
-from email.mime.text import MIMEText
-from email.mime.multipart import MIMEMultipart
-from typing import List, Optional, Dict, Any
 from datetime import datetime
+from email.mime.multipart import MIMEMultipart
+from email.mime.text import MIMEText
+from typing import Any, Dict, List, Optional
 
-from ...domain.services.business_services import IEmailService
 from ...config import get_settings
+from ...domain.services.business_services import IEmailService
 
 logger = logging.getLogger(__name__)
 

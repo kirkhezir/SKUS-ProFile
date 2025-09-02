@@ -5,43 +5,34 @@ This module provides cross-cutting concerns, transaction management,
 and service orchestration for the application layer.
 """
 
-from .cross_cutting_concerns import (
-    # Error classes
+from .cross_cutting_concerns import (  # Error classes; Error handling; Performance monitoring; Audit logging; Security
     ApplicationError,
-    ValidationError,
-    BusinessRuleViolationError,
-    UnauthorizedError,
-    NotFoundError,
-    # Error handling
-    IErrorHandler,
-    ErrorHandler,
-    error_handler,
-    # Performance monitoring
-    PerformanceMonitor,
-    # Audit logging
     AuditLogger,
-    audit_user_action,
-    # Security
+    BusinessRuleViolationError,
+    ErrorHandler,
+    IErrorHandler,
+    NotFoundError,
+    PerformanceMonitor,
     SecurityContext,
+    UnauthorizedError,
+    ValidationError,
+    audit_user_action,
+    error_handler,
     require_permission,
 )
-
+from .service_orchestration import (  # Workflow components; Service orchestration
+    IWorkflowEngine,
+    ServiceOrchestrator,
+    WorkflowContext,
+    WorkflowEngine,
+    WorkflowStep,
+    WorkflowStepStatus,
+)
 from .transaction_manager import (
     ITransactionManager,
     TransactionManager,
-    transactional,
     UnitOfWork,
-)
-
-from .service_orchestration import (
-    # Workflow components
-    WorkflowStepStatus,
-    WorkflowStep,
-    WorkflowContext,
-    IWorkflowEngine,
-    WorkflowEngine,
-    # Service orchestration
-    ServiceOrchestrator,
+    transactional,
 )
 
 __all__ = [

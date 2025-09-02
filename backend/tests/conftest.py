@@ -2,20 +2,20 @@
 Test configuration and fixtures for MemberHub tests.
 """
 
-import pytest
 import asyncio
-from typing import Generator, AsyncGenerator
+from typing import AsyncGenerator, Generator
+
+import pytest
+from fastapi.testclient import TestClient
+from httpx import AsyncClient
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
-from httpx import AsyncClient
-from fastapi.testclient import TestClient
 
-from app.main import app
-from app.infrastructure.database.models import Base
 from app.infrastructure.database.database import get_db
+from app.infrastructure.database.models import Base
 from app.infrastructure.security.jwt_service import JWTAuthenticationService
-
+from app.main import app
 
 # Test database URL (in-memory SQLite for better cleanup)
 TEST_DATABASE_URL = "sqlite:///:memory:"
@@ -77,12 +77,12 @@ def client(db_session):
     app.dependency_overrides[get_db] = override_get_db
 
     # Also need to override the user repository and auth service to use the same session
+    from app.application.services.auth_service import AuthService
+    from app.dependencies import get_auth_service, get_user_repository
     from app.infrastructure.database.repositories.sqlalchemy_user_repository import (
         SQLAlchemyUserRepository,
     )
-    from app.application.services.auth_service import AuthService
     from app.infrastructure.security.jwt_handler import JWTHandler
-    from app.dependencies import get_user_repository, get_auth_service
 
     def override_get_user_repository():
         return SQLAlchemyUserRepository(db_session)

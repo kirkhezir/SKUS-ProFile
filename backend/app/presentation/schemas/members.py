@@ -2,10 +2,11 @@
 Member management Pydantic schemas for API requests and responses
 """
 
-from typing import Optional, List, Any
-from datetime import datetime, date
-from pydantic import BaseModel, EmailStr, Field, validator
+from datetime import date, datetime
 from enum import Enum
+from typing import Any, List, Optional
+
+from pydantic import BaseModel, EmailStr, Field, validator
 
 
 class MemberStatus(str, Enum):

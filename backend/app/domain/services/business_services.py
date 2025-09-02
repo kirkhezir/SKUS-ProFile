@@ -4,21 +4,21 @@ Contains business logic that doesn't belong to any single entity.
 """
 
 from abc import ABC, abstractmethod
-from typing import List, Optional, Dict, Any
-from datetime import datetime, date
 from dataclasses import dataclass
+from datetime import date, datetime
+from typing import Any, Dict, List, Optional
 
-from ..entities.church import Church
-from ..entities.user import User, UserRole
-from ..entities.member import Member, MembershipStatus
-from ..entities.event import Event, EventStatus
 from ..entities.activity import Activity, ActivityType
+from ..entities.church import Church
+from ..entities.event import Event, EventStatus
+from ..entities.member import Member, MembershipStatus
+from ..entities.user import User, UserRole
 from ..repositories.interfaces import (
-    IChurchRepository,
-    IUserRepository,
-    IMemberRepository,
-    IEventRepository,
     IActivityRepository,
+    IChurchRepository,
+    IEventRepository,
+    IMemberRepository,
+    IUserRepository,
 )
 
 

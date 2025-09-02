@@ -5,13 +5,14 @@ Provides JWT token creation, validation, and management.
 
 import logging
 from datetime import datetime, timedelta
-from typing import Optional, Dict, Any, List
+from typing import Any, Dict, List, Optional
+
 from jose import JWTError, jwt
 from passlib.context import CryptContext
 
-from ...domain.services.business_services import IAuthenticationService
-from ...domain.entities.user import User
 from ...config import get_settings
+from ...domain.entities.user import User
+from ...domain.services.business_services import IAuthenticationService
 
 logger = logging.getLogger(__name__)
 

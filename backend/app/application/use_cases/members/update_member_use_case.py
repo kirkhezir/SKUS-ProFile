@@ -6,10 +6,10 @@ Handles member information updates.
 from typing import Optional
 
 from ....domain.entities.member import Member
-from ....domain.repositories.interfaces import IMemberRepository, IActivityRepository
+from ....domain.repositories.interfaces import IActivityRepository, IMemberRepository
 from ....domain.services.business_services import MembershipService
-from ...dtos.member_dtos import UpdateMemberRequest, MemberResponse
 from ...dtos.common_dtos import NotFoundError, ValidationError
+from ...dtos.member_dtos import MemberResponse, UpdateMemberRequest
 
 
 class UpdateMemberUseCase:

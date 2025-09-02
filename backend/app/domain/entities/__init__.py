@@ -3,11 +3,11 @@
 Domain entities package
 """
 
-from .user import User, UserRole
-from .member import Member, MembershipStatus, Gender, MaritalStatus
+from .activity import Activity, ActivityType
 from .church import Church
 from .event import Event, EventStatus, EventType
-from .activity import Activity, ActivityType
+from .member import Gender, MaritalStatus, Member, MembershipStatus
+from .user import User, UserRole
 
 __all__ = [
     "User",

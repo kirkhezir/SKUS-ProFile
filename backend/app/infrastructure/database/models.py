@@ -3,25 +3,28 @@ SQLAlchemy models for the MemberHub application.
 Maps domain entities to database tables.
 """
 
+import enum
 from datetime import datetime
-from typing import Optional, List
+from typing import List, Optional
+
 from sqlalchemy import (
-    Column,
-    Integer,
-    String,
-    Text,
-    DateTime,
-    Boolean,
-    ForeignKey,
-    Table,
-    Enum as SQLEnum,
     JSON,
+    Boolean,
+    Column,
+    DateTime,
+)
+from sqlalchemy import Enum as SQLEnum
+from sqlalchemy import (
+    ForeignKey,
+    Integer,
     Numeric,
+    String,
+    Table,
+    Text,
 )
 from sqlalchemy.ext.declarative import declarative_base
-from sqlalchemy.orm import relationship, backref
+from sqlalchemy.orm import backref, relationship
 from sqlalchemy.sql import func
-import enum
 
 Base = declarative_base()
 

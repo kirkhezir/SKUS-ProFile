@@ -3,35 +3,37 @@ SQLAlchemy repository implementations.
 Provides concrete implementations of domain repository interfaces.
 """
 
-from typing import List, Optional, Dict, Any
 from datetime import datetime
-from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select, update, delete, and_, or_, func, desc, asc
-from sqlalchemy.orm import selectinload, joinedload
+from typing import Any, Dict, List, Optional
 
-from app.domain.entities.user import User
-from app.domain.entities.member import Member, MembershipStatus
+from sqlalchemy import and_, asc, delete, desc, func, or_, select, update
+from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import joinedload, selectinload
+
+from app.domain.entities.activity import Activity
 from app.domain.entities.church import Church
 from app.domain.entities.event import Event, EventStatus
-from app.domain.entities.activity import Activity
+from app.domain.entities.member import Member, MembershipStatus
+from app.domain.entities.user import User
 from app.domain.repositories.interfaces import (
-    IUserRepository,
-    IMemberRepository,
+    IActivityRepository,
     IChurchRepository,
     IEventRepository,
-    IActivityRepository,
+    IMemberRepository,
+    IUserRepository,
 )
+
+from ..connection import get_database_session
 from ..models import (
-    UserModel,
-    MemberModel,
+    ActivityModel,
     ChurchModel,
     EventModel,
-    ActivityModel,
+    MemberModel,
     RoleModel,
-    user_roles,
+    UserModel,
     event_attendance,
+    user_roles,
 )
-from ..connection import get_database_session
 
 
 class BaseRepository:

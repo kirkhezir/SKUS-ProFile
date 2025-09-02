@@ -3,37 +3,38 @@ Member Management API endpoints
 """
 
 from typing import List, Optional
+
 from fastapi import (
     APIRouter,
     Depends,
-    HTTPException,
-    status,
-    Query,
-    UploadFile,
     File,
+    HTTPException,
+    Query,
     Request,
+    UploadFile,
+    status,
 )
 from sqlalchemy.orm import Session
 
-from app.presentation.schemas.members import (
-    MemberCreateRequest,
-    MemberUpdateRequest,
-    MemberResponse,
-    MemberListResponse,
-    MemberSearchRequest,
-    MemberStatsResponse,
-    MemberBulkOperationRequest,
-    MemberBulkOperationResponse,
-)
-from app.presentation.schemas.auth import UserResponse
 from app.dependencies import get_db
-from app.presentation.api.v1.auth import get_current_user_dependency
 from app.infrastructure.middleware.rate_limiting import (
     api_rate_limit,
-    upload_rate_limit,
     get_rate_limiter,
+    upload_rate_limit,
 )
 from app.infrastructure.security.sql_injection_prevention import SQLInjectionPrevention
+from app.presentation.api.v1.auth import get_current_user_dependency
+from app.presentation.schemas.auth import UserResponse
+from app.presentation.schemas.members import (
+    MemberBulkOperationRequest,
+    MemberBulkOperationResponse,
+    MemberCreateRequest,
+    MemberListResponse,
+    MemberResponse,
+    MemberSearchRequest,
+    MemberStatsResponse,
+    MemberUpdateRequest,
+)
 
 router = APIRouter(prefix="/members", tags=["Member Management"])
 limiter = get_rate_limiter()

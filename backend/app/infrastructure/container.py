@@ -2,24 +2,25 @@
 Dependency injection configuration for the infrastructure layer
 """
 
-from functools import lru_cache
-from typing import Dict, Any
 import os
+from functools import lru_cache
+from typing import Any, Dict
+
 from app.config import get_settings
 from app.infrastructure.database.connection import DatabaseConnection
-from app.infrastructure.external.email_service import SMTPEmailService, MockEmailService
+from app.infrastructure.database.repositories import (
+    SQLAlchemyActivityRepository,
+    SQLAlchemyChurchRepository,
+    SQLAlchemyEventRepository,
+    SQLAlchemyMemberRepository,
+    SQLAlchemyUserRepository,
+)
+from app.infrastructure.external.email_service import MockEmailService, SMTPEmailService
 from app.infrastructure.external.file_storage_service import (
     LocalFileStorageService,
     MockFileStorageService,
 )
 from app.infrastructure.security.jwt_service import JWTService
-from app.infrastructure.database.repositories import (
-    SQLAlchemyUserRepository,
-    SQLAlchemyMemberRepository,
-    SQLAlchemyChurchRepository,
-    SQLAlchemyEventRepository,
-    SQLAlchemyActivityRepository,
-)
 
 
 class ServiceContainer:

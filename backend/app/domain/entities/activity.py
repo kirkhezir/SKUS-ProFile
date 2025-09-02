@@ -5,8 +5,8 @@ Represents member activities and event participation tracking.
 
 from dataclasses import dataclass
 from datetime import datetime
-from typing import Optional
 from enum import Enum
+from typing import Optional
 
 
 class ActivityType(Enum):

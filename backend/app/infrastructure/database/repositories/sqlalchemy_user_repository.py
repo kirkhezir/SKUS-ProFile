@@ -3,9 +3,10 @@ SQLAlchemy User Repository implementation.
 Provides user data access operations.
 """
 
-from typing import Optional, List
-from sqlalchemy.orm import Session
+from typing import List, Optional
+
 from sqlalchemy import and_
+from sqlalchemy.orm import Session
 
 from app.domain.entities.user import User
 from app.domain.repositories.interfaces import IUserRepository

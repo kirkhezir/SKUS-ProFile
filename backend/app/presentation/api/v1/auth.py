@@ -4,26 +4,27 @@ Authentication API endpoints
 
 from datetime import datetime, timedelta
 from typing import Optional
-from fastapi import APIRouter, Depends, HTTPException, status, Request
-from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
+
+from fastapi import APIRouter, Depends, HTTPException, Request, status
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.orm import Session
 
+from app.application.services.auth_service import AuthService
+from app.config import get_settings
+from app.dependencies import get_auth_service, get_db
+from app.infrastructure.middleware.rate_limiting import (
+    api_rate_limit,
+    auth_rate_limit,
+    get_rate_limiter,
+)
+from app.infrastructure.security.jwt_service import JWTAuthenticationService
+from app.infrastructure.security.sql_injection_prevention import SQLInjectionPrevention
 from app.presentation.schemas.auth import (
     LoginRequest,
     LoginResponse,
-    UserResponse,
     TokenResponse,
+    UserResponse,
 )
-from app.application.services.auth_service import AuthService
-from app.dependencies import get_db, get_auth_service
-from app.infrastructure.security.jwt_service import JWTAuthenticationService
-from app.infrastructure.middleware.rate_limiting import (
-    auth_rate_limit,
-    api_rate_limit,
-    get_rate_limiter,
-)
-from app.infrastructure.security.sql_injection_prevention import SQLInjectionPrevention
-from app.config import get_settings
 
 router = APIRouter(prefix="/auth", tags=["Authentication"])
 security = HTTPBearer()

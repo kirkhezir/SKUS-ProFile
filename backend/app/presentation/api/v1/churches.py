@@ -3,18 +3,19 @@ Church Management API endpoints
 """
 
 from typing import List, Optional
-from fastapi import APIRouter, Depends, HTTPException, status, Query
+
+from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.orm import Session
 
-from app.presentation.schemas.common import (
-    ChurchCreateRequest,
-    ChurchUpdateRequest,
-    ChurchResponse,
-    ChurchListResponse,
-)
-from app.presentation.schemas.auth import UserResponse
 from app.dependencies import get_db
 from app.presentation.api.v1.auth import get_current_user_dependency
+from app.presentation.schemas.auth import UserResponse
+from app.presentation.schemas.common import (
+    ChurchCreateRequest,
+    ChurchListResponse,
+    ChurchResponse,
+    ChurchUpdateRequest,
+)
 
 router = APIRouter(prefix="/churches", tags=["Church Management"])
 

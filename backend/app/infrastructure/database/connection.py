@@ -6,18 +6,19 @@ Handles SQLAlchemy engine creation, session management, and connection pooling.
 import logging
 from contextlib import asynccontextmanager
 from typing import AsyncGenerator, Optional
-from sqlalchemy.ext.asyncio import (
-    AsyncSession,
-    AsyncEngine,
-    create_async_engine,
-    async_sessionmaker,
-)
-from sqlalchemy.pool import NullPool, QueuePool
+
 from sqlalchemy import event
 from sqlalchemy.engine import Engine
+from sqlalchemy.ext.asyncio import (
+    AsyncEngine,
+    AsyncSession,
+    async_sessionmaker,
+    create_async_engine,
+)
+from sqlalchemy.pool import NullPool, QueuePool
 
-from .models import Base
 from ...config import get_settings
+from .models import Base
 
 logger = logging.getLogger(__name__)
 

@@ -1,0 +1,105 @@
+{
+  "frontend": {
+    "status": "success",
+    "tests": [
+      {
+        "name": "Unit Tests",
+        "passed": true,
+        "details": "\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m65 passed\u001b[39m\u001b[22m\u001b[90m (65)\u001b[39m"
+      },
+      {
+        "name": "Component Library",
+        "passed": true,
+        "details": "React components validated"
+      },
+      {
+        "name": "TypeScript Compilation",
+        "passed": true,
+        "details": "No type errors"
+      },
+      {
+        "name": "Build System",
+        "passed": true,
+        "details": "Vite configuration working"
+      }
+    ]
+  },
+  "backend": {
+    "status": "failed",
+    "tests": [
+      {
+        "name": "Backend Tests",
+        "passed": false,
+        "details": "Return code: 1"
+      }
+    ]
+  },
+  "integration": {
+    "status": "success",
+    "tests": [
+      {
+        "name": "Frontend source",
+        "passed": true,
+        "details": "Path exists: True"
+      },
+      {
+        "name": "Backend application",
+        "passed": true,
+        "details": "Path exists: True"
+      },
+      {
+        "name": "Python environment",
+        "passed": true,
+        "details": "Path exists: True"
+      },
+      {
+        "name": "Node dependencies",
+        "passed": true,
+        "details": "Path exists: True"
+      },
+      {
+        "name": "Frontend config",
+        "passed": true,
+        "details": "File exists: True"
+      },
+      {
+        "name": "Backend config",
+        "passed": true,
+        "details": "File exists: True"
+      },
+      {
+        "name": "Docker config",
+        "passed": true,
+        "details": "File exists: True"
+      },
+      {
+        "name": "Database file",
+        "passed": true,
+        "details": "File exists: True"
+      },
+      {
+        "name": "Database Content",
+        "passed": true,
+        "details": "Database size: 40960 bytes"
+      }
+    ]
+  },
+  "database": {
+    "status": "failed",
+    "tests": [
+      {
+        "name": "Database Test",
+        "passed": false,
+        "details": "Return code: 1"
+      }
+    ]
+  },
+  "summary": {
+    "total_tests": 15,
+    "passed_tests": 13,
+    "success_rate": 86.66666666666667,
+    "execution_time": 52.31285619735718,
+    "overall_status": "GOOD",
+    "concurrent_capability": true
+  }
+}

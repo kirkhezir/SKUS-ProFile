@@ -5,8 +5,8 @@ Represents a system user with authentication and authorization.
 
 from dataclasses import dataclass
 from datetime import datetime
-from typing import Optional, List
 from enum import Enum
+from typing import List, Optional
 
 
 class UserRole(Enum):

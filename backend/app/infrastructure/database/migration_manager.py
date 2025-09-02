@@ -4,12 +4,14 @@ Database migration manager using Alembic
 
 import os
 from pathlib import Path
-from typing import Optional, List
+from typing import List, Optional
+
 from alembic import command
 from alembic.config import Config
-from alembic.script import ScriptDirectory
 from alembic.runtime.migration import MigrationContext
+from alembic.script import ScriptDirectory
 from sqlalchemy import text
+
 from app.config import settings
 
 

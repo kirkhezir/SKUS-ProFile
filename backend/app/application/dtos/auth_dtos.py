@@ -3,8 +3,8 @@ Authentication DTOs for user authentication and authorization.
 """
 
 from dataclasses import dataclass
-from typing import Optional, List
 from datetime import datetime
+from typing import List, Optional
 
 from .common_dtos import ValidationError
 

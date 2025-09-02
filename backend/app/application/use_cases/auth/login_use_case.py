@@ -3,8 +3,8 @@ Login use case implementation.
 Handles user authentication and token generation.
 """
 
-from typing import Optional
 from datetime import datetime
+from typing import Optional
 
 from ....domain.entities.user import User
 from ....domain.repositories.interfaces import IUserRepository

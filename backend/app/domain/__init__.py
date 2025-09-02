@@ -3,32 +3,33 @@
 Domain layer exports
 """
 
-# Entities
-from .entities.user import User, UserRole
-from .entities.member import Member, MembershipStatus, Gender, MaritalStatus
+from .entities.activity import Activity, ActivityType
 from .entities.church import Church
 from .entities.event import Event, EventStatus, EventType
-from .entities.activity import Activity, ActivityType
+from .entities.member import Gender, MaritalStatus, Member, MembershipStatus
+
+# Entities
+from .entities.user import User, UserRole
 
 # Repository interfaces
 from .repositories.interfaces import (
-    IUserRepository,
-    IMemberRepository,
+    IActivityRepository,
     IChurchRepository,
     IEventRepository,
-    IActivityRepository,
+    IMemberRepository,
+    IUserRepository,
 )
 
 # Business services
 from .services.business_services import (
+    ActivityStats,
+    AnalyticsService,
+    EventService,
+    EventStats,
     IAuthenticationService,
     IEmailService,
     MembershipService,
-    EventService,
-    AnalyticsService,
     MembershipStats,
-    EventStats,
-    ActivityStats,
 )
 
 __all__ = [
