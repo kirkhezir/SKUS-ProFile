@@ -10,6 +10,9 @@ export default defineConfig({
     strictPort: false, // Allow fallback to other ports if busy
     open: false, // Don't auto-open browser
     cors: true,
+    hmr: {
+      overlay: false, // Disable error overlay that might cause issues
+    },
     proxy: {
       // Proxy API calls to backend server
       '/api': {
