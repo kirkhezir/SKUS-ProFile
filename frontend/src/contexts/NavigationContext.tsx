@@ -31,6 +31,7 @@ export const NavigationProvider: React.FC<NavigationProviderProps> = ({
  * Hook to access navigation context
  * Throws error if used outside NavigationProvider
  */
+// eslint-disable-next-line react-refresh/only-export-components
 export const useNavigationContext = (): NavigationContextType => {
   const context = useContext(NavigationContext);
 

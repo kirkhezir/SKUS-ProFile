@@ -14,19 +14,17 @@ export const mockMember: Member = {
   church: {
     id: 1,
     name: 'First Baptist Church',
-    address: '456 Church St',
-    phone: '+1-555-0456',
-    email: 'info@firstbaptist.org',
-    website: 'https://firstbaptist.org',
-    created_at: '2023-01-01T00:00:00Z',
-    updated_at: '2023-01-01T00:00:00Z',
+    location: '456 Church St',
   },
   ministry: 'Youth Ministry',
   notes: 'Active member since 2020',
   join_date: '2020-01-15',
   emergency_contact_name: 'Jane Doe',
   emergency_contact_phone: '+1-555-0124',
-  image_url: null,
+  image_url: undefined,
+  age: 35,
+  engagement_score: 85,
+  last_activity_date: '2023-12-01',
   created_at: '2023-01-01T00:00:00Z',
   updated_at: '2023-01-01T00:00:00Z',
 };
@@ -61,24 +59,15 @@ export const mockMembers: Member[] = [
 export const mockChurch: Church = {
   id: 1,
   name: 'First Baptist Church',
-  address: '456 Church St, Anytown, USA',
-  phone: '+1-555-0456',
-  email: 'info@firstbaptist.org',
-  website: 'https://firstbaptist.org',
-  created_at: '2023-01-01T00:00:00Z',
-  updated_at: '2023-01-01T00:00:00Z',
+  location: '456 Church St, Anytown, USA',
 };
 
 export const mockChurches: Church[] = [
   mockChurch,
   {
-    ...mockChurch,
     id: 2,
     name: 'Grace Community Church',
-    address: '789 Grace Ave',
-    phone: '+1-555-0789',
-    email: 'info@gracecommunity.org',
-    website: 'https://gracecommunity.org',
+    location: '789 Grace Ave',
   },
 ];
 
@@ -89,11 +78,9 @@ export const mockUser: User = {
   email: 'admin@firstbaptist.org',
   first_name: 'Admin',
   last_name: 'User',
-  is_active: true,
-  church_id: 1,
+  role: 'CHURCH_ADMIN',
   church: mockChurch,
-  created_at: '2023-01-01T00:00:00Z',
-  updated_at: '2023-01-01T00:00:00Z',
+  last_login: '2023-12-01T00:00:00Z',
 };
 
 // Mock Analytics Data

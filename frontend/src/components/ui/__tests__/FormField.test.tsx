@@ -1,4 +1,3 @@
-import React from 'react';
 import { describe, it, expect } from 'vitest';
 import { render, screen, userEvent, waitFor } from '../../../test/test-utils';
 import { useForm } from 'react-hook-form';
