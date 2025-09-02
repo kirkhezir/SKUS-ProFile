@@ -29,3 +29,40 @@ export type { TableProps, TableColumn } from './Table';
 
 export { DataTable } from './DataTable';
 export type { DataTableProps } from './DataTable';
+
+// Loading & Progress Components (Phase 2.6.1)
+export { Skeleton } from './Skeleton';
+export type { SkeletonProps } from './Skeleton';
+
+export {
+  CardSkeleton,
+  TableRowSkeleton,
+  StatsCardSkeleton,
+  UserProfileSkeleton,
+  ChartSkeleton,
+  ListItemSkeleton,
+  FormFieldSkeleton,
+  NavigationSkeleton,
+  PageHeaderSkeleton,
+} from './SkeletonComponents';
+
+export {
+  ProgressIndicator,
+  CircularProgress,
+  LoadingSpinner,
+} from './Progress';
+export type {
+  ProgressIndicatorProps,
+  CircularProgressProps,
+  SpinnerProps as LoadingSpinnerProps,
+} from './Progress';
+
+// Toast Notification System (Phase 2.6.1)
+export { ToastProvider, ToastItem } from './Toast';
+
+// Error Boundary Components (Phase 2.6.1)
+export {
+  ErrorBoundary,
+  SimpleErrorBoundary,
+  DefaultErrorFallback,
+} from './ErrorBoundary';
