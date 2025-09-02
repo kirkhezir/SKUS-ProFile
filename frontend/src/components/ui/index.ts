@@ -66,3 +66,35 @@ export {
   SimpleErrorBoundary,
   DefaultErrorFallback,
 } from './ErrorBoundary';
+
+// Form Components (Phase 2.6.2)
+export {
+  FormField,
+  FormSelect,
+  FormTextarea,
+  FormCheckbox,
+} from './FormFields';
+export type {
+  FormFieldProps,
+  FormSelectProps,
+  FormTextareaProps,
+  FormCheckboxProps,
+} from './FormFields';
+
+export { FormWrapper, QuickForm, MultiStepForm } from './FormComponents';
+export type {
+  FormWrapperProps,
+  QuickFormProps,
+  MultiStepFormProps,
+} from './FormComponents';
+
+export {
+  AutoSaveStatus,
+  DraftIndicator,
+  FormStatusBar,
+} from './AutoSaveStatus';
+export type {
+  AutoSaveStatusProps,
+  DraftIndicatorProps,
+  FormStatusBarProps,
+} from './AutoSaveStatus';
