@@ -237,7 +237,7 @@ function Stop-Services {
     Write-ColorOutput "✅ Services stopped" "Success"
 }
 
-function Run-IntegrationTests {
+function Invoke-IntegrationTests {
     Write-ColorOutput "🧪 Running Integration Tests..." "Header"
     
     $testsPassed = $true
@@ -247,7 +247,7 @@ function Run-IntegrationTests {
     Push-Location "backend"
     try {
         .\venv\Scripts\Activate.ps1
-        $backendResult = python integration_test.py
+        python integration_test.py
         if ($LASTEXITCODE -ne 0) {
             Write-ColorOutput "❌ Backend tests failed" "Error"
             $testsPassed = $false
@@ -268,7 +268,7 @@ function Run-IntegrationTests {
     Write-ColorOutput "Running frontend integration tests..." "Info"
     Push-Location "frontend"
     try {
-        $frontendResult = node integration_test.js
+        node integration_test.js
         if ($LASTEXITCODE -ne 0) {
             Write-ColorOutput "❌ Frontend tests failed" "Error"
             $testsPassed = $false
@@ -348,7 +348,7 @@ function Main {
             
             "test" {
                 Show-Status
-                $testResult = Run-IntegrationTests
+                $testResult = Invoke-IntegrationTests
                 if ($testResult) {
                     Write-ColorOutput "🎉 All integration tests passed!" "Success"
                     exit 0
@@ -372,7 +372,7 @@ function Main {
                         Show-Status
                         Start-Sleep -Seconds 5  # Give services time to fully initialize
                         
-                        $testResult = Run-IntegrationTests
+                        $testResult = Invoke-IntegrationTests
                         
                         if ($testResult) {
                             Write-ColorOutput "🎉 Phase 3.1 Integration Setup Complete!" "Success"

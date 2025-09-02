@@ -254,7 +254,7 @@ test.describe('MemberHub Frontend Integration Tests', () => {
         await loading.waitFor({ state: 'visible', timeout: 1000 });
         console.log(`✅ Loading indicator found: ${selector}`);
         break;
-      } catch (e) {
+      } catch {
         // Loading indicator not found or too fast
       }
     }

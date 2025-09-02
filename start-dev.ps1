@@ -52,10 +52,10 @@ function Stop-ProcessOnPort {
         $processes = netstat -ano | Select-String ":$Port "
         foreach ($process in $processes) {
             $processInfo = $process.ToString().Trim() -split '\s+'
-            $pid = $processInfo[-1]
-            if ($pid -and $pid -ne "0") {
-                Write-Host "🛑 Stopping process $pid on port $Port" -ForegroundColor Yellow
-                Stop-Process -Id $pid -Force -ErrorAction SilentlyContinue
+            $processId = $processInfo[-1]
+            if ($processId -and $processId -ne "0") {
+                Write-Host "🛑 Stopping process $processId on port $Port" -ForegroundColor Yellow
+                Stop-Process -Id $processId -Force -ErrorAction SilentlyContinue
                 Start-Sleep -Seconds 1
             }
         }

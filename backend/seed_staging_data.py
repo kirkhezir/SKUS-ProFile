@@ -18,7 +18,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 
 # Import only what we need directly
 try:
-    from app.core.security import get_password_hash
+    from app.core.security import get_password_hash  # type: ignore
 except ImportError:
     # Fallback password hashing if import fails
     import bcrypt
