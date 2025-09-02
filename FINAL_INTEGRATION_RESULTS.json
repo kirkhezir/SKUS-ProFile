@@ -1,0 +1,105 @@
+{
+  "timestamp": "2025-09-02 19:45:25",
+  "total_tests": 19,
+  "passed_tests": 17,
+  "success_rate": 89.47368421052632,
+  "execution_time": 0.6695587635040283,
+  "status": "VERY GOOD \u2705",
+  "results": [
+    {
+      "test": "Database File",
+      "passed": true,
+      "details": "Size: 40960 bytes"
+    },
+    {
+      "test": "Database Schema",
+      "passed": true,
+      "details": "Tables: 5, Required: 3"
+    },
+    {
+      "test": "Table users",
+      "passed": true,
+      "details": "Records: 2"
+    },
+    {
+      "test": "Table churches",
+      "passed": true,
+      "details": "Records: 2"
+    },
+    {
+      "test": "Table members",
+      "passed": true,
+      "details": "Records: 20"
+    },
+    {
+      "test": "Source Directory",
+      "passed": true,
+      "details": "Path: src"
+    },
+    {
+      "test": "Package Config",
+      "passed": true,
+      "details": "Path: package.json"
+    },
+    {
+      "test": "Main Entry",
+      "passed": true,
+      "details": "Path: main.tsx"
+    },
+    {
+      "test": "App Component",
+      "passed": true,
+      "details": "Path: App.tsx"
+    },
+    {
+      "test": "Dependencies",
+      "passed": true,
+      "details": "Path: node_modules"
+    },
+    {
+      "test": "React Framework",
+      "passed": true,
+      "details": "React: ^18.2.0"
+    },
+    {
+      "test": "Build Scripts",
+      "passed": true,
+      "details": "Scripts: 21"
+    },
+    {
+      "test": "App Directory",
+      "passed": true,
+      "details": "Path: app"
+    },
+    {
+      "test": "Project Config",
+      "passed": true,
+      "details": "Path: pyproject.toml"
+    },
+    {
+      "test": "Main Module",
+      "passed": true,
+      "details": "Path: main.py"
+    },
+    {
+      "test": "Startup Script",
+      "passed": true,
+      "details": "Path: start_backend.py"
+    },
+    {
+      "test": "Python Imports",
+      "passed": false,
+      "details": "Import test: FAILED"
+    },
+    {
+      "test": "Comprehensive Database",
+      "passed": false,
+      "details": "Passed: 0, Failed: 0"
+    },
+    {
+      "test": "Unit Test Framework",
+      "passed": true,
+      "details": "Test files: 10, Script available: True"
+    }
+  ]
+}

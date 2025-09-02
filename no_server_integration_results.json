@@ -1,0 +1,179 @@
+{
+  "frontend_structure": [
+    {
+      "name": "Directory src",
+      "passed": true,
+      "details": "Path: frontend\\src"
+    },
+    {
+      "name": "Directory components",
+      "passed": true,
+      "details": "Path: frontend\\src\\components"
+    },
+    {
+      "name": "Directory hooks",
+      "passed": true,
+      "details": "Path: frontend\\src\\hooks"
+    },
+    {
+      "name": "Directory store",
+      "passed": true,
+      "details": "Path: frontend\\src\\store"
+    },
+    {
+      "name": "Directory types",
+      "passed": true,
+      "details": "Path: frontend\\src\\types"
+    },
+    {
+      "name": "Directory services",
+      "passed": true,
+      "details": "Path: frontend\\src\\services"
+    },
+    {
+      "name": "File package.json",
+      "passed": true,
+      "details": "Path: frontend\\package.json"
+    },
+    {
+      "name": "File vite.config.ts",
+      "passed": true,
+      "details": "Path: frontend\\vite.config.ts"
+    },
+    {
+      "name": "File main.tsx",
+      "passed": true,
+      "details": "Path: frontend\\src\\main.tsx"
+    },
+    {
+      "name": "File App.tsx",
+      "passed": true,
+      "details": "Path: frontend\\src\\App.tsx"
+    },
+    {
+      "name": "Package.json Scripts",
+      "passed": true,
+      "details": "Scripts found: 21"
+    },
+    {
+      "name": "React Dependencies",
+      "passed": true,
+      "details": "React version: ^18.2.0"
+    }
+  ],
+  "backend_structure": [
+    {
+      "name": "Directory app",
+      "passed": true,
+      "details": "Path: backend\\app"
+    },
+    {
+      "name": "Directory core",
+      "passed": false,
+      "details": "Path: backend\\app\\core"
+    },
+    {
+      "name": "Directory models",
+      "passed": false,
+      "details": "Path: backend\\app\\models"
+    },
+    {
+      "name": "Directory api",
+      "passed": false,
+      "details": "Path: backend\\app\\api"
+    },
+    {
+      "name": "Directory tests",
+      "passed": true,
+      "details": "Path: backend\\tests"
+    },
+    {
+      "name": "File pyproject.toml",
+      "passed": true,
+      "details": "Path: backend\\pyproject.toml"
+    },
+    {
+      "name": "File main.py",
+      "passed": true,
+      "details": "Path: backend\\app\\main.py"
+    },
+    {
+      "name": "File __init__.py",
+      "passed": false,
+      "details": "Path: backend\\app\\__init__.py"
+    },
+    {
+      "name": "File start_backend.py",
+      "passed": true,
+      "details": "Path: backend\\start_backend.py"
+    }
+  ],
+  "database_tests": [
+    {
+      "name": "Database File Exists",
+      "passed": true,
+      "details": "Path: C:\\Users\\Cabunoc\\Downloads\\memberhub\\backend\\staging.db, Size: 40960 bytes"
+    },
+    {
+      "name": "Database Tables",
+      "passed": true,
+      "details": "Found: 5 tables, Missing: []"
+    },
+    {
+      "name": "Table users Data",
+      "passed": true,
+      "details": "Records: 2"
+    },
+    {
+      "name": "Table churches Data",
+      "passed": true,
+      "details": "Records: 2"
+    },
+    {
+      "name": "Table members Data",
+      "passed": true,
+      "details": "Records: 20"
+    },
+    {
+      "name": "Comprehensive Database Validation",
+      "passed": false,
+      "details": "Exit code: 1, Output lines: 3"
+    }
+  ],
+  "build_tests": [
+    {
+      "name": "Frontend Dependencies",
+      "passed": true,
+      "details": "node_modules exists: True"
+    },
+    {
+      "name": "Frontend Build Test",
+      "passed": false,
+      "details": "Error: [WinError 2] The system cannot find the file specified"
+    },
+    {
+      "name": "Backend Import Test",
+      "passed": true,
+      "details": "Import result: Import successful"
+    }
+  ],
+  "configuration": [
+    {
+      "name": "Configuration Files",
+      "passed": true,
+      "details": "Found: 1/4 config files"
+    },
+    {
+      "name": "Service Detection",
+      "passed": true,
+      "details": "Frontend running: True, Backend running: False"
+    }
+  ],
+  "summary": {
+    "total_tests": 32,
+    "passed_tests": 26,
+    "success_rate": 81.25,
+    "execution_time": 11.770943641662598,
+    "overall_status": "GOOD"
+  }
+}

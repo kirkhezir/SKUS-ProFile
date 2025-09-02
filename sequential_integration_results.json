@@ -1,0 +1,39 @@
+{
+  "frontend": {
+    "status": "error",
+    "tests": [],
+    "server_pid": null
+  },
+  "backend": {
+    "status": "failed",
+    "tests": [],
+    "server_pid": null
+  },
+  "integration": {
+    "status": "partial",
+    "tests": [
+      {
+        "name": "Database Validation",
+        "passed": false,
+        "details": "Exit code: 1, Output length: 101"
+      },
+      {
+        "name": "Project Structure",
+        "passed": true,
+        "details": "Missing paths: 0/4"
+      },
+      {
+        "name": "Configuration Files",
+        "passed": true,
+        "details": "Found configs: 3/3"
+      }
+    ]
+  },
+  "summary": {
+    "total_tests": 3,
+    "passed_tests": 2,
+    "success_rate": 66.66666666666666,
+    "execution_time": 42.2779815196991,
+    "overall_status": "PARTIAL SUCCESS"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "timestamp": "2025-09-02 19:42:47",
+  "total_tests": 6,
+  "passed_tests": 1,
+  "success_rate": 16.666666666666664,
+  "execution_time": 21.881102800369263,
+  "overall_status": "NEEDS WORK",
+  "detailed_results": [
+    {
+      "name": "Database Validation",
+      "passed": false,
+      "details": {
+        "exit_code": 1,
+        "passed_tests": 0,
+        "failed_tests": 0,
+        "output_length": 101
+      }
+    },
+    {
+      "name": "Frontend Availability",
+      "passed": false,
+      "details": {
+        "error": "HTTPConnectionPool(host='localhost', port=3000): Max retries exceeded with url: / (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x00000202893AB0E0>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))",
+        "note": "Frontend server not running"
+      }
+    },
+    {
+      "name": "Backend Availability",
+      "passed": false,
+      "details": {
+        "error": "No backend endpoints accessible",
+        "note": "Backend server not running"
+      }
+    },
+    {
+      "name": "Frontend Unit Tests",
+      "passed": false,
+      "details": {
+        "error": "[WinError 2] The system cannot find the file specified"
+      }
+    },
+    {
+      "name": "Project Structure",
+      "passed": true,
+      "details": {
+        "total_items": 5,
+        "existing_items": 5,
+        "missing_items": []
+      }
+    },
+    {
+      "name": "Build Readiness",
+      "passed": false,
+      "details": {
+        "frontend_ready": true,
+        "backend_ready": false,
+        "node_modules_exists": true,
+        "backend_import_test": false
+      }
+    }
+  ]
+}

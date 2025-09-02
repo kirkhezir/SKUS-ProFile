@@ -5,7 +5,19 @@
   "scripts": {
     "build": "cd frontend && npm install && npm run build",
     "dev": "cd frontend && npm run dev",
-    "install-frontend": "cd frontend && npm install"
+    "backend": "cd backend && python start_backend.py",
+    "start": "concurrently \"npm run backend\" \"npm run dev\" --names \"backend,frontend\" --prefix-colors \"blue,green\"",
+    "start:dev": "pwsh -ExecutionPolicy Bypass -File start-dev.ps1",
+    "start:windows": "start-dev.bat",
+    "install-frontend": "cd frontend && npm install",
+    "install-backend": "cd backend && pip install -r requirements.txt",
+    "install-all": "npm run install-frontend && npm run install-backend",
+    "test": "cd frontend && npm run test",
+    "test:backend": "cd backend && python -m pytest tests/",
+    "lint": "cd frontend && npm run lint",
+    "lint:fix": "cd frontend && npm run lint:fix",
+    "clean": "cd frontend && rm -rf node_modules dist && cd ../backend && rm -rf __pycache__ .pytest_cache",
+    "reset": "npm run clean && npm run install-all"
   },
   "repository": {
     "type": "git",
@@ -18,5 +30,8 @@
     "chartjs-plugin-datalabels": "^2.2.0",
     "react-chartjs-2": "^5.3.0",
     "react-router-dom": "^7.7.0"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
   }
 }

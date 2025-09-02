@@ -6,6 +6,24 @@ export default defineConfig({
   plugins: [react()],
   server: {
     port: 3000,
+    host: '0.0.0.0', // Allow external connections
+    strictPort: true, // Fail if port is already in use
+    open: false, // Don't auto-open browser
+    cors: true,
+    proxy: {
+      // Proxy API calls to backend server
+      '/api': {
+        target: 'http://localhost:8000',
+        changeOrigin: true,
+        secure: false,
+        ws: true, // Enable WebSocket proxying
+      },
+    },
+  },
+  preview: {
+    port: 3000,
+    host: '0.0.0.0',
+    strictPort: true,
   },
   resolve: {
     alias: {
@@ -16,6 +34,19 @@ export default defineConfig({
       '@/utils': path.resolve(__dirname, './src/utils'),
       '@/types': path.resolve(__dirname, './src/types'),
       '@/hooks': path.resolve(__dirname, './src/hooks'),
+    },
+  },
+  build: {
+    outDir: 'dist',
+    sourcemap: true,
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          vendor: ['react', 'react-dom'],
+          router: ['react-router-dom'],
+          charts: ['chart.js', 'react-chartjs-2'],
+        },
+      },
     },
   },
 });
