@@ -4,7 +4,7 @@ import { BrowserRouter } from 'react-router-dom';
 import App from './App';
 import './index.css';
 
-console.log('🚀 Starting MemberHub with proper authentication flow...');
+console.log('🚀 Starting MemberHub with simplified App...');
 
 const rootElement = document.getElementById('root');
 if (!rootElement) {
@@ -20,4 +20,4 @@ root.render(
   </React.StrictMode>
 );
 
-console.log('✅ MemberHub app rendered with authentication routing!');
+console.log('✅ MemberHub simplified app rendered!');
