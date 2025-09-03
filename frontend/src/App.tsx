@@ -8,10 +8,14 @@ import { QueryProvider } from './lib/query.tsx';
 import { ThemeProvider } from './components/ThemeProvider';
 
 // Pages
-import Members from './pages/Members.tsx';
-import Dashboard from './pages/Dashboard';
-import Events from './pages/Events';
-import Settings from './pages/Settings';
+import {
+  LoginPage,
+  RegisterPage,
+  Dashboard,
+  Members,
+  Events,
+  Settings,
+} from './pages';
 
 // Components
 import Sidebar from './components/Sidebar';
@@ -192,6 +196,8 @@ export default function App() {
 
               <div className="flex-1 w-full h-full">
                 <Routes>
+                  <Route path="/login" element={<LoginPage />} />
+                  <Route path="/register" element={<RegisterPage />} />
                   <Route path="/" element={<Dashboard />} />
                   <Route path="/members" element={<Members />} />
                   <Route path="/events" element={<Events />} />
