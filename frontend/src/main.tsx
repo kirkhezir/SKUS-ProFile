@@ -1,12 +1,12 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-// import App from './App';
-import TestApp from './TestApp'; // Temporary test component
+import App from './App'; // Full MemberHub App
+// import TransitionApp from './TransitionApp'; // Gradual transition component
 import './index.css';
-// import { BrowserRouter } from 'react-router-dom';
+import { BrowserRouter } from 'react-router-dom';
 
 // Add debug information
-console.log('🚀 Frontend starting...');
+console.log('🚀 MemberHub Frontend starting with full app...');
 console.log('Backend URL:', 'http://localhost:8000');
 console.log('Current URL:', window.location.href);
 console.log('Time:', new Date().toLocaleTimeString());
@@ -21,7 +21,7 @@ loadingDiv.style.background = '#e6ffe6';
 loadingDiv.style.border = '1px solid #00aa00';
 loadingDiv.style.fontFamily = 'Arial, sans-serif';
 loadingDiv.innerHTML =
-  '<h1>🎉 Frontend Loaded!</h1><p>React is initializing...</p><p>Time: ' +
+  '<h1>🎉 MemberHub Loading!</h1><p>Full React application is initializing...</p><p>Time: ' +
   new Date().toLocaleTimeString() +
   '</p>';
 rootElement.appendChild(loadingDiv);
@@ -31,15 +31,17 @@ setTimeout(() => {
   try {
     ReactDOM.createRoot(rootElement).render(
       <React.StrictMode>
-        <TestApp />
+        <BrowserRouter>
+          <App />
+        </BrowserRouter>
       </React.StrictMode>
     );
-    console.log('✅ React rendering completed');
+    console.log('✅ MemberHub full app rendering completed');
   } catch (error) {
-    console.error('❌ React rendering failed:', error);
+    console.error('❌ MemberHub app rendering failed:', error);
     rootElement.innerHTML =
-      '<div style="padding: 20px; background: #ffe6e6; border: 1px solid #aa0000;"><h1>❌ React Error</h1><p>Error: ' +
+      '<div style="padding: 20px; background: #ffe6e6; border: 1px solid #aa0000;"><h1>❌ MemberHub Error</h1><p>Error: ' +
       error +
-      '</p><p>Check console for details.</p></div>';
+      '</p><p>Check console for details.</p><p><a href="/test" style="color: blue;">Try Test Mode</a></p></div>';
   }
 }, 500);
