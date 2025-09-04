@@ -1,9 +1,13 @@
-/* Import CSS variables and enhanced design system styles */
-@import './styles/variables.css';
-@import './styles/mobile.css';
-@import './styles/utilities.css';
-@import './styles/responsive.css';
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Basic styles for MemberHub */
+body {
+  margin: 0;
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu',
+    'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
